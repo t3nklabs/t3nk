@@ -29,7 +29,7 @@ export async function getStaticPaths() {
 	return [
 		{
 			params: { slug: 'projects' },
-			props: { kind: 'feed', active: 'projects', subtitle: 'Products and open-source built by T3NK.', entries: projects },
+			props: { kind: 'feed', active: 'projects', subtitle: 'Products, open-source tools, and contributions by T3NK.', entries: projects },
 		},
 		{
 			params: { slug: 'updates' },
@@ -77,7 +77,7 @@ const isFeed = props.kind === 'feed';
 const pageTitle = !isFeed ? props.entry.data.title : props.active === 'all' ? 'Work' : `${props.active} — Work`;
 const description = !isFeed
 	? props.entry.data.desc
-	: 'Products and open-source tools built by the T3NK team — projects, updates and the changelog behind them.';
+	: 'Products, open-source tools, and contributions by the T3NK team — projects, updates and the changelog behind them.';
 
 // Structured data for detail pages, matching the organization defined in BaseHead.
 const siteURL = new URL('/', Astro.site).toString();

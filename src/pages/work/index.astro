@@ -9,14 +9,14 @@ const entries = await getCollection('work');
 
 <Layout
 	title="Work"
-	description="Products and open-source tools built by the T3NK team — projects, updates and the changelog behind them."
+	description="Products, open-source tools, and contributions by the T3NK team — projects, updates and the changelog behind them."
 	image={asset('/og/work.png')}
-	imageAlt="WORK — products and open-source tools built by the T3NK team."
+	imageAlt="WORK — products, open-source tools, and contributions by the T3NK team."
 >
 	<div class="work-page">
 		<div class="work-head">
 			<h1 class="work-title">WORK</h1>
-			<p class="work-sub">Products and open-source tools built by our team.</p>
+			<p class="work-sub">Products, open-source tools, and contributions by our team.</p>
 		</div>
 
 		<WorkFeed entries={entries} active="all" />

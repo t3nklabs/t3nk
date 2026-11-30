@@ -39,7 +39,7 @@ function card(): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '900px',
 					},
-					'Products and open-source tools built by our team.',
+					'Products, open-source tools, and contributions by our team.',
 				),
 			],
 		),
