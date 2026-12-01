@@ -2,14 +2,15 @@ import { glob } from 'astro/loaders';
 import { defineCollection, z } from 'astro:content';
 
 // POSTS — the writing feed (the thing that isn't called a blog).
-// One markdown file per post, newest first by date, free-form tags. Projects
-// used to live in a separate /work collection; they are posts tagged PROJECTS.
+// One markdown file per post, newest first by date. `series` is the one bucket
+// the tab bar filters by; `tags` are free-form topics shown as chips.
 const posts = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
 	schema: z.object({
 		title: z.string(),
 		desc: z.string(),
 		date: z.coerce.date(),
+		series: z.string(),
 		tags: z.array(z.string()).default([]),
 	}),
 });

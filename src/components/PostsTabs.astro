@@ -1,6 +1,7 @@
 ---
-// Tab bar for the POSTS section: ALL + one tab per tag in use.
-// Pure static links to /posts and /posts/tag/<slug>.
+// Tab bar for the POSTS section: ALL + one tab per series.
+// Tabs filter by `series` only — topic `tags` stay as chips on each row, so
+// six series fit one row instead of thirteen tags.
 import { getCollection } from 'astro:content';
 import { slugify } from '../lib/slug';
 import { url } from '../consts';
@@ -12,14 +13,14 @@ interface Props {
 
 const { active } = Astro.props;
 const posts = await getCollection('posts');
-const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+const series = [...new Set(posts.map((post) => post.data.series))].sort();
 
 const tabs = [
 	{ label: 'All', slug: '', href: url('posts') },
-	...tags.map((tag) => ({
-		label: tag,
-		slug: slugify(tag),
-		href: url(`posts/tag/${slugify(tag)}`),
+	...series.map((name) => ({
+		label: name,
+		slug: slugify(name),
+		href: url(`posts/tag/${slugify(name)}`),
 	})),
 ];
 ---

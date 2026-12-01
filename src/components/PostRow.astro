@@ -24,13 +24,11 @@ const { post, no, dark = false } = Astro.props;
 		<h2 class="post-title">{post.data.title}</h2>
 		<p class="post-desc">{post.data.desc}</p>
 		{
-			post.data.tags.length > 0 && (
-				<div class="post-tags">
-					{post.data.tags.map((tag) => (
-						<span class="post-tag">{tag}</span>
-					))}
-				</div>
-			)
+			<div class="post-tags">
+				{[post.data.series, ...post.data.tags].map((tag) => (
+					<span class="post-tag">{tag}</span>
+				))}
+			</div>
 		}
 	</div>
 	<div class="post-side">{post.data.date && <FormattedDate date={post.data.date} />}</div>

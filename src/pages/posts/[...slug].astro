@@ -1,6 +1,7 @@
 ---
 // /posts sub-pages, all generated statically:
-//   /posts/tag/<tag>   — series/tag feeds (DECISION NOTES -> /posts/tag/decision-notes)
+//   /posts/tag/<name>  — feeds: one per series (the tabs) plus one per topic tag
+//                        (DECISION NOTES -> /posts/tag/decision-notes)
 //   /posts/<entry-id>  — a single post
 import Layout from '../../layouts/Layout.astro';
 import PostsTabs from '../../components/PostsTabs.astro';
@@ -12,16 +13,26 @@ import { url, asset } from '../../consts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('posts');
-	const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+	// Series drive the tab bar; topic tags keep their own (chip-linked) feeds.
+	const feeds = [
+		...new Set([
+			...posts.map((post) => post.data.series),
+			...posts.flatMap((post) => post.data.tags),
+		]),
+	];
 	// Post ids must not shadow the reserved feed slugs.
 	const reserved = posts.filter((post) => post.id.startsWith('tag/') || post.id === 'tag');
 	if (reserved.length > 0) {
 		throw new Error(`Post ids collide with reserved feed slugs: ${reserved.map((r) => r.id).join(', ')}`);
 	}
 	return [
-		...tags.map((tag) => ({
+		...feeds.map((tag) => ({
 			params: { slug: `tag/${slugify(tag)}` },
-			props: { kind: 'feed' as const, tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+			props: {
+				kind: 'feed' as const,
+				tag,
+				posts: posts.filter((post) => post.data.series === tag || post.data.tags.includes(tag)),
+			},
 		})),
 		...posts.map((post) => ({
 			params: { slug: post.id },
@@ -99,7 +110,7 @@ const schemaJSON = detail
 
 					<div class="post-meta">
 						{detail.data.date && <FormattedDate date={detail.data.date} />}
-						{detail.data.tags.map((tag) => (
+						{[detail.data.series, ...detail.data.tags].map((tag) => (
 							<a href={url(`posts/tag/${slugify(tag)}`)} class="post-tag" aria-label={`More in ${tag}`}>
 								{tag}
 							</a>

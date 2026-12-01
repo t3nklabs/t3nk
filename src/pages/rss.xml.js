@@ -12,7 +12,7 @@ export async function GET(context) {
 			description: post.data.desc,
 			link: `posts/${post.id}/`,
 			pubDate: post.data.date,
-			categories: ['POSTS', ...post.data.tags],
+			categories: ['POSTS', post.data.series, ...post.data.tags],
 		}));
 
 	return rss({

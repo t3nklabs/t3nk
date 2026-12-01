@@ -1,9 +1,10 @@
 ---
 title: Shipping a fix to someone else's repo
 desc: A short log of what porting a portfolio app from serial webhooks to event streams actually took.
-tags: [ENGINEERING LOG]
+series: ENGINEERING LOG
 date: 2026-10-08
 ---
+
 
 One of our portfolio apps was quietly losing orders. Not errors — delays. The billing webhooks were processed serially, and after their summer growth, the queue was measured in *days* while the dashboard showed a green checkmark.
 
