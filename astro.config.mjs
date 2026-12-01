@@ -8,4 +8,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://t3nk.com',
 	integrations: [mdx(), sitemap()],
+	// Allow tunneling the dev server (e.g. cloudflared quick tunnels).
+	server: {
+		host: '0.0.0.0',
+		allowedHosts: ['.trycloudflare.com'],
+	},
 });
