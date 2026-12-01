@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-/** Path inside the site ("" for home, "work", "pitch"...). */
+/** Path inside the site ("" for home, "about", "contact"...). */
 export const url = (path: string = '') => {
 	if (path.startsWith('/')) return `${BASE}${path === '/' ? '' : path}`;
 	return path ? `${BASE}/${path}` : `${BASE}/`;

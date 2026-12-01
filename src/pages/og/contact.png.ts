@@ -1,13 +1,12 @@
-// Build-time OG image for /pitch: /og/pitch.png
-// PITCH US + the pitch one-liner; "no deck required" fill pill, VC inbox meta.
+// Build-time OG image for /contact: /og/contact.png
 import type { APIRoute } from 'astro';
 import {
 	bottomRow,
 	canvas,
 	el,
-	kindPill,
 	pngResponse,
 	renderPng,
+	tagPill,
 	text,
 	topRow,
 	GRAY,
@@ -15,7 +14,7 @@ import {
 
 function card(): ReturnType<typeof canvas> {
 	return canvas([
-		topRow('t3nk.com/pitch'),
+		topRow('t3nk.com/contact'),
 		el(
 			'div',
 			{
@@ -29,7 +28,7 @@ function card(): ReturnType<typeof canvas> {
 			[
 				text(
 					{ fontWeight: 900, fontSize: 110, letterSpacing: '-0.04em', lineHeight: 1 },
-					'PITCH US',
+					'CONTACT',
 				),
 				text(
 					{
@@ -39,11 +38,11 @@ function card(): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'We back technical founders building software that has to work.',
+					'Two inboxes. No forms, no portals. Pitch at vc@t3nk.com, everything else at in@t3nk.com.',
 				),
 			],
 		),
-		bottomRow([kindPill('NO DECK REQUIRED')], 'VC@T3NK.COM'),
+		bottomRow([tagPill('REPLIES IN DAYS')], 'IN@T3NK.COM'),
 	]);
 }
 

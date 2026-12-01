@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { url, asset } from '../consts';
+
+const channels = [
+	{
+		icon: 'zap',
+		title: 'Pitch a company',
+		desc: 'Pre-seed to Series A. Technical founders building software that has to work.',
+		action: 'vc@t3nk.com',
+		href: 'mailto:vc@t3nk.com',
+		note: 'Problem, product, traction, team, and what you need.',
+	},
+	{
+		icon: 'mail',
+		title: 'General contact',
+		desc: 'Everything else — partnerships, press, hello.',
+		action: 'in@t3nk.com',
+		href: 'mailto:in@t3nk.com',
+		note: 'We read everything. We reply when there is a fit.',
+	},
+];
+---
+
+<Layout
+	title="Contact"
+	description="Contact T3NK — pitch a company at vc@t3nk.com or reach us at in@t3nk.com."
+	image={asset('/og/contact.png')}
+	imageAlt="CONTACT — T3NK. Pitch a company or say hello."
+>
+	<div class="contact-page">
+		<div class="contact-inner">
+			<p class="eyebrow contact-eyebrow">CONTACT / T3NK</p>
+			<h1 class="contact-title">TALK TO US.</h1>
+			<p class="contact-sub">Two inboxes. No forms, no portals. A human reads every email.</p>
+
+			<div class="contact-grid">
+				{
+					channels.map((c) => (
+						<a href={c.href} class="channel">
+							<span class="channel-icon">
+								<Icon name={c.icon} size={24} />
+							</span>
+							<h2 class="channel-title">{c.title}</h2>
+							<p class="channel-desc">{c.desc}</p>
+							<span class="channel-action">{c.action}</span>
+							<span class="channel-note">{c.note}</span>
+						</a>
+					))
+				}
+			</div>
+
+			<div class="contact-meta">
+				<div class="meta-block">
+					<h3>What happens next</h3>
+					<ol>
+						<li><span>01</span> We read it — usually within a few days.</li>
+						<li><span>02</span> If there is a fit, we reply with a time to talk.</li>
+						<li><span>03</span> First call is about the problem and the system, not the deck.</li>
+					</ol>
+				</div>
+				<div class="meta-block">
+					<h3>Elsewhere</h3>
+					<p>
+						Writing lives in <a href={url('posts')}>POSTS</a>. The firm thesis is in{' '}
+						<a href={url('about')}>ABOUT</a>. People are in <a href={url('team')}>TEAM</a>.
+					</p>
+					<p class="meta-note">// No deck required for first contact.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<style>
+	.contact-page {
+		padding: 8rem 1.5rem 6rem;
+		min-height: 100vh;
+		background: var(--white);
+		color: var(--black);
+	}
+	.contact-inner {
+		max-width: 64rem;
+		margin: 0 auto;
+	}
+	.contact-eyebrow {
+		color: var(--gray-500);
+		margin-bottom: 1rem;
+	}
+	.contact-title {
+		font-size: clamp(3rem, 8vw, 6rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+		margin-bottom: 1rem;
+	}
+	.contact-sub {
+		font-family: var(--font-mono);
+		color: var(--gray-500);
+		font-size: 1.125rem;
+		margin-bottom: 3rem;
+		max-width: 38rem;
+	}
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-bottom: 3rem;
+	}
+	.channel {
+		display: block;
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		padding: 2rem;
+		background: var(--white);
+		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+	.channel:hover {
+		border-color: var(--black);
+		transform: translateY(-2px);
+	}
+	.channel-icon :global(svg) {
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-bottom: 1.25rem;
+	}
+	.channel-title {
+		font-size: 1.5rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		margin-bottom: 0.5rem;
+	}
+	.channel-desc {
+		color: var(--gray-600);
+		margin-bottom: 1.5rem;
+		line-height: 1.6;
+	}
+	.channel-action {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-weight: 700;
+		font-size: 1.25rem;
+		background: var(--black);
+		color: var(--white);
+		padding: 0.6rem 1rem;
+		margin-bottom: 1rem;
+	}
+	.channel-note {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--gray-500);
+	}
+	.contact-meta {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+	.meta-block {
+		background: var(--gray-50);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		padding: 2rem;
+	}
+	.meta-block h3 {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--gray-500);
+		margin-bottom: 1.25rem;
+	}
+	.meta-block ol {
+		display: grid;
+		gap: 0.9rem;
+	}
+	.meta-block ol li {
+		color: var(--gray-700);
+		line-height: 1.6;
+	}
+	.meta-block ol li span {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		color: var(--gray-400);
+		margin-right: 0.6rem;
+	}
+	.meta-block p {
+		color: var(--gray-600);
+		line-height: 1.7;
+		margin-bottom: 1rem;
+	}
+	.meta-block p a {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		font-size: 0.85rem;
+		border-bottom: 2px solid var(--black);
+	}
+	.meta-note {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--gray-400);
+		margin-bottom: 0;
+	}
+
+	@media (min-width: 768px) {
+		.contact-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.contact-meta {
+			grid-template-columns: 3fr 2fr;
+		}
+	}
+</style>

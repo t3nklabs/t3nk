@@ -11,6 +11,7 @@ export default defineConfig({
 	// The /work section folded into /posts (same slugs, PROJECTS tag). Keep the
 	// old URLs alive as meta-refresh pages instead of 404s.
 	redirects: {
+		'/pitch': '/contact',
 		'/work': '/posts/tag/projects',
 		'/work/projects': '/posts/tag/projects',
 		'/work/updates': '/posts',
