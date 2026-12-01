@@ -31,28 +31,6 @@ const year = new Date().getFullYear();
 		<p class="contact-alt">
 			Prefer email? <a href="mailto:in@t3nk.com" class="contact-alt-link">in@t3nk.com</a>
 		</p>
-
-		<div class="contact-stats">
-			<div>
-				<div class="contact-stat-value">24</div>
-				<div class="contact-stat-label">Portfolio Companies</div>
-			</div>
-
-			<div>
-				<div class="contact-stat-value">$180M</div>
-				<div class="contact-stat-label">Assets Under Management</div>
-			</div>
-
-			<div>
-				<div class="contact-stat-value">12</div>
-				<div class="contact-stat-label">Countries</div>
-			</div>
-
-			<div>
-				<div class="contact-stat-value">3.2x</div>
-				<div class="contact-stat-label">Avg. MOIC</div>
-			</div>
-		</div>
 	</div>
 
 	<footer class="contact-footer">
@@ -151,30 +129,6 @@ const year = new Date().getFullYear();
 		border-color: var(--black);
 	}
 
-	/* Stats / principles row */
-	.contact-stats {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 2rem;
-		margin-top: 5rem;
-		padding-top: 3rem;
-		border-top: 1px solid var(--gray-100);
-	}
-
-	/* Deer-style numeric stats — back to the template's text-3xl sizing. */
-	.contact-stat-value {
-		font-size: 1.875rem;
-		font-weight: 700;
-	}
-
-	.contact-stat-label {
-		font-size: 0.75rem;
-		color: var(--gray-400);
-		margin-top: 0.25rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-	}
-
 	/* Embedded site footer strip */
 	.contact-footer {
 		position: absolute;
@@ -196,12 +150,6 @@ const year = new Date().getFullYear();
 		}
 		.contact-link {
 			font-size: 2.25rem;
-		}
-	}
-
-	@media (min-width: 768px) {
-		.contact-stats {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 </style>
