@@ -57,11 +57,12 @@ function card(): ReturnType<typeof canvas> {
 						'SOMETHING BIG?',
 					),
 				]),
-				el('div', { display: 'flex', justifyContent: 'space-between' }, [
-					stat('24', 'Portfolio Companies'),
-					stat('$180M', 'Assets Under Management'),
-					stat('12', 'Countries'),
-					stat('3.2x', 'Avg. MOIC'),
+				el('div', { display: 'flex', flexDirection: 'column', gap: 18 }, [
+					text({ fontFamily: 'JetBrains Mono', fontSize: 22, letterSpacing: '0.06em' }, 'THE ENGINEERING-FIRST VC'),
+					text(
+						{ fontFamily: 'JetBrains Mono', fontSize: 22, color: GRAY, letterSpacing: '0.06em' },
+						'WE INVEST, THEN WE BUILD.',
+					),
 				]),
 			],
 		),
@@ -70,5 +71,3 @@ function card(): ReturnType<typeof canvas> {
 }
 
 export const GET: APIRoute = async () => pngResponse(await renderPng(card()));
-
-export {};

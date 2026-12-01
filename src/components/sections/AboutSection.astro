@@ -1,0 +1,114 @@
+---
+---
+
+<section id="about" class="about-sec">
+	<div class="container">
+		<span class="eyebrow about-sec-eyebrow">01 / About</span>
+		<h2 class="about-sec-title">
+			CAPITAL.<br />
+			<span class="fade-text fade-text-light">THEN CODE.</span>
+		</h2>
+		<p class="about-sec-sub">
+			T3NK is the engineering-first VC. We invest in early-stage software companies,
+			then we join the repo.
+		</p>
+
+		<div class="about-sec-grid">
+			<div>
+				<p class="about-sec-text">
+					Venture is often run by people who have never had to ship a production system.
+					Founders get capital and a board seat, then hire their own engineers to fix the
+					technical decisions nobody in the room can evaluate.
+				</p>
+				<p class="about-sec-text">
+					T3NK was built to close that gap. We have built trading systems, logistics platforms,
+					enterprise software, and early-stage products. We invest, and then we work.
+				</p>
+			</div>
+
+			<div class="about-sec-rules">
+				<div class="about-sec-rule">
+					<h3>Technical decisions compound</h3>
+					<p>Architecture choices made in month two are expensive to reverse in month eighteen. We help make the few decisions that are hard to undo.</p>
+				</div>
+				<div class="about-sec-rule">
+					<h3>Business logic is the easy part</h3>
+					<p>The model is usually simple. Building a reliable system around it is not. We spend our time on the implementation layer, where value is created and lost.</p>
+				</div>
+				<div class="about-sec-rule">
+					<h3>Operators, not observers</h3>
+					<p>We review PRs, sit in architecture calls, and help you interview your first engineers. We are useful before we are impressive.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about-sec {
+		background: var(--gray-50);
+		color: var(--black);
+		padding: 6rem 1.5rem;
+		border-top: 1px solid var(--gray-100);
+		border-bottom: 1px solid var(--gray-100);
+	}
+	.about-sec-eyebrow {
+		color: var(--gray-500);
+	}
+	.about-sec-title {
+		font-size: clamp(2.5rem, 6vw, 4.5rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.9;
+		margin: 1rem 0 1.5rem;
+	}
+	.about-sec-sub {
+		font-family: var(--font-mono);
+		font-size: 1.125rem;
+		color: var(--gray-600);
+		max-width: 42rem;
+		margin-bottom: 3rem;
+	}
+	.about-sec-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+	.about-sec-text {
+		font-size: 1.125rem;
+		color: var(--gray-700);
+		line-height: 1.7;
+		margin-bottom: 1.25rem;
+		max-width: 36rem;
+	}
+	.about-sec-rules {
+		display: grid;
+		gap: 1rem;
+	}
+	.about-sec-rule {
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.5rem;
+		padding: 1.5rem;
+	}
+	.about-sec-rule h3 {
+		font-size: 1.125rem;
+		font-weight: 800;
+		margin-bottom: 0.5rem;
+		letter-spacing: -0.01em;
+	}
+	.about-sec-rule p {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: var(--gray-600);
+		line-height: 1.65;
+	}
+
+	@media (min-width: 900px) {
+		.about-sec-grid {
+			grid-template-columns: 1fr 1.2fr;
+			gap: 4rem;
+			align-items: start;
+		}
+	}
+</style>
