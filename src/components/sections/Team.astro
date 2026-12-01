@@ -3,7 +3,6 @@
 // Members are data now: one markdown file per person in src/content/team/.
 import { render, getCollection } from 'astro:content';
 import { url, asset } from '../../consts';
-import { byOrder } from '../../lib/work';
 
 const members = (await getCollection('team')).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
 ---
