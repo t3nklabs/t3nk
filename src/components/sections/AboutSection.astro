@@ -1,45 +1,50 @@
 ---
+const principles = [
+	[
+		'1',
+		'Technical decisions compound',
+		'Architecture choices made in month two are expensive to reverse in month eighteen. We help make the few decisions that are hard to undo.',
+	],
+	[
+		'2',
+		'Business logic is the easy part',
+		'The model is usually simple. Building a reliable system around it is not. We spend our time on the implementation layer, where value is created and lost.',
+	],
+	[
+		'3',
+		'Operators, not observers',
+		'We review PRs, sit in architecture calls, and help you interview your first engineers. We are useful before we are impressive.',
+	],
+];
 ---
 
 <section id="about" class="about-sec">
 	<div class="container">
 		<span class="eyebrow about-sec-eyebrow">01 / About</span>
-		<h2 class="about-sec-title">
-			CAPITAL.<br />
-			<span class="fade-text fade-text-light">THEN CODE.</span>
+
+		<h2 class="about-sec-lead">
+			Venture is run by people who have never shipped production. Founders get capital — then
+			hire engineers to fix decisions
+			<em class="about-sec-emphasis">nobody in the room could evaluate.</em>
 		</h2>
-		<p class="about-sec-sub">
-			T3NK is the engineering-first VC. We invest in early-stage software companies,
-			then we join the repo.
+
+		<p class="about-sec-text">
+			T3NK was built to close that gap. We have built trading systems, logistics platforms,
+			enterprise software, and early-stage products. We invest, and then we join the repo.
 		</p>
 
-		<div class="about-sec-grid">
-			<div>
-				<p class="about-sec-text">
-					Venture is often run by people who have never had to ship a production system.
-					Founders get capital and a board seat, then hire their own engineers to fix the
-					technical decisions nobody in the room can evaluate.
-				</p>
-				<p class="about-sec-text">
-					T3NK was built to close that gap. We have built trading systems, logistics platforms,
-					enterprise software, and early-stage products. We invest, and then we work.
-				</p>
-			</div>
-
-			<div class="about-sec-rules">
-				<div class="about-sec-rule">
-					<h3>Technical decisions compound</h3>
-					<p>Architecture choices made in month two are expensive to reverse in month eighteen. We help make the few decisions that are hard to undo.</p>
-				</div>
-				<div class="about-sec-rule">
-					<h3>Business logic is the easy part</h3>
-					<p>The model is usually simple. Building a reliable system around it is not. We spend our time on the implementation layer, where value is created and lost.</p>
-				</div>
-				<div class="about-sec-rule">
-					<h3>Operators, not observers</h3>
-					<p>We review PRs, sit in architecture calls, and help you interview your first engineers. We are useful before we are impressive.</p>
-				</div>
-			</div>
+		<div class="about-sec-notes">
+			{
+				principles.map(([num, title, desc]) => (
+					<div class="about-sec-note">
+						<h3>
+							<sup class="about-sec-sup">{num}</sup>
+							{title}
+						</h3>
+						<p>{desc}</p>
+					</div>
+				))
+			}
 		</div>
 	</div>
 </section>
@@ -55,60 +60,61 @@
 	.about-sec-eyebrow {
 		color: var(--gray-500);
 	}
-	.about-sec-title {
-		font-size: clamp(2.5rem, 6vw, 4.5rem);
-		font-weight: 900;
-		letter-spacing: -0.05em;
-		line-height: 0.9;
-		margin: 1rem 0 1.5rem;
+	.about-sec-lead {
+		font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.28;
+		max-width: 54rem;
+		margin: 1.25rem 0 1.5rem;
+		text-wrap: pretty;
 	}
-	.about-sec-sub {
-		font-family: var(--font-mono);
-		font-size: 1.125rem;
-		color: var(--gray-600);
-		max-width: 42rem;
-		margin-bottom: 3rem;
-	}
-	.about-sec-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 2.5rem;
+	.about-sec-emphasis {
+		font-style: normal;
+		color: var(--gray-500);
+		text-decoration: underline;
+		text-decoration-color: var(--gray-300);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 6px;
 	}
 	.about-sec-text {
 		font-size: 1.125rem;
 		color: var(--gray-700);
 		line-height: 1.7;
-		margin-bottom: 1.25rem;
-		max-width: 36rem;
+		max-width: 38rem;
 	}
-	.about-sec-rules {
+	.about-sec-notes {
 		display: grid;
-		gap: 1rem;
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+		margin-top: 3.5rem;
+		padding-top: 1.75rem;
+		border-top: 1px solid var(--gray-200);
 	}
-	.about-sec-rule {
-		background: var(--white);
-		border: 1px solid var(--gray-200);
-		border-radius: 0.5rem;
-		padding: 1.5rem;
-	}
-	.about-sec-rule h3 {
-		font-size: 1.125rem;
-		font-weight: 800;
-		margin-bottom: 0.5rem;
+	.about-sec-note h3 {
+		font-size: 1rem;
+		font-weight: 700;
 		letter-spacing: -0.01em;
+		margin-bottom: 0.4rem;
 	}
-	.about-sec-rule p {
+	.about-sec-sup {
 		font-family: var(--font-mono);
-		font-size: 0.85rem;
+		font-size: 0.7rem;
+		font-weight: 500;
+		color: var(--gray-400);
+		margin-right: 0.45rem;
+	}
+	.about-sec-note p {
+		font-size: 0.9rem;
 		color: var(--gray-600);
 		line-height: 1.65;
+		max-width: 22rem;
 	}
 
-	@media (min-width: 900px) {
-		.about-sec-grid {
-			grid-template-columns: 1fr 1.2fr;
-			gap: 4rem;
-			align-items: start;
+	@media (min-width: 768px) {
+		.about-sec-notes {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.5rem;
 		}
 	}
 </style>
