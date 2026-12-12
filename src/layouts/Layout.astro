@@ -3,7 +3,6 @@
 // Pages own their background (white by default, black on dark pages).
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import NoiseCanvas from '../components/NoiseCanvas.astro';
 
 interface Props {
@@ -32,6 +31,5 @@ const { title, description, image, imageAlt, ogType, pageTheme } = Astro.props;
 		<main>
 			<slot />
 		</main>
-		<Footer />
 	</body>
 </html>
