@@ -12,7 +12,9 @@ const links = [
 const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (path: string) => {
 	const target = (url(path) ?? '/').replace(/\/+$/, '') || '/';
-	return current === target;
+	if (target === '/') return current === '/';
+	// Section pages stay highlighted for their children (/posts/<slug>, …).
+	return current === target || current.startsWith(`${target}/`);
 };
 ---
 

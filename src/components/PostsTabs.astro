@@ -1,7 +1,8 @@
 ---
-// Tab bar for the POSTS section: ALL + one tab per series.
-// Tabs filter by `series` only — topic `tags` stay as chips on each row, so
-// six series fit one row instead of thirteen tags.
+// Tab bar for the POSTS section: ALL + one tab per series, each with its live
+// post count. Tabs filter by `series` only — topic `tags` stay as chips on
+// each row (and in the sidebar topic cloud), so six series fit one row
+// instead of thirteen tags.
 import { getCollection } from 'astro:content';
 import { slugify } from '../lib/slug';
 import { url } from '../consts';
@@ -13,14 +14,17 @@ interface Props {
 
 const { active } = Astro.props;
 const posts = await getCollection('posts');
-const series = [...new Set(posts.map((post) => post.data.series))].sort();
+const counts = new Map<string, number>();
+for (const post of posts) counts.set(post.data.series, (counts.get(post.data.series) ?? 0) + 1);
+const series = [...counts.keys()].sort();
 
 const tabs = [
-	{ label: 'All', slug: '', href: url('posts') },
+	{ label: 'All', slug: '', href: url('posts'), count: posts.length },
 	...series.map((name) => ({
 		label: name,
 		slug: slugify(name),
 		href: url(`posts/tag/${slugify(name)}`),
+		count: counts.get(name) ?? 0,
 	})),
 ];
 ---
@@ -34,6 +38,7 @@ const tabs = [
 				aria-current={active === tab.slug ? 'page' : undefined}
 			>
 				{tab.label}
+				<span class="posts-tab-count">{tab.count}</span>
 			</a>
 		))
 	}
@@ -43,8 +48,7 @@ const tabs = [
 	.posts-tabs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 2.5rem 0 2rem;
+		gap: 0.6rem;
 	}
 
 	.posts-tab {
@@ -53,12 +57,16 @@ const tabs = [
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		padding: 0.5rem 1rem;
+		padding: 0.55rem 1rem;
 		background: var(--white);
 		border: 1px solid var(--gray-200);
 		border-radius: 999px;
-		color: var(--gray-600);
-		transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+		color: var(--gray-700);
+		text-decoration: none;
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.45rem;
+		transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 	}
 
 	.posts-tab:hover {
@@ -66,9 +74,28 @@ const tabs = [
 		color: var(--black);
 	}
 
+	.posts-tab:focus-visible {
+		outline: 2px solid var(--black);
+		outline-offset: 2px;
+	}
+
+	.posts-tab-count {
+		font-size: 0.6875rem;
+		font-weight: 500;
+		color: var(--gray-400);
+	}
+
 	.posts-tab.is-active {
 		background: var(--black);
 		border-color: var(--black);
+		color: var(--white);
+	}
+
+	.posts-tab.is-active .posts-tab-count {
+		color: var(--gray-300);
+	}
+
+	.posts-tab.is-active:hover {
 		color: var(--white);
 	}
 </style>

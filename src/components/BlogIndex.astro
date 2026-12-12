@@ -1,0 +1,910 @@
+---
+// Shared chrome for /posts and every /posts/tag/<feed> page: masthead with
+// series tabs, live search, a featured latest post (main index only), posts
+// grouped by year, and a sidebar (about / subscribe / topics / archive).
+// Search is client-side over the already-rendered rows — no backend, no deps.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PostsTabs from './PostsTabs.astro';
+import PostRow from './PostRow.astro';
+import FormattedDate from './FormattedDate.astro';
+import { slugify } from '../lib/slug';
+import { readingMinutes, readingLabel } from '../lib/readingTime';
+import { url, asset } from '../consts';
+
+interface Props {
+	/** Masthead H1. */
+	title: string;
+	eyebrow: string;
+	sub: string;
+	/** Posts visible on this page, newest first (feed-filtered by the caller). */
+	posts: CollectionEntry<'posts'>[];
+	/** Active series-tab slug ('' = All). */
+	activeSlug: string;
+	/** Pin the newest post as a featured card above the list (main index only). */
+	showFeatured?: boolean;
+}
+
+const { title, eyebrow, sub, posts, activeSlug, showFeatured = false } = Astro.props;
+
+// Sidebar + numbering always describe the whole blog, whichever feed this is.
+const all = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const noOf = new Map(all.map((post, i) => [post.id, all.length - i]));
+
+const featured = showFeatured && posts.length > 0 ? posts[0] : null;
+const listPosts = featured ? posts.slice(1) : posts;
+
+const byYear = new Map<number, CollectionEntry<'posts'>[]>();
+for (const post of listPosts) {
+	const year = post.data.date.getUTCFullYear();
+	byYear.set(year, [...(byYear.get(year) ?? []), post]);
+}
+const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
+
+const tagCounts = new Map<string, number>();
+for (const post of all) for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const topics = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+const archiveYears = [...new Set(all.map((p) => p.data.date.getUTCFullYear()))].sort((a, b) => b - a);
+const yearCounts = new Map(archiveYears.map((y) => [y, all.filter((p) => p.data.date.getUTCFullYear() === y).length]));
+
+const seriesCount = new Set(all.map((p) => p.data.series)).size;
+const rssURL = new URL('rss.xml', Astro.site).toString();
+const featuredMins = featured ? readingMinutes(featured.body) : 0;
+const featuredNo = featured ? noOf.get(featured.id) : undefined;
+const featuredSearch = featured
+	? [featured.data.title, featured.data.desc, featured.data.series, ...featured.data.tags, featured.data.date.getUTCFullYear()]
+			.join(' ')
+			.toLowerCase()
+			.replace(/"/g, "'")
+	: '';
+---
+
+<div class="blog-page">
+	<header class="blog-masthead">
+		<p class="blog-eyebrow">{eyebrow}</p>
+		<h1 class="blog-title">{title}</h1>
+		<p class="blog-sub">{sub}</p>
+		<p class="blog-stats">
+			<span><strong>{all.length}</strong> posts</span>
+			<span aria-hidden="true">·</span>
+			<span><strong>{seriesCount}</strong> series</span>
+			<span aria-hidden="true">·</span>
+			<a href={rssURL} class="blog-stats-rss">RSS ↗</a>
+		</p>
+		<PostsTabs active={activeSlug} />
+	</header>
+
+	<div class="blog-layout">
+		<main class="blog-main" id="blog-main">
+			<div class="blog-search">
+				<label class="sr-only" for="post-search">Search posts</label>
+				<span class="blog-search-icon" aria-hidden="true">⌕</span>
+				<input
+					id="post-search"
+					class="blog-search-input"
+					type="search"
+					name="q"
+					placeholder="Search title, topic, year…"
+					autocomplete="off"
+					spellcheck="false"
+				/>
+				<kbd class="blog-search-kbd" aria-hidden="true">/</kbd>
+				<button type="button" class="blog-search-clear" id="post-search-clear" hidden>Clear</button>
+			</div>
+			<p class="blog-count" id="post-count" aria-live="polite">
+				{posts.length} {posts.length === 1 ? 'post' : 'posts'}
+			</p>
+
+			{
+				featured && (
+					<article class="featured" data-post-row data-featured data-search={featuredSearch}>
+						<div class="featured-media" aria-hidden="true">
+							<img src={asset(`/og/${featured.id}.png`)} alt="" width="1200" height="630" loading="eager" />
+						</div>
+						<div class="featured-body">
+							<p class="featured-pill">
+								Latest — #{String(featuredNo).padStart(2, '0')}
+							</p>
+							<h2 class="featured-title">
+								<a href={url(`posts/${featured.id}`)} class="featured-link">
+									{featured.data.title}
+								</a>
+							</h2>
+							<p class="featured-desc">{featured.data.desc}</p>
+							<p class="featured-meta">
+								{featured.data.date && <FormattedDate date={featured.data.date} />}
+								<span>{readingLabel(featuredMins)}</span>
+								<a
+									class="featured-series"
+									href={url(`posts/tag/${slugify(featured.data.series)}`)}
+									aria-label={`More in ${featured.data.series}`}
+								>
+									{featured.data.series}
+								</a>
+								<span class="featured-read">Read →</span>
+							</p>
+						</div>
+					</article>
+				)
+			}
+
+			<div id="blog-results">
+				{
+					years.map(([year, yearPosts]) => (
+						<section class="year-group" data-year-group id={`year-${year}`}>
+							<h2 class="year-title">
+								<span>{year}</span>
+								<span class="year-count">
+									{yearPosts.length} {yearPosts.length === 1 ? 'post' : 'posts'}
+								</span>
+							</h2>
+							<div class="year-list">
+								{yearPosts.map((post) => (
+									<PostRow post={post} no={noOf.get(post.id)} />
+								))}
+							</div>
+						</section>
+					))
+				}
+				<div class="blog-empty" id="blog-empty" hidden>
+					<p class="blog-empty-title">Nothing matches that search.</p>
+					<p class="blog-empty-sub">Try a shorter word, a series name, or a year.</p>
+					<button type="button" class="blog-empty-reset" id="blog-empty-reset">Show all posts</button>
+				</div>
+			</div>
+		</main>
+
+		<aside class="blog-sidebar" aria-label="Blog sidebar">
+			<section class="side-card">
+				<h2 class="side-title">About this blog</h2>
+				<p>
+					Posts is where the partners write what doesn’t fit in a deck: why we passed, what we
+					shipped into other people’s repos, and short signals from the edge of capital + code.
+				</p>
+				<p class="side-note">Yes, it’s a blog. No, we won’t call it that.</p>
+			</section>
+
+			<section class="side-card side-subscribe">
+				<h2 class="side-title">Get new posts</h2>
+				<p>New posts land as they’re ready — no schedule, no spam. Grab the feed:</p>
+				<div class="side-feed">
+					<code class="side-feed-url">{rssURL}</code>
+					<button type="button" class="side-copy js-copy-feed" data-copy={rssURL}>Copy</button>
+				</div>
+				<a class="side-rss-btn" href={rssURL}>Subscribe via RSS ↗</a>
+				<p class="side-note">Prefer email? It’s 2026 — use a feed reader.</p>
+			</section>
+
+			<section class="side-card">
+				<h2 class="side-title">Browse by topic</h2>
+				<div class="side-topics">
+					{
+						topics.map(([tag, count]) => (
+							<a class="side-topic" href={url(`posts/tag/${slugify(tag)}`)}>
+								{tag}
+								<span class="side-topic-count">{count}</span>
+							</a>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="side-card">
+				<h2 class="side-title">Archive</h2>
+				<ul class="side-archive">
+					{
+						archiveYears.map((year) => (
+							<li>
+								<a href={`${url('posts')}#year-${year}`}>
+									<span>{year}</span>
+									<span class="side-archive-count">{yearCounts.get(year)}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</aside>
+	</div>
+</div>
+
+<script>
+	// Live search over the rendered rows (title/desc/series/tags/year).
+	// Also: "/" focuses the box, Esc clears it, the query syncs to ?q=.
+	const input = document.getElementById('post-search') as HTMLInputElement | null;
+	const clearBtn = document.getElementById('post-search-clear') as HTMLButtonElement | null;
+	const countEl = document.getElementById('post-count');
+	const emptyEl = document.getElementById('blog-empty');
+	const mainEl = document.getElementById('blog-main');
+	const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-post-row]'));
+	const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
+	const total = rows.length;
+
+	function applySearch(raw: string) {
+		const q = raw.trim().toLowerCase();
+		const terms = q.split(/\s+/).filter(Boolean);
+		let visible = 0;
+		for (const row of rows) {
+			const haystack = row.dataset.search ?? '';
+			const match = terms.every((t) => haystack.includes(t));
+			row.hidden = !match;
+			if (match) visible++;
+		}
+		for (const group of groups) {
+			const anyVisible = Array.from(group.querySelectorAll('[data-post-row]')).some(
+				(r) => !(r as HTMLElement).hidden,
+			);
+			group.hidden = !anyVisible;
+		}
+		mainEl?.classList.toggle('is-searching', q.length > 0);
+		if (emptyEl) emptyEl.hidden = visible !== 0;
+		if (clearBtn) clearBtn.hidden = q.length === 0;
+		if (countEl) {
+			countEl.textContent =
+				q.length === 0
+					? `${total} ${total === 1 ? 'post' : 'posts'}`
+					: `${visible} of ${total} ${total === 1 ? 'post' : 'posts'}`;
+		}
+	}
+
+	if (input) {
+		let debounce: ReturnType<typeof setTimeout> | undefined;
+		const syncURL = () => {
+			const v = input.value.trim();
+			const url = v ? `${location.pathname}?q=${encodeURIComponent(v)}` : location.pathname;
+			history.replaceState(null, '', url);
+		};
+		input.addEventListener('input', () => {
+			applySearch(input.value);
+			clearTimeout(debounce);
+			debounce = setTimeout(syncURL, 200);
+		});
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') {
+				input.value = '';
+				applySearch('');
+				syncURL();
+				input.blur();
+			}
+		});
+		clearBtn?.addEventListener('click', () => {
+			input.value = '';
+			applySearch('');
+			syncURL();
+			input.focus();
+		});
+		document.getElementById('blog-empty-reset')?.addEventListener('click', () => {
+			input.value = '';
+			applySearch('');
+			syncURL();
+			input.focus();
+		});
+		// "/" anywhere (outside a field) jumps to search.
+		document.addEventListener('keydown', (e) => {
+			if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+			const t = e.target as HTMLElement | null;
+			if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+			e.preventDefault();
+			input.focus();
+			input.select();
+		});
+		const initial = new URLSearchParams(location.search).get('q');
+		if (initial) {
+			input.value = initial;
+			applySearch(initial);
+		}
+	}
+
+	// "Copy feed URL" buttons (sidebar subscribe card).
+	for (const btn of document.querySelectorAll<HTMLButtonElement>('.js-copy-feed')) {
+		btn.addEventListener('click', async () => {
+			const text = btn.dataset.copy ?? '';
+			const original = btn.textContent;
+			try {
+				await navigator.clipboard.writeText(text);
+			} catch {
+				const ta = document.createElement('textarea');
+				ta.value = text;
+				document.body.appendChild(ta);
+				ta.select();
+				document.execCommand('copy');
+				ta.remove();
+			}
+			btn.textContent = 'Copied';
+			setTimeout(() => (btn.textContent = original), 1600);
+		});
+	}
+</script>
+
+<style>
+	.blog-page {
+		padding-top: 6rem;
+		min-height: 100vh;
+		background: var(--gray-50);
+	}
+
+	/* ---------- Masthead ---------- */
+	.blog-masthead {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 1.5rem 1.5rem 0;
+	}
+
+	.blog-eyebrow {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--gray-500);
+		margin-bottom: 1rem;
+	}
+
+	.blog-title {
+		font-size: clamp(2.75rem, 8vw, 4.5rem);
+		font-weight: 900;
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+		margin-bottom: 1.25rem;
+	}
+
+	.blog-sub {
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--gray-600);
+		max-width: 38rem;
+		margin-bottom: 1rem;
+	}
+
+	.blog-stats {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		color: var(--gray-500);
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		margin-bottom: 2rem;
+	}
+
+	.blog-stats strong {
+		color: var(--black);
+		font-weight: 700;
+	}
+
+	.blog-stats-rss {
+		font-weight: 700;
+		color: var(--black);
+		text-decoration: none;
+		border-bottom: 2px solid var(--black);
+	}
+
+	.blog-stats-rss:hover {
+		color: var(--gray-600);
+		border-bottom-color: var(--gray-400);
+	}
+
+	/* ---------- Layout ---------- */
+	.blog-layout {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 2.5rem 1.5rem 6rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 19rem;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	/* ---------- Search ---------- */
+	.blog-search {
+		position: relative;
+		display: flex;
+		align-items: center;
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		transition: border-color 0.15s ease;
+	}
+
+	.blog-search:focus-within {
+		border-color: var(--black);
+	}
+
+	.blog-search-icon {
+		padding-left: 1rem;
+		font-size: 1.1rem;
+		color: var(--gray-400);
+		pointer-events: none;
+	}
+
+	.blog-search-input {
+		flex: 1;
+		min-width: 0;
+		border: none;
+		outline: none;
+		background: transparent;
+		font-family: var(--font-mono);
+		font-size: 0.9375rem;
+		color: var(--black);
+		padding: 0.9rem 0.75rem;
+	}
+
+	.blog-search-input::placeholder {
+		color: var(--gray-400);
+	}
+
+	.blog-search-kbd {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--gray-500);
+		background: var(--gray-100);
+		border: 1px solid var(--gray-200);
+		border-bottom-width: 2px;
+		border-radius: 0.3rem;
+		padding: 0.1rem 0.45rem;
+		margin-right: 0.85rem;
+	}
+
+	.blog-search-input:not(:placeholder-shown) ~ .blog-search-kbd {
+		display: none;
+	}
+
+	.blog-search-clear {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		background: var(--black);
+		color: var(--white);
+		border: none;
+		border-radius: 999px;
+		padding: 0.4rem 0.85rem;
+		margin-right: 0.6rem;
+		cursor: pointer;
+	}
+
+	.blog-search-clear:hover {
+		background: var(--gray-700);
+	}
+
+	.blog-count {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--gray-400);
+		margin: 1rem 0 1.75rem;
+	}
+
+	/* ---------- Featured ---------- */
+	.featured {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 1rem;
+		overflow: hidden;
+		margin-bottom: 3rem;
+		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.featured:hover {
+		border-color: var(--black);
+		transform: translateY(-0.25rem);
+		box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+	}
+
+	.featured:focus-within {
+		border-color: var(--black);
+		outline: 2px solid var(--black);
+		outline-offset: 2px;
+	}
+
+	.featured-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.featured-body {
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.featured-pill {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		background: var(--black);
+		color: var(--white);
+		padding: 0.35rem 0.7rem;
+		border-radius: 999px;
+		margin-bottom: 1.25rem;
+	}
+
+	.featured-title {
+		font-size: 1.875rem;
+		font-weight: 900;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		margin-bottom: 0.85rem;
+	}
+
+	.featured-link {
+		text-decoration: none;
+	}
+
+	.featured-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.featured-link:focus-visible {
+		outline: none;
+	}
+
+	.featured:hover .featured-link {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+
+	.featured-desc {
+		font-size: 1rem;
+		line-height: 1.625;
+		color: var(--gray-600);
+		margin-bottom: 1.5rem;
+	}
+
+	.featured-meta {
+		margin-top: auto;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--gray-500);
+	}
+
+	.featured-series {
+		position: relative;
+		z-index: 1;
+		font-weight: 700;
+		color: var(--white);
+		background: var(--black);
+		padding: 0.3rem 0.6rem;
+		border-radius: 0.25rem;
+		text-decoration: none;
+	}
+
+	.featured-series:hover {
+		background: var(--gray-700);
+	}
+
+	.featured-read {
+		font-weight: 700;
+		color: var(--black);
+	}
+
+	/* While searching, the featured card collapses to a plain result row. */
+	.blog-main.is-searching .featured {
+		grid-template-columns: 1fr;
+		margin-bottom: 1rem;
+	}
+	.blog-main.is-searching .featured-media {
+		display: none;
+	}
+	.blog-main.is-searching .featured-body {
+		padding: 1.5rem;
+	}
+	.blog-main.is-searching .featured-title {
+		font-size: 1.375rem;
+	}
+	.blog-main.is-searching .featured-pill {
+		display: none;
+	}
+
+	/* ---------- Year groups ---------- */
+	.year-group {
+		margin-bottom: 3rem;
+		scroll-margin-top: 6rem;
+	}
+
+	.year-title {
+		font-family: var(--font-mono);
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		padding-bottom: 0.75rem;
+		margin-bottom: 1.25rem;
+		border-bottom: 2px solid var(--black);
+	}
+
+	.year-count {
+		font-size: 0.75rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-400);
+	}
+
+	.year-list {
+		display: grid;
+		gap: 1rem;
+	}
+
+	/* Rows dropped by the search filter. */
+	[data-post-row][hidden],
+	[data-year-group][hidden] {
+		display: none !important;
+	}
+
+	/* ---------- Empty state ---------- */
+	.blog-empty {
+		text-align: center;
+		padding: 4rem 1.5rem;
+		background: var(--white);
+		border: 1px dashed var(--gray-300);
+		border-radius: 1rem;
+	}
+
+	.blog-empty-title {
+		font-size: 1.25rem;
+		font-weight: 800;
+		margin-bottom: 0.5rem;
+	}
+
+	.blog-empty-sub {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		color: var(--gray-500);
+		margin-bottom: 1.5rem;
+	}
+
+	.blog-empty-reset {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		background: var(--black);
+		color: var(--white);
+		border: none;
+		border-radius: 999px;
+		padding: 0.7rem 1.4rem;
+		cursor: pointer;
+	}
+
+	.blog-empty-reset:hover {
+		background: var(--gray-700);
+	}
+
+	/* ---------- Sidebar ---------- */
+	.blog-sidebar {
+		position: sticky;
+		top: 6rem;
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.side-card {
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		padding: 1.4rem;
+		font-size: 0.9375rem;
+		line-height: 1.65;
+		color: var(--gray-700);
+	}
+
+	.side-title {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--black);
+		margin-bottom: 0.85rem;
+	}
+
+	.side-card p + p {
+		margin-top: 0.75rem;
+	}
+
+	.side-note {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		color: var(--gray-500);
+	}
+
+	.side-subscribe {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--gray-300);
+	}
+
+	.side-subscribe .side-title {
+		color: var(--white);
+	}
+
+	.side-subscribe .side-note {
+		color: var(--gray-500);
+	}
+
+	.side-feed {
+		display: flex;
+		gap: 0.5rem;
+		margin: 1rem 0;
+	}
+
+	.side-feed-url {
+		flex: 1;
+		min-width: 0;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--gray-200);
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: 0.5rem;
+		padding: 0.55rem 0.7rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.side-copy {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		background: var(--white);
+		color: var(--black);
+		border: none;
+		border-radius: 0.5rem;
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.side-copy:hover {
+		background: var(--gray-200);
+	}
+
+	.side-rss-btn {
+		display: block;
+		text-align: center;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		background: var(--white);
+		color: var(--black);
+		text-decoration: none;
+		border-radius: 0.5rem;
+		padding: 0.75rem 1rem;
+		margin-bottom: 0.9rem;
+	}
+
+	.side-rss-btn:hover {
+		background: var(--gray-200);
+	}
+
+	.side-topics {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.side-topic {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--gray-700);
+		background: var(--gray-100);
+		border: 1px solid var(--gray-200);
+		padding: 0.4rem 0.7rem;
+		border-radius: 999px;
+		text-decoration: none;
+		display: inline-flex;
+		gap: 0.4rem;
+		align-items: baseline;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.side-topic:hover {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--white);
+	}
+
+	.side-topic-count {
+		font-size: 0.625rem;
+		font-weight: 500;
+		color: var(--gray-400);
+	}
+
+	.side-topic:hover .side-topic-count {
+		color: var(--gray-300);
+	}
+
+	.side-archive {
+		display: grid;
+		gap: 0.15rem;
+	}
+
+	.side-archive a {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		font-family: var(--font-mono);
+		font-size: 0.9375rem;
+		font-weight: 700;
+		color: var(--black);
+		text-decoration: none;
+		padding: 0.45rem 0.25rem;
+		border-radius: 0.35rem;
+	}
+
+	.side-archive a:hover {
+		background: var(--gray-100);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.side-archive-count {
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--gray-400);
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 960px) {
+		.blog-layout {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+		.blog-sidebar {
+			position: static;
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.featured {
+			grid-template-columns: 1fr;
+		}
+		.featured-media img {
+			aspect-ratio: 1200 / 630;
+		}
+		.blog-sidebar {
+			grid-template-columns: 1fr;
+		}
+		.blog-search-kbd {
+			display: none;
+		}
+	}
+
+	/* Respect users who prefer no motion (see also the home strip). */
+	@media (prefers-reduced-motion: reduce) {
+		.featured,
+		.post-row {
+			transition: none;
+		}
+	}
+</style>

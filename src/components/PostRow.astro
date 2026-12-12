@@ -1,7 +1,11 @@
 ---
 // One row of the posts index. `no` is the post's global number, newest = highest.
+// Stretched-link card: the title link covers the row, but series/tag chips stay
+// real links on top (positioned above the stretched layer).
 import FormattedDate from './FormattedDate.astro';
 import { url } from '../consts';
+import { slugify } from '../lib/slug';
+import { readingMinutes, readingLabel } from '../lib/readingTime';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -12,70 +16,117 @@ interface Props {
 }
 
 const { post, no, dark = false } = Astro.props;
+const mins = readingMinutes(post.body);
+const searchText = [post.data.title, post.data.desc, post.data.series, ...post.data.tags, post.data.date.getUTCFullYear()]
+	.join(' ')
+	.toLowerCase()
+	.replace(/"/g, "'");
 ---
 
-<a
-	href={url(`posts/${post.id}`)}
+<article
 	class={dark ? 'post-row post-row-dark' : 'post-row'}
-	aria-label={post.data.title}
+	data-post-row
+	data-search={searchText}
 >
 	<span class="post-no">#{String(no).padStart(2, '0')}</span>
 	<div class="post-main">
-		<h2 class="post-title">{post.data.title}</h2>
+		<h3 class="post-title">
+			<a href={url(`posts/${post.id}`)} class="post-link">{post.data.title}</a>
+		</h3>
 		<p class="post-desc">{post.data.desc}</p>
-		{
-			<div class="post-tags">
-				{[post.data.series, ...post.data.tags].map((tag) => (
-					<span class="post-tag">{tag}</span>
-				))}
-			</div>
-		}
+		<div class="post-tags">
+			<a class="post-tag post-tag-series" href={url(`posts/tag/${slugify(post.data.series)}`)} aria-label={`More in ${post.data.series}`}>
+				{post.data.series}
+			</a>
+			{
+				post.data.tags.map((tag) => (
+					<a class="post-tag" href={url(`posts/tag/${slugify(tag)}`)} aria-label={`More posts tagged ${tag}`}>
+						{tag}
+					</a>
+				))
+			}
+		</div>
 	</div>
-	<div class="post-side">{post.data.date && <FormattedDate date={post.data.date} />}</div>
-</a>
+	<div class="post-side">
+		{post.data.date && <FormattedDate date={post.data.date} />}
+		<span class="post-read">{readingLabel(mins)}</span>
+		<span class="post-arrow" aria-hidden="true">→</span>
+	</div>
+</article>
 
 <style>
 	.post-row {
+		position: relative;
 		display: grid;
 		grid-template-columns: 3.5rem 1fr auto;
 		gap: 1rem;
 		align-items: start;
 		padding: 1.5rem;
 		background: var(--white);
-		border: 1px solid var(--gray-100);
+		border: 1px solid var(--gray-200);
 		border-radius: 0.75rem;
-		transition: border-color 0.3s ease, transform 0.3s ease;
+		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 	}
 
 	.post-row:hover {
 		border-color: var(--black);
 		transform: translateY(-0.25rem);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+	}
+
+	/* Keyboard focus lands on the title link; highlight the whole card. */
+	.post-row:focus-within {
+		border-color: var(--black);
+		outline: 2px solid var(--black);
+		outline-offset: 2px;
+	}
+
+	/* Stretched link: title anchor covers the card; chips sit above it. */
+	.post-link {
+		text-decoration: none;
+	}
+	.post-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.post-link:focus-visible {
+		outline: none;
+	}
+	.post-row:hover .post-link {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
 	}
 
 	.post-no {
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		color: var(--gray-400);
-		padding-top: 0.25rem;
+		padding-top: 0.3rem;
 	}
 
 	.post-title {
 		font-size: 1.375rem;
 		font-weight: 800;
 		letter-spacing: -0.015em;
+		line-height: 1.25;
 		margin-bottom: 0.5rem;
 	}
 
 	.post-desc {
 		font-size: 0.9375rem;
-		color: var(--gray-500);
+		color: var(--gray-600);
 		line-height: 1.625;
 	}
 
 	.post-tags {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.375rem;
-		margin-top: 0.75rem;
+		margin-top: 0.85rem;
+		position: relative;
+		z-index: 1;
 	}
 
 	.post-tag {
@@ -83,28 +134,87 @@ const { post, no, dark = false } = Astro.props;
 		font-size: 0.625rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: var(--gray-500);
+		color: var(--gray-600);
 		background: var(--gray-100);
 		padding: 0.25rem 0.5rem;
 		border-radius: 0.25rem;
 		font-weight: 700;
+		text-decoration: none;
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+
+	.post-tag:hover {
+		background: var(--black);
+		color: var(--white);
+	}
+
+	.post-tag:focus-visible {
+		outline: 2px solid var(--black);
+		outline-offset: 1px;
+	}
+
+	.post-tag-series {
+		background: var(--black);
+		color: var(--white);
+	}
+
+	.post-tag-series:hover {
+		background: var(--gray-700);
 	}
 
 	.post-side {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--gray-400);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.25rem;
 		padding-top: 0.35rem;
+		text-align: right;
+	}
+
+	.post-read {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-400);
 		white-space: nowrap;
+	}
+
+	.post-arrow {
+		margin-top: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		color: var(--black);
+		opacity: 0;
+		transform: translateX(-0.35rem);
+		transition: opacity 0.2s ease, transform 0.2s ease;
+	}
+
+	.post-row:hover .post-arrow,
+	.post-row:focus-within .post-arrow {
+		opacity: 1;
+		transform: translateX(0);
 	}
 
 	@media (max-width: 640px) {
 		.post-row {
 			grid-template-columns: 1fr;
-			gap: 0.5rem;
+			gap: 0.4rem;
+			padding: 1.25rem;
 		}
 		.post-side {
 			order: -1;
+			flex-direction: row;
+			align-items: center;
+			gap: 0.75rem;
+			padding-top: 0;
+			text-align: left;
+		}
+		.post-arrow {
+			display: none;
+		}
+		.post-no {
+			display: none;
 		}
 	}
 
@@ -116,6 +226,12 @@ const { post, no, dark = false } = Astro.props;
 
 	.post-row-dark:hover {
 		border-color: rgba(255, 255, 255, 0.3);
+		box-shadow: none;
+	}
+
+	.post-row-dark:focus-within {
+		border-color: rgba(255, 255, 255, 0.5);
+		outline-color: var(--white);
 	}
 
 	.post-row-dark .post-no {
@@ -131,11 +247,29 @@ const { post, no, dark = false } = Astro.props;
 	}
 
 	.post-row-dark .post-tag {
-		color: var(--gray-400);
-		background: rgba(255, 255, 255, 0.05);
+		color: var(--gray-300);
+		background: rgba(255, 255, 255, 0.06);
 	}
 
-	.post-row-dark .post-side {
+	.post-row-dark .post-tag:hover {
+		background: var(--white);
+		color: var(--black);
+	}
+
+	.post-row-dark .post-tag-series {
+		background: var(--white);
+		color: var(--black);
+	}
+
+	.post-row-dark .post-tag-series:hover {
+		background: var(--gray-300);
+	}
+
+	.post-row-dark .post-read {
 		color: var(--gray-500);
+	}
+
+	.post-row-dark .post-arrow {
+		color: var(--white);
 	}
 </style>

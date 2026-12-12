@@ -4,11 +4,11 @@
 //                        (DECISION NOTES -> /posts/tag/decision-notes)
 //   /posts/<entry-id>  — a single post
 import Layout from '../../layouts/Layout.astro';
-import PostsTabs from '../../components/PostsTabs.astro';
-import PostRow from '../../components/PostRow.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import { render, getCollection } from 'astro:content';
 import { slugify } from '../../lib/slug';
+import { readingMinutes, readingLabel } from '../../lib/readingTime';
 import { url, asset } from '../../consts';
 
 export async function getStaticPaths() {
@@ -52,7 +52,10 @@ const all = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() 
 const noOf = new Map(all.map((post, i) => [post.id, all.length - i]));
 
 const detail = props.kind === 'detail' ? props.post : null;
-const { Content } = detail ? await render(detail) : { Content: null };
+const rendered = detail ? await render(detail) : null;
+const Content = rendered?.Content ?? null;
+const headings = (rendered?.headings ?? []).filter((h) => h.depth >= 2);
+const showToc = headings.length >= 2;
 
 const detailDescription =
 	'Notes from the T3NK partners — decision notes, engineering logs and signals from the edge of capital + code.';
@@ -69,6 +72,34 @@ const image = detail
 	: asset(`/og/tag/${slugify(props.kind === 'feed' ? props.tag : '')}.png`);
 
 const siteURL = new URL('/', Astro.site).toString();
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const rssURL = new URL('rss.xml', Astro.site).toString();
+
+// --- Detail-page extras -----------------------------------------------------
+const mins = detail ? readingMinutes(detail.body) : 0;
+const detailIndex = detail ? all.findIndex((p) => p.id === detail.id) : -1;
+const newerPost = detail && detailIndex > 0 ? all[detailIndex - 1] : null;
+const olderPost = detail && detailIndex >= 0 && detailIndex < all.length - 1 ? all[detailIndex + 1] : null;
+
+const related = detail
+	? all
+			.filter((p) => p.id !== detail.id)
+			.map((p) => ({
+				post: p,
+				score:
+					(p.data.series === detail.data.series ? 3 : 0) +
+					p.data.tags.filter((t) => detail.data.tags.includes(t)).length * 2,
+			}))
+			.filter((r) => r.score > 0)
+			.sort((a, b) => b.score - a.score || b.post.data.date.getTime() - a.post.data.date.getTime())
+			.slice(0, 3)
+			.map((r) => r.post)
+	: [];
+
+const shareText = detail ? `${detail.data.title} — T3NK posts` : '';
+const xShareURL = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(canonicalURL)}`;
+const linkedInShareURL = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalURL)}`;
+
 const schemaJSON = detail
 	? JSON.stringify({
 			'@context': 'https://schema.org',
@@ -76,12 +107,17 @@ const schemaJSON = detail
 			headline: detail.data.title,
 			description: detail.data.desc,
 			datePublished: detail.data.date,
-			// Post series (T3NK, DECISION NOTES, ...) — schema.org articleSection.
-			articleSection: detail.data.tags,
+			inLanguage: 'en',
+			timeRequired: `PT${mins}M`,
+			keywords: detail.data.tags.join(', '),
+			articleSection: detail.data.series,
 			author: { '@id': `${siteURL}#organization` },
 			publisher: { '@id': `${siteURL}#organization` },
+			mainEntityOfPage: canonicalURL,
 		})
 	: null;
+
+const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === props.tag);
 ---
 
 <Layout
@@ -94,170 +130,868 @@ const schemaJSON = detail
 	{schemaJSON && <script is:inline type="application/ld+json" set:html={schemaJSON} />}
 	{
 		props.kind === 'feed' && (
-			<div class="posts-page">
-				<div class="posts-head">
-					<h1 class="posts-title">POSTS</h1>
-					<p class="posts-sub">Tagged “{props.tag}”.</p>
-					<PostsTabs active={slugify(props.tag)} />
-				</div>
-				<div class="posts-list">
-					{props.posts.map((post) => (
-						<PostRow post={post} no={noOf.get(post.id)} />
-					))}
-				</div>
-			</div>
+			<BlogIndex
+				title={feedLabel}
+				eyebrow={isSeriesFeed ? 'Posts — series feed' : 'Posts — topic feed'}
+				sub={
+					isSeriesFeed
+						? `Everything in the ${props.tag} series — ${feedCount} ${feedCount === 1 ? 'post' : 'posts'}, newest first.`
+						: `Every post tagged ${props.tag} — ${feedCount} ${feedCount === 1 ? 'post' : 'posts'}, newest first.`
+				}
+				posts={[...props.posts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime())}
+				activeSlug={isSeriesFeed ? slugify(props.tag) : ''}
+			/>
 		)
 	}
 
 	{
 		detail && (
-			<article class="post">
-				<div class="post-inner">
-					<a href={url('posts')} class="post-back">
-						← All posts
-					</a>
-
-					<h1 class="post-title">{detail.data.title}</h1>
-
-					<div class="post-meta">
-						{detail.data.date && <FormattedDate date={detail.data.date} />}
-						{[detail.data.series, ...detail.data.tags].map((tag) => (
-							<a href={url(`posts/tag/${slugify(tag)}`)} class="post-tag" aria-label={`More in ${tag}`}>
-								{tag}
-							</a>
-						))}
-					</div>
-
-					<p class="post-desc">{detail.data.desc}</p>
-
-					{Content && (
-						<div class="prose-basic post-body">
-							<Content />
-						</div>
-					)}
+			<>
+				<div class="reading-progress" aria-hidden="true">
+					<span id="reading-progress-bar" />
 				</div>
-			</article>
+				<article class="post">
+					<div class:list={['post-wrap', { 'has-toc': showToc }]}>
+						<header class="post-head">
+							<nav class="post-breadcrumb" aria-label="Breadcrumb">
+								<a href={url('posts')}>Posts</a>
+								<span aria-hidden="true">/</span>
+								<a href={url(`posts/tag/${slugify(detail.data.series)}`)}>{detail.data.series}</a>
+								<span aria-hidden="true">/</span>
+								<span aria-current="page">#{String(noOf.get(detail.id)).padStart(2, '0')}</span>
+							</nav>
+
+							<h1 class="post-title">{detail.data.title}</h1>
+
+							<div class="post-meta">
+								{detail.data.date && <FormattedDate date={detail.data.date} />}
+								<span aria-hidden="true">·</span>
+								<span>{readingLabel(mins)}</span>
+								<span aria-hidden="true">·</span>
+								<span>Post #{String(noOf.get(detail.id)).padStart(2, '0')}</span>
+							</div>
+
+							<div class="post-tags">
+								<a href={url(`posts/tag/${slugify(detail.data.series)}`)} class="post-tag post-tag-series">
+									{detail.data.series}
+								</a>
+								{detail.data.tags.map((tag) => (
+									<a href={url(`posts/tag/${slugify(tag)}`)} class="post-tag">
+										{tag}
+									</a>
+								))}
+							</div>
+
+							<p class="post-lede">{detail.data.desc}</p>
+
+							<div class="post-share">
+								<button type="button" class="share-btn js-copy" data-copy={canonicalURL}>
+									Copy link
+								</button>
+								<a class="share-btn" href={xShareURL} target="_blank" rel="noopener noreferrer">
+									Post to X ↗
+								</a>
+								<a class="share-btn" href={linkedInShareURL} target="_blank" rel="noopener noreferrer">
+									LinkedIn ↗
+								</a>
+							</div>
+						</header>
+
+						{showToc && (
+							<aside class="post-toc-col">
+								<details class="post-toc" id="post-toc" open>
+									<summary>On this page</summary>
+									<nav aria-label="Table of contents">
+										<ul>
+											{headings.map((h) => (
+												<li class:list={[`toc-depth-${h.depth}`]}>
+													<a href={`#${h.slug}`} data-toc-link={h.slug}>
+														{h.text}
+													</a>
+												</li>
+											))}
+										</ul>
+									</nav>
+								</details>
+							</aside>
+						)}
+
+						<div class="post-content">
+							{Content && (
+								<div class="prose-basic post-body" id="post-body">
+									<Content />
+								</div>
+							)}
+
+							<p class="post-endmark">
+								<span aria-hidden="true">■</span> #{String(noOf.get(detail.id)).padStart(2, '0')} — end of post
+								<a href="#top" class="post-totop" id="post-totop" hidden>
+									Back to top ↑
+								</a>
+							</p>
+
+							<section class="post-subscribe" aria-label="Subscribe to new posts">
+								<div>
+									<h2>Get new posts like this one</h2>
+									<p>
+										Posts land as they’re ready — decision notes, engineering logs and signals, no schedule.
+										Follow along in your reader of choice.
+									</p>
+								</div>
+								<div class="post-subscribe-actions">
+									<a class="subscribe-btn" href={rssURL}>
+										Subscribe via RSS ↗
+									</a>
+									<button type="button" class="subscribe-btn-outline js-copy" data-copy={rssURL}>
+										Copy feed URL
+									</button>
+									<a class="subscribe-all" href={url('posts')}>
+										Browse all posts →
+									</a>
+								</div>
+							</section>
+
+							{(newerPost || olderPost) && (
+								<nav class="post-neighbors" aria-label="More posts">
+									{olderPost ? (
+										<a class="neighbor-card" href={url(`posts/${olderPost.id}`)}>
+											<span class="neighbor-label">← Older post</span>
+											<span class="neighbor-title">{olderPost.data.title}</span>
+											<span class="neighbor-meta">
+												#{String(noOf.get(olderPost.id)).padStart(2, '0')} ·{' '}
+												{olderPost.data.date.toISOString().slice(0, 10)}
+											</span>
+										</a>
+									) : (
+										<span />
+									)}
+									{newerPost ? (
+										<a class="neighbor-card neighbor-next" href={url(`posts/${newerPost.id}`)}>
+											<span class="neighbor-label">Newer post →</span>
+											<span class="neighbor-title">{newerPost.data.title}</span>
+											<span class="neighbor-meta">
+												#{String(noOf.get(newerPost.id)).padStart(2, '0')} ·{' '}
+												{newerPost.data.date.toISOString().slice(0, 10)}
+											</span>
+										</a>
+									) : (
+										<span />
+									)}
+								</nav>
+							)}
+
+							{related.length > 0 && (
+								<section class="post-related" aria-label="Related posts">
+									<h2 class="related-title">Related posts</h2>
+									<div class="related-grid">
+										{related.map((post) => (
+											<article class="related-card">
+												<div class="related-media" aria-hidden="true">
+													<img src={asset(`/og/${post.id}.png`)} alt="" width="1200" height="630" loading="lazy" />
+												</div>
+												<div class="related-body">
+													<p class="related-meta">
+														{post.data.date && <FormattedDate date={post.data.date} />}
+														<span>{readingLabel(readingMinutes(post.body))}</span>
+														<span>#{String(noOf.get(post.id)).padStart(2, '0')}</span>
+													</p>
+													<h3 class="related-heading">
+														<a href={url(`posts/${post.id}`)} class="related-link">
+															{post.data.title}
+														</a>
+													</h3>
+													<p class="related-desc">{post.data.desc}</p>
+													<p class="related-series">{post.data.series}</p>
+												</div>
+											</article>
+										))}
+									</div>
+								</section>
+							)}
+						</div>
+					</div>
+				</article>
+			</>
 		)
 	}
 </Layout>
 
+<script>
+	// Reading progress bar (detail pages only — elements absent elsewhere).
+	const bar = document.getElementById('reading-progress-bar');
+	const body = document.getElementById('post-body');
+	if (bar && body) {
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const rect = body.getBoundingClientRect();
+			const total = rect.height - window.innerHeight + 160;
+			let p = total > 0 ? -rect.top / total : rect.top < 0 ? 1 : 0;
+			p = Math.min(1, Math.max(0, p));
+			bar.style.width = `${p * 100}%`;
+		};
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+		addEventListener('scroll', onScroll, { passive: true });
+		addEventListener('resize', onScroll);
+		update();
+	}
+
+	// "Back to top" appears once the reader is deep into the post.
+	const toTop = document.getElementById('post-totop');
+	if (toTop && body) {
+		const toggle = () => {
+			toTop.hidden = body.getBoundingClientRect().top > -600;
+		};
+		addEventListener('scroll', toggle, { passive: true });
+		toggle();
+		toTop.addEventListener('click', (e) => {
+			e.preventDefault();
+			scrollTo({ top: 0, behavior: 'smooth' });
+		});
+	}
+
+	// Copy buttons (share link / feed URL).
+	for (const btn of document.querySelectorAll<HTMLButtonElement>('.js-copy')) {
+		btn.addEventListener('click', async () => {
+			const text = btn.dataset.copy ?? '';
+			const original = btn.textContent;
+			try {
+				await navigator.clipboard.writeText(text);
+			} catch {
+				const ta = document.createElement('textarea');
+				ta.value = text;
+				document.body.appendChild(ta);
+				ta.select();
+				document.execCommand('copy');
+				ta.remove();
+			}
+			btn.textContent = 'Copied ✓';
+			setTimeout(() => {
+				if (original) btn.textContent = original;
+			}, 1600);
+		});
+	}
+
+	// Table-of-contents scrollspy + close the mobile TOC after jumping.
+	const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+	if (tocLinks.length > 0 && body) {
+		const linkOf = new Map(Array.from(tocLinks).map((a) => [a.dataset.tocLink, a]));
+		const setActive = (slug: string | undefined) => {
+			for (const a of tocLinks) a.classList.toggle('is-active', a.dataset.tocLink === slug);
+			linkOf.get(slug ?? '')?.scrollIntoView({ block: 'nearest' });
+		};
+		const spy = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) setActive((entry.target as HTMLElement).id);
+				}
+			},
+			{ rootMargin: '-72px 0px -70% 0px', threshold: 0 },
+		);
+		for (const heading of body.querySelectorAll('h2[id], h3[id]')) spy.observe(heading);
+		const toc = document.getElementById('post-toc') as HTMLDetailsElement | null;
+		// Rendered open (desktop rail / no-JS); collapse to a toggle on small screens.
+		if (window.innerWidth < 1152) toc?.removeAttribute('open');
+		for (const a of tocLinks) {
+			a.addEventListener('click', () => {
+				setActive(a.dataset.tocLink);
+				if (window.innerWidth < 1152) toc?.removeAttribute('open');
+			});
+		}
+	}
+</script>
+
 <style>
-	.posts-page {
-		padding-top: 6rem;
-		min-height: 100vh;
-		background: var(--gray-50);
+	/* ---------- Reading progress ---------- */
+	.reading-progress {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		z-index: 60;
+		background: transparent;
 	}
 
-	.posts-head {
-		max-width: 56rem;
-		margin: 0 auto 3rem;
-		padding: 1.5rem 1.5rem 0;
+	#reading-progress-bar {
+		display: block;
+		height: 100%;
+		width: 0;
+		background: var(--black);
 	}
 
-	.posts-title {
-		font-size: 2.25rem;
-		font-weight: 900;
-		margin-bottom: 1rem;
-		letter-spacing: -0.025em;
-	}
-
-	.posts-sub {
-		font-size: 1.125rem;
-		color: var(--gray-500);
-		font-family: var(--font-mono);
-	}
-
-	.posts-list {
-		max-width: 56rem;
-		margin: 0 auto;
-		padding: 0 1.5rem 6rem;
-		display: grid;
-		gap: 1rem;
-	}
-
-	/* Detail page */
+	/* ---------- Layout ---------- */
 	.post {
 		background: var(--gray-50);
-		padding-bottom: 8rem;
+		padding: 6rem 1.5rem 7rem;
 	}
 
-	.post-inner {
-		max-width: 56rem;
+	.post-wrap {
+		max-width: 44rem;
 		margin: 0 auto;
-		/* 6rem clears the fixed header — same spacer as the other pages. */
-		padding: 6rem 1.5rem 0;
+		display: grid;
+		grid-template-columns: 1fr;
 	}
 
-	.post-back {
+	.post-wrap.has-toc {
+		grid-template-areas: 'head' 'toc' 'content';
+	}
+
+	.post-wrap:not(.has-toc) {
+		grid-template-areas: 'head' 'content';
+	}
+
+	.post-head {
+		grid-area: head;
+	}
+
+	.post-toc-col {
+		grid-area: toc;
+	}
+
+	.post-content {
+		grid-area: content;
+		min-width: 0;
+	}
+
+	@media (min-width: 1152px) {
+		.post-wrap.has-toc {
+			max-width: 68rem;
+			grid-template-columns: 15rem minmax(0, 44rem);
+			column-gap: 3rem;
+			grid-template-areas: '. head' 'toc content';
+			justify-content: center;
+		}
+
+		.post-toc-col {
+			position: sticky;
+			top: 6rem;
+			align-self: start;
+			max-height: calc(100vh - 8rem);
+			overflow-y: auto;
+		}
+	}
+
+	/* ---------- Header ---------- */
+	.post-breadcrumb {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--gray-500);
-		transition: color 0.15s ease;
+		letter-spacing: 0.08em;
+		color: var(--gray-400);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-bottom: 2rem;
 	}
 
-	.post-back:hover {
+	.post-breadcrumb a {
+		color: var(--gray-500);
+		text-decoration: none;
+	}
+
+	.post-breadcrumb a:hover {
 		color: var(--black);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.post-title {
-		font-size: 2.75rem;
+		font-size: clamp(2.25rem, 6vw, 3.5rem);
 		font-weight: 900;
 		letter-spacing: -0.025em;
-		margin: 2.5rem 0 1.5rem;
+		line-height: 1.08;
+		margin-bottom: 1.5rem;
 	}
 
 	.post-meta {
 		display: flex;
-		align-items: center;
-		gap: 0.75rem;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.6rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
 		color: var(--gray-500);
-		margin-bottom: 1rem;
+		margin-bottom: 1.25rem;
 	}
 
-	/* Series chip in the meta row — breadcrumb into the series feed. */
-	.post-meta .post-tag {
+	.post-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin-bottom: 2rem;
+	}
+
+	.post-tag {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
 		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		letter-spacing: 0.06em;
+		font-weight: 700;
+		color: var(--gray-600);
 		background: var(--white);
 		border: 1px solid var(--gray-200);
-		padding: 0.25rem 0.5rem;
-		border-radius: 0.25rem;
-		font-weight: 700;
+		padding: 0.35rem 0.65rem;
+		border-radius: 999px;
+		text-decoration: none;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 	}
 
-	.post-meta a.post-tag:hover {
+	.post-tag:hover {
 		background: var(--black);
 		border-color: var(--black);
 		color: var(--white);
 	}
 
-	.post-meta a.post-tag:focus-visible {
+	.post-tag:focus-visible {
 		outline: 2px solid var(--black);
 		outline-offset: 1px;
 	}
 
-	.post-desc {
-		font-size: 1.125rem;
-		color: var(--gray-500);
-		font-family: var(--font-mono);
-		line-height: 1.625;
-		max-width: 42rem;
-		margin-bottom: 2.5rem;
+	.post-tag-series {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--white);
+	}
+
+	.post-tag-series:hover {
+		background: var(--gray-700);
+		border-color: var(--gray-700);
+	}
+
+	.post-lede {
+		font-size: 1.25rem;
+		line-height: 1.6;
+		color: var(--gray-700);
+		max-width: 38rem;
+		margin-bottom: 2rem;
+	}
+
+	.post-share {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
 		padding-bottom: 2.5rem;
+		margin-bottom: 2.5rem;
 		border-bottom: 1px solid var(--gray-200);
 	}
 
-	.post-body {
+	.share-btn {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--black);
+		background: var(--white);
+		border: 1px solid var(--gray-300);
+		border-radius: 999px;
+		padding: 0.55rem 1rem;
+		cursor: pointer;
+		text-decoration: none;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.share-btn:hover {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--white);
+	}
+
+	/* ---------- Table of contents ---------- */
+	.post-toc {
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		padding: 1rem 1.25rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.post-toc summary {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.post-toc summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.post-toc summary::after {
+		content: ' +';
+		color: var(--gray-400);
+	}
+
+	.post-toc[open] summary::after {
+		content: ' −';
+	}
+
+	.post-toc ul {
+		margin-top: 0.85rem;
+		display: grid;
+		gap: 0.15rem;
+	}
+
+	.post-toc li a {
+		display: block;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--gray-600);
+		text-decoration: none;
+		padding: 0.3rem 0.5rem;
+		border-left: 2px solid var(--gray-200);
+	}
+
+	.post-toc li.toc-depth-3 a {
+		padding-left: 1.25rem;
+		font-size: 0.8125rem;
+	}
+
+	.post-toc li a:hover {
 		color: var(--black);
 	}
 
-	@media (min-width: 768px) {
-		.post-title {
-			font-size: 4rem;
+	.post-toc li a.is-active {
+		color: var(--black);
+		font-weight: 700;
+		border-left-color: var(--black);
+	}
+
+	/* Desktop rail: always visible (the <details> is mobile chrome), sticky. */
+	@media (min-width: 1152px) {
+		.post-toc {
+			border: none;
+			background: transparent;
+			padding: 0;
+			margin-bottom: 0;
+		}
+		.post-toc summary {
+			display: none;
+		}
+		.post-toc nav ul {
+			margin-top: 0;
+		}
+		/* Beat the UA `[details:not([open])]` collapse on desktop. */
+		.post-toc:not([open]) nav {
+			display: block;
+		}
+	}
+
+	/* ---------- Body ---------- */
+	.post-body {
+		color: var(--gray-800);
+		font-size: 1.0625rem;
+	}
+
+	.post-endmark {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--gray-400);
+		margin: 3rem 0 2.5rem;
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.post-totop {
+		margin-left: auto;
+		color: var(--gray-500);
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	.post-totop:hover {
+		color: var(--black);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* ---------- Subscribe strip ---------- */
+	.post-subscribe {
+		background: var(--black);
+		color: var(--white);
+		border-radius: 1rem;
+		padding: 2rem;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 1.5rem;
+		align-items: center;
+		margin-bottom: 3rem;
+	}
+
+	.post-subscribe h2 {
+		font-size: 1.375rem;
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		margin-bottom: 0.6rem;
+	}
+
+	.post-subscribe p {
+		color: var(--gray-400);
+		line-height: 1.625;
+		max-width: 30rem;
+	}
+
+	.post-subscribe-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		align-items: stretch;
+		text-align: center;
+	}
+
+	.subscribe-btn {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: var(--white);
+		color: var(--black);
+		text-decoration: none;
+		border-radius: 0.5rem;
+		padding: 0.8rem 1.2rem;
+	}
+
+	.subscribe-btn:hover {
+		background: var(--gray-200);
+	}
+
+	.subscribe-btn-outline {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: transparent;
+		color: var(--white);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 0.5rem;
+		padding: 0.8rem 1.2rem;
+		cursor: pointer;
+	}
+
+	.subscribe-btn-outline:hover {
+		border-color: var(--white);
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.subscribe-all {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		color: var(--gray-300);
+		text-decoration: none;
+	}
+
+	.subscribe-all:hover {
+		color: var(--white);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* ---------- Prev / next ---------- */
+	.post-neighbors {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		margin-bottom: 3.5rem;
+	}
+
+	.neighbor-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		padding: 1.4rem;
+		text-decoration: none;
+		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+
+	.neighbor-card:hover {
+		border-color: var(--black);
+		transform: translateY(-0.2rem);
+	}
+
+	.neighbor-card:focus-visible {
+		outline: 2px solid var(--black);
+		outline-offset: 2px;
+	}
+
+	.neighbor-next {
+		text-align: right;
+		align-items: flex-end;
+	}
+
+	.neighbor-label {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--gray-400);
+	}
+
+	.neighbor-title {
+		font-size: 1.0625rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		color: var(--black);
+	}
+
+	.neighbor-meta {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--gray-400);
+	}
+
+	/* ---------- Related ---------- */
+	.related-title {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		padding-bottom: 0.75rem;
+		margin-bottom: 1.5rem;
+		border-bottom: 2px solid var(--black);
+	}
+
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+	}
+
+	.related-card {
+		position: relative;
+		background: var(--white);
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.related-card:hover {
+		border-color: var(--black);
+		transform: translateY(-0.25rem);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+	}
+
+	.related-card:focus-within {
+		border-color: var(--black);
+		outline: 2px solid var(--black);
+		outline-offset: 2px;
+	}
+
+	.related-media img {
+		width: 100%;
+		aspect-ratio: 1200 / 630;
+		object-fit: cover;
+	}
+
+	.related-body {
+		padding: 1.15rem 1.25rem 1.35rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.related-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--gray-500);
+		margin-bottom: 0.6rem;
+	}
+
+	.related-heading {
+		font-size: 1.0625rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		margin-bottom: 0.5rem;
+	}
+
+	.related-link {
+		text-decoration: none;
+	}
+
+	.related-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.related-link:focus-visible {
+		outline: none;
+	}
+
+	.related-card:hover .related-link {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+
+	.related-desc {
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--gray-600);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		margin-bottom: 1rem;
+	}
+
+	.related-series {
+		margin-top: auto;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-500);
+	}
+
+	@media (max-width: 900px) {
+		.related-grid {
+			grid-template-columns: 1fr;
+		}
+		.post-subscribe {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.post-neighbors {
+			grid-template-columns: 1fr;
+		}
+		.neighbor-next {
+			text-align: left;
+			align-items: flex-start;
 		}
 	}
 </style>
