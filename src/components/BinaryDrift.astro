@@ -1,7 +1,9 @@
 ---
 // Binary drift: JetBrains Mono 0/1 glyphs drifting slowly upward on white,
-// gently repelled by the cursor, occasionally flipping bit. Fills the
-// hero's empty corners; a radial mask fades it behind the central text.
+// strongly repelled by the cursor (with pointer-velocity drag and a slight
+// swirl), brightening and flipping as they pass near it, and occasionally
+// flipping bit on their own. Fills the hero's empty corners; a radial mask
+// fades it behind the central text.
 // Pauses when off-screen; prefers-reduced-motion gets one static frame.
 // Canvas text API only — no images, no library.
 ---
@@ -26,16 +28,22 @@
 			size: number;
 			alpha: number;
 			ch: string;
+			hot: boolean;
 		};
 		let W = 0;
 		let H = 0;
 		let pts: P[] = [];
 		let mx = -9999;
 		let my = -9999;
+		let pmx = 0;
+		let pmy = 0;
+		let pvx = 0;
+		let pvy = 0;
+		let hasLast = false;
 		let raf = 0;
 		let visible = true;
 
-		const REPEL = 80;
+		const REPEL = 140;
 
 		const seed = () => {
 			const n = Math.max(26, Math.min(80, Math.round((W * H) / 10000)));
@@ -52,6 +60,7 @@
 					size: 10 + Math.random() * 7,
 					alpha: 0.14 + Math.random() * 0.3,
 					ch: Math.random() < 0.5 ? '0' : '1',
+					hot: false,
 				};
 			});
 		};
@@ -73,6 +82,11 @@
 			ctx.textAlign = 'center';
 			ctx.textBaseline = 'middle';
 
+			// Pointer velocity decays between move events so a stopped
+			// cursor stops dragging glyphs with it.
+			pvx *= Math.pow(0.9, dt);
+			pvy *= Math.pow(0.9, dt);
+
 			for (const p of pts) {
 				if (dt > 0) {
 					const dx = p.x - mx;
@@ -80,13 +94,24 @@
 					const d2 = dx * dx + dy * dy;
 					if (d2 < REPEL * REPEL && d2 > 0.01) {
 						const d = Math.sqrt(d2);
-						const f = ((REPEL - d) / REPEL) * 0.06 * dt;
-						p.vx += (dx / d) * f;
-						p.vy += (dy / d) * f;
+						const ux = dx / d;
+						const uy = dy / d;
+						const fall = 1 - d / REPEL;
+						// Radial push (quadratic falloff) + tangential swirl,
+						// plus a drag along the pointer's own velocity.
+						const f = fall * fall * 0.35 * dt;
+						p.vx += ux * f + -uy * f * 0.45 + pvx * 0.012 * fall * dt;
+						p.vy += uy * f + ux * f * 0.45 + pvy * 0.012 * fall * dt;
 					}
 					// Relax back toward the home drift so cursor pushes stay local.
-					p.vx += (p.hx - p.vx) * 0.02 * dt;
-					p.vy += (p.hy - p.vy) * 0.02 * dt;
+					p.vx += (p.hx - p.vx) * 0.015 * dt;
+					p.vy += (p.hy - p.vy) * 0.015 * dt;
+					// Cap speed so a fast flick can't launch glyphs across the hero.
+					const sp = Math.hypot(p.vx, p.vy);
+					if (sp > 3.2) {
+						p.vx = (p.vx / sp) * 3.2;
+						p.vy = (p.vy / sp) * 3.2;
+					}
 					p.x += p.vx * dt;
 					p.y += p.vy * dt;
 					if (p.x < -14) p.x = W + 14;
@@ -98,8 +123,18 @@
 					if (p.y > H + 14) p.y = -14;
 					if (Math.random() < 0.003 * dt) p.ch = p.ch === '0' ? '1' : '0';
 				}
-				ctx.font = `700 ${p.size}px "JetBrains Mono", ui-monospace, monospace`;
-				ctx.fillStyle = `rgba(0, 0, 0, ${p.alpha})`;
+				// Near the cursor: brighten, grow slightly, flip once on entry.
+				const hd = Math.hypot(p.x - mx, p.y - my);
+				const near = hd < REPEL;
+				if (near && !p.hot) {
+					p.ch = p.ch === '0' ? '1' : '0';
+					p.hot = true;
+				} else if (!near) {
+					p.hot = false;
+				}
+				const boost = near ? 1 - hd / REPEL : 0;
+				ctx.font = `700 ${p.size * (1 + boost * 0.35)}px "JetBrains Mono", ui-monospace, monospace`;
+				ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(0.85, p.alpha + boost * 0.45)})`;
 				ctx.fillText(p.ch, p.x, p.y);
 			}
 		};
@@ -126,10 +161,21 @@
 			const rect = canvas.getBoundingClientRect();
 			mx = e.clientX - rect.left;
 			my = e.clientY - rect.top;
+			if (hasLast) {
+				// Smoothed pointer velocity (px per event) for the drag force.
+				pvx += (mx - pmx - pvx) * 0.35;
+				pvy += (my - pmy - pvy) * 0.35;
+			}
+			pmx = mx;
+			pmy = my;
+			hasLast = true;
 		});
 		host.addEventListener('pointerleave', () => {
 			mx = -9999;
 			my = -9999;
+			pvx = 0;
+			pvy = 0;
+			hasLast = false;
 		});
 		window.addEventListener('resize', resize);
 
@@ -155,7 +201,7 @@
 		height: 100%;
 		pointer-events: none;
 		/* Fade out behind the centred hero text; strongest at the edges */
-		-webkit-mask-image: radial-gradient(ellipse 62% 52% at 50% 50%, transparent 22%, #000 76%);
-		mask-image: radial-gradient(ellipse 62% 52% at 50% 50%, transparent 22%, #000 76%);
+		-webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 18%, #000 68%);
+		mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 18%, #000 68%);
 	}
 </style>
