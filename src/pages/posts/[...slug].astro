@@ -42,8 +42,11 @@ export async function getStaticPaths() {
 }
 
 const props = Astro.props;
+// The T3NK series feed would read "T3NK — Posts — T3NK" once BaseHead appends
+// the brand suffix, so label that one series "The firm" instead of the brand.
+const feedLabel = props.kind === 'feed' && props.tag === 'T3NK' ? 'The firm' : props.kind === 'feed' ? props.tag : '';
 const pageTitle =
-	props.kind === 'detail' ? props.post.data.title : props.kind === 'feed' ? `${props.tag} — Posts` : 'Posts';
+	props.kind === 'detail' ? props.post.data.title : props.kind === 'feed' ? `${feedLabel} — Posts` : 'Posts';
 // Global numbering: newest = highest, so a post keeps its number everywhere.
 const all = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const noOf = new Map(all.map((post, i) => [post.id, all.length - i]));
