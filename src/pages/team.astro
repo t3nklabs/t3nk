@@ -1,9 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Team from '../components/sections/Team.astro';
+import { asset } from '../consts';
 ---
 
-<Layout title="The Team" description="The engineers and operators behind T3NK">
+<Layout
+	title="The Team"
+	description="The engineers and operators behind T3NK"
+	image={asset('/og/team.png')}
+	imageAlt="THE TEAM — the engineers and operators behind T3NK. We work inside the companies we back."
+>
 	<div class="team-light">
 		<Team />
 	</div>

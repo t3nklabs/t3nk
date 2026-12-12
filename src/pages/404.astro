@@ -1,9 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { url } from '../consts';
+import { url, asset } from '../consts';
 ---
 
-<Layout title="Page not found" description="This page has moved or no longer exists.">
+<Layout
+	title="Page not found"
+	description="This page has moved or no longer exists."
+	image={asset('/og/404.png')}
+	imageAlt="404 — this page moved. The work is still here."
+>
 	<div class="nf">
 		<div class="nf-inner">
 			<p class="eyebrow nf-eyebrow">404 / NOT FOUND</p>
