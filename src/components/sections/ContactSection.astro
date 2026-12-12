@@ -2,7 +2,7 @@
 // Ported from deer.capital's contact section (light, centered pitch block
 // with stats row + embedded site footer). Replaces the dark two-card layout.
 import Icon from '../Icon.astro';
-import { url, CONTACT_EMAIL } from '../../consts';
+import { url } from '../../consts';
 
 const year = new Date().getFullYear();
 ---
@@ -26,10 +26,6 @@ const year = new Date().getFullYear();
 
 		<p class="contact-note">
 			// We respond to every founder. No deck required for first contact.
-		</p>
-
-		<p class="contact-alt">
-			Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} class="contact-alt-link">{CONTACT_EMAIL}</a>
 		</p>
 	</div>
 
@@ -108,25 +104,6 @@ const year = new Date().getFullYear();
 		font-size: 0.875rem;
 		font-family: var(--font-mono);
 		color: var(--gray-500);
-	}
-
-	/* Secondary channel below the aside — the primary CTA goes to /contact */
-	.contact-alt {
-		margin-top: 0.75rem;
-		font-size: 0.875rem;
-		font-family: var(--font-mono);
-		color: var(--gray-400);
-	}
-
-	.contact-alt-link {
-		color: var(--gray-600);
-		border-bottom: 2px solid var(--gray-300);
-		transition: color 0.3s ease, border-color 0.3s ease;
-	}
-
-	.contact-alt-link:hover {
-		color: var(--black);
-		border-color: var(--black);
 	}
 
 	/* Embedded site footer strip */
