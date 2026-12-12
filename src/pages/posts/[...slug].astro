@@ -893,6 +893,8 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 
 	.related-media img {
 		width: 100%;
+		/* height:auto overrides the height="630" attribute (see BlogIndex). */
+		height: auto;
 		aspect-ratio: 1200 / 630;
 		object-fit: cover;
 		border: 1px solid var(--gray-200);
