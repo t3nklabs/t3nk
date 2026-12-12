@@ -9,7 +9,7 @@ import PostRow from './PostRow.astro';
 import FormattedDate from './FormattedDate.astro';
 import { slugify } from '../lib/slug';
 import { readingMinutes, readingLabel } from '../lib/readingTime';
-import { url, asset } from '../consts';
+import { url } from '../consts';
 
 interface Props {
 	/** Masthead H1. */
@@ -98,9 +98,6 @@ const featuredSearch = featured
 			{
 				featured && (
 					<article class="featured" data-post-row data-featured data-search={featuredSearch}>
-						<div class="featured-media" aria-hidden="true">
-							<img src={asset(`/og/${featured.id}.png`)} alt="" width="1200" height="630" loading="eager" />
-						</div>
 						<div class="featured-body">
 							<p class="featured-pill">
 								Latest — #{String(featuredNo).padStart(2, '0')}
@@ -477,13 +474,10 @@ const featuredSearch = featured
 	}
 
 	/* ---------- Featured ---------- */
-	/* Editorial hero on white: no box — a heavy top rule, image on top,
-	   then the type. */
+	/* Editorial hero on white: no box, no image (the OG cards just repeat the
+	   title) — a heavy top rule and oversized type do the work. */
 	.featured {
 		position: relative;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.75rem;
 		border-top: 3px solid var(--black);
 		padding-top: 2rem;
 		margin-bottom: 3rem;
@@ -492,17 +486,6 @@ const featuredSearch = featured
 	.featured:focus-within {
 		outline: 2px solid var(--black);
 		outline-offset: 4px;
-	}
-
-	.featured-media img {
-		width: 100%;
-		/* height:auto overrides the height="630" attribute, which otherwise
-		   wins over aspect-ratio and stretches the box to a fixed 630px. */
-		height: auto;
-		aspect-ratio: 1200 / 630;
-		object-fit: cover;
-		border: 1px solid var(--gray-200);
-		border-radius: 0.75rem;
 	}
 
 	.featured-body {
@@ -526,7 +509,7 @@ const featuredSearch = featured
 	}
 
 	.featured-title {
-		font-size: 2.125rem;
+		font-size: clamp(2rem, 4.5vw, 2.75rem);
 		font-weight: 900;
 		letter-spacing: -0.02em;
 		line-height: 1.12;
@@ -595,13 +578,8 @@ const featuredSearch = featured
 
 	/* While searching, the featured block collapses to a plain result row. */
 	.blog-main.is-searching .featured {
-		grid-template-columns: 1fr;
-		gap: 0;
 		padding-top: 1.25rem;
 		margin-bottom: 1rem;
-	}
-	.blog-main.is-searching .featured-media {
-		display: none;
 	}
 	.blog-main.is-searching .featured-title {
 		font-size: 1.375rem;
@@ -883,9 +861,6 @@ const featuredSearch = featured
 	}
 
 	@media (max-width: 640px) {
-		.featured-media img {
-			aspect-ratio: 1200 / 630;
-		}
 		.blog-sidebar {
 			grid-template-columns: 1fr;
 		}
@@ -970,9 +945,6 @@ const featuredSearch = featured
 		}
 		.featured-title {
 			color: var(--white);
-		}
-		.featured-media img {
-			border-color: rgba(255, 255, 255, 0.16);
 		}
 		.featured-desc {
 			color: var(--gray-300);

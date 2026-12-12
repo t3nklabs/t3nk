@@ -287,9 +287,6 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 									<div class="related-grid">
 										{related.map((post) => (
 											<article class="related-card">
-												<div class="related-media" aria-hidden="true">
-													<img src={asset(`/og/${post.id}.png`)} alt="" width="1200" height="630" loading="lazy" />
-												</div>
 												<div class="related-body">
 													<p class="related-meta">
 														{post.data.date && <FormattedDate date={post.data.date} />}
@@ -877,7 +874,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		gap: 2rem;
 	}
 
-	/* Ruled columns on white: top rule, image, then type. */
+	/* Ruled columns on white: top rule, then type. */
 	.related-card {
 		position: relative;
 		border-top: 2px solid var(--black);
@@ -889,17 +886,6 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	.related-card:focus-within {
 		outline: 2px solid var(--black);
 		outline-offset: 2px;
-	}
-
-	.related-media img {
-		width: 100%;
-		/* height:auto overrides the height="630" attribute (see BlogIndex). */
-		height: auto;
-		aspect-ratio: 1200 / 630;
-		object-fit: cover;
-		border: 1px solid var(--gray-200);
-		border-radius: 0.5rem;
-		margin-bottom: 1rem;
 	}
 
 	.related-body {
@@ -1108,9 +1094,6 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		}
 		.related-card:focus-within {
 			outline-color: var(--white);
-		}
-		.related-media img {
-			border-color: rgba(255, 255, 255, 0.16);
 		}
 		.related-meta {
 			color: var(--gray-400);
