@@ -2,7 +2,8 @@
 // Origin section — where T3NK is from: Kathua, on the banks of the Ravi.
 // Eyebrow + ghost word + sketch-map layout in the spirit of the "lore"
 // section on yantr.org (same hometown), drawn in T3NK's monochrome tokens.
-// Last section on the homepage: a compact sign-off, map scales on mobile.
+// Last section on the homepage: a dark sign-off (the light Contact section
+// above it would otherwise wash into a light Origin), map scales on mobile.
 ---
 
 <section id="origin" class="origin">
@@ -66,8 +67,8 @@
 	.origin {
 		position: relative;
 		overflow: hidden;
-		background: var(--gray-50);
-		color: var(--black);
+		background: var(--black);
+		color: var(--white);
 		padding: 5rem 1.5rem;
 		text-align: center;
 	}
@@ -90,15 +91,15 @@
 		font-weight: 900;
 		letter-spacing: -0.04em;
 		line-height: 1;
-		color: var(--black);
-		opacity: 0.05;
+		color: var(--white);
+		opacity: 0.06;
 		white-space: nowrap;
 		pointer-events: none;
 		user-select: none;
 	}
 	.origin-eyebrow {
 		position: relative;
-		color: var(--gray-500);
+		color: var(--gray-400);
 		letter-spacing: 0.1em;
 	}
 	.origin-title {
@@ -111,7 +112,7 @@
 		text-wrap: balance;
 	}
 	.origin-heart {
-		color: var(--gray-600);
+		color: var(--gray-400);
 	}
 	.origin-sub {
 		position: relative;
@@ -119,7 +120,7 @@
 		margin: 1rem auto 0;
 		font-size: 1.0625rem;
 		line-height: 1.6;
-		color: var(--gray-600);
+		color: var(--gray-400);
 	}
 
 	/* Narrower map that scales down on mobile instead of sideways-scrolling */
@@ -134,7 +135,7 @@
 	}
 	.origin-map .ridge {
 		fill: none;
-		stroke: var(--gray-300);
+		stroke: rgba(255, 255, 255, 0.28);
 		stroke-width: 1.5;
 		stroke-linejoin: round;
 		stroke-linecap: round;
@@ -144,44 +145,44 @@
 	}
 	.origin-map .river {
 		fill: none;
-		stroke: var(--gray-500);
+		stroke: var(--gray-300);
 		stroke-width: 2.5;
 		stroke-linecap: round;
 	}
 	.origin-map .canal {
 		fill: none;
-		stroke: var(--gray-400);
+		stroke: var(--gray-500);
 		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-dasharray: 0.5 7;
 	}
 	.origin-map .plain-dot {
-		fill: var(--gray-300);
+		fill: var(--gray-600);
 	}
 	.origin-map .dot-source {
-		fill: var(--gray-50);
-		stroke: var(--gray-600);
+		fill: var(--black);
+		stroke: var(--gray-400);
 		stroke-width: 2;
 	}
 	.origin-map .dot-halo {
 		fill: none;
-		stroke: var(--black);
+		stroke: var(--white);
 		stroke-width: 1.5;
-		opacity: 0.35;
+		opacity: 0.4;
 	}
 	.origin-map .dot-kathua {
-		fill: var(--black);
-		stroke: var(--gray-50);
+		fill: var(--white);
+		stroke: var(--black);
 		stroke-width: 2;
 	}
 	.origin-map .lbl {
-		fill: var(--gray-500);
+		fill: var(--gray-400);
 		font-family: var(--font-mono);
 		font-size: 14px;
 		letter-spacing: 0.18em;
 	}
 	.origin-map .lbl-strong {
-		fill: var(--black);
+		fill: var(--white);
 		font-weight: 700;
 	}
 	.origin-map .lbl-canal {
@@ -197,24 +198,24 @@
 		gap: 0.75rem 2rem;
 		margin-top: 2rem;
 		padding-top: 1.25rem;
-		border-top: 1px solid var(--gray-200);
+		border-top: 1px solid rgba(255, 255, 255, 0.14);
 		text-align: left;
 	}
 	.origin-caption {
 		font-size: 0.9rem;
-		color: var(--gray-500);
+		color: var(--gray-400);
 	}
 	.origin-copy {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		color: var(--gray-400);
+		color: var(--gray-500);
 	}
 	.origin-coords {
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		font-weight: 700;
 		letter-spacing: 0.05em;
-		color: var(--black);
+		color: var(--white);
 	}
 
 	@media (max-width: 640px) {
