@@ -13,9 +13,11 @@ interface Props {
 	no: number;
 	/** Dark-on-black variant for the home posts strip. */
 	dark?: boolean;
+	/** Editorial variant for the blog index: no box, separated by rules (white bg). */
+	bare?: boolean;
 }
 
-const { post, no, dark = false } = Astro.props;
+const { post, no, dark = false, bare = false } = Astro.props;
 const mins = readingMinutes(post.body);
 const searchText = [post.data.title, post.data.desc, post.data.series, ...post.data.tags, post.data.date.getUTCFullYear()]
 	.join(' ')
@@ -24,7 +26,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 ---
 
 <article
-	class={dark ? 'post-row post-row-dark' : 'post-row'}
+	class={dark ? 'post-row post-row-dark' : bare ? 'post-row post-row-bare' : 'post-row'}
 	data-post-row
 	data-search={searchText}
 >
@@ -215,6 +217,60 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 		}
 		.post-no {
 			display: none;
+		}
+	}
+
+	/* Bare editorial variant (blog index on white): no box — the row is
+	   separated by a hairline rule, type does the work. */
+	.post-row-bare {
+		background: transparent;
+		border: none;
+		border-bottom: 1px solid var(--gray-200);
+		border-radius: 0;
+		padding: 1.75rem 0.5rem;
+	}
+
+	.post-row-bare:hover {
+		border-bottom-color: var(--black);
+		transform: none;
+		box-shadow: none;
+	}
+
+	.post-row-bare:focus-within {
+		outline-offset: -2px;
+	}
+
+	.post-row-bare .post-title {
+		font-size: 1.5rem;
+	}
+
+	.post-row-bare .post-desc {
+		font-size: 1rem;
+		max-width: 36rem;
+	}
+
+	/* Chips on white: outline style reads cleaner than grey fills. */
+	.post-row-bare .post-tag {
+		background: var(--white);
+		border: 1px solid var(--gray-300);
+	}
+
+	.post-row-bare .post-tag:hover {
+		background: var(--black);
+		border-color: var(--black);
+	}
+
+	.post-row-bare .post-tag-series {
+		background: var(--black);
+		border-color: var(--black);
+	}
+
+	@media (max-width: 640px) {
+		.post-row-bare {
+			padding: 1.4rem 0.25rem;
+		}
+		.post-row-bare .post-title {
+			font-size: 1.3rem;
 		}
 	}
 

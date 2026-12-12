@@ -140,7 +140,7 @@ const featuredSearch = featured
 							</h2>
 							<div class="year-list">
 								{yearPosts.map((post) => (
-									<PostRow post={post} no={noOf.get(post.id)} />
+									<PostRow post={post} no={noOf.get(post.id)} bare />
 								))}
 							</div>
 						</section>
@@ -320,7 +320,7 @@ const featuredSearch = featured
 	.blog-page {
 		padding-top: 6rem;
 		min-height: 100vh;
-		background: var(--gray-50);
+		background: var(--white);
 	}
 
 	/* ---------- Masthead ---------- */
@@ -400,7 +400,7 @@ const featuredSearch = featured
 		display: flex;
 		align-items: center;
 		background: var(--white);
-		border: 1px solid var(--gray-200);
+		border: 1px solid var(--gray-300);
 		border-radius: 0.75rem;
 		transition: border-color 0.15s ease;
 	}
@@ -477,38 +477,31 @@ const featuredSearch = featured
 	}
 
 	/* ---------- Featured ---------- */
+	/* Editorial hero on white: no box — a heavy top rule, then media + type. */
 	.featured {
 		position: relative;
 		display: grid;
 		grid-template-columns: 1.1fr 1fr;
-		background: var(--white);
-		border: 1px solid var(--gray-200);
-		border-radius: 1rem;
-		overflow: hidden;
+		gap: 2.5rem;
+		border-top: 3px solid var(--black);
+		padding-top: 2rem;
 		margin-bottom: 3rem;
-		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-	}
-
-	.featured:hover {
-		border-color: var(--black);
-		transform: translateY(-0.25rem);
-		box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
 	}
 
 	.featured:focus-within {
-		border-color: var(--black);
 		outline: 2px solid var(--black);
-		outline-offset: 2px;
+		outline-offset: 4px;
 	}
 
 	.featured-media img {
 		width: 100%;
-		height: 100%;
+		aspect-ratio: 1200 / 630;
 		object-fit: cover;
+		border: 1px solid var(--gray-200);
+		border-radius: 0.75rem;
 	}
 
 	.featured-body {
-		padding: 2rem;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -528,10 +521,10 @@ const featuredSearch = featured
 	}
 
 	.featured-title {
-		font-size: 1.875rem;
+		font-size: 2.125rem;
 		font-weight: 900;
 		letter-spacing: -0.02em;
-		line-height: 1.15;
+		line-height: 1.12;
 		margin-bottom: 0.85rem;
 	}
 
@@ -595,16 +588,15 @@ const featuredSearch = featured
 		color: var(--black);
 	}
 
-	/* While searching, the featured card collapses to a plain result row. */
+	/* While searching, the featured block collapses to a plain result row. */
 	.blog-main.is-searching .featured {
 		grid-template-columns: 1fr;
+		gap: 0;
+		padding-top: 1.25rem;
 		margin-bottom: 1rem;
 	}
 	.blog-main.is-searching .featured-media {
 		display: none;
-	}
-	.blog-main.is-searching .featured-body {
-		padding: 1.5rem;
 	}
 	.blog-main.is-searching .featured-title {
 		font-size: 1.375rem;
@@ -621,7 +613,7 @@ const featuredSearch = featured
 
 	.year-title {
 		font-family: var(--font-mono);
-		font-size: 1.25rem;
+		font-size: 1.5rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 		display: flex;
@@ -640,9 +632,9 @@ const featuredSearch = featured
 		color: var(--gray-400);
 	}
 
+	/* Bare rows carry their own hairline rules — no gaps between them. */
 	.year-list {
 		display: grid;
-		gap: 1rem;
 	}
 
 	/* Rows dropped by the search filter. */
@@ -655,7 +647,6 @@ const featuredSearch = featured
 	.blog-empty {
 		text-align: center;
 		padding: 4rem 1.5rem;
-		background: var(--white);
 		border: 1px dashed var(--gray-300);
 		border-radius: 1rem;
 	}
@@ -699,11 +690,10 @@ const featuredSearch = featured
 		gap: 1.25rem;
 	}
 
+	/* On white, sidebar sections separate with a rule, not a box. */
 	.side-card {
-		background: var(--white);
-		border: 1px solid var(--gray-200);
-		border-radius: 0.75rem;
-		padding: 1.4rem;
+		border-top: 2px solid var(--black);
+		padding-top: 1.25rem;
 		font-size: 0.9375rem;
 		line-height: 1.65;
 		color: var(--gray-700);
@@ -729,9 +719,12 @@ const featuredSearch = featured
 		color: var(--gray-500);
 	}
 
+	/* The one solid block on the page — subscribe stays a black card. */
 	.side-subscribe {
 		background: var(--black);
-		border-color: var(--black);
+		border: none;
+		border-radius: 0.75rem;
+		padding: 1.4rem;
 		color: var(--gray-300);
 	}
 
@@ -816,8 +809,8 @@ const featuredSearch = featured
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--gray-700);
-		background: var(--gray-100);
-		border: 1px solid var(--gray-200);
+		background: var(--white);
+		border: 1px solid var(--gray-300);
 		padding: 0.4rem 0.7rem;
 		border-radius: 999px;
 		text-decoration: none;
@@ -862,7 +855,6 @@ const featuredSearch = featured
 	}
 
 	.side-archive a:hover {
-		background: var(--gray-100);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
