@@ -1,45 +1,52 @@
 ---
-// Ported from t3nk-old ManifestoSection.vue — static dark section.
+// Manifesto — the statement section. Full-width headline (second line
+// outlined), one merged lead paragraph, then the three X > Y tenets as
+// parallel columns under a rule. Flat monochrome, same tokens as Posts.
 const tenets = [
-	['01.', 'Revenue > Valuation', 'We optimize for customers and cash flow, not the next round.'],
-	['02.', 'Shipping > Slides', 'Progress is a working product in front of real users, not a roadmap.'],
-	['03.', 'Durability > Burn', 'We build systems a small team can run. Technology should be an asset, not a liability.'],
+	{ num: '01', before: 'Revenue', after: 'Valuation', desc: 'We optimize for customers and cash flow, not the next round.' },
+	{ num: '02', before: 'Shipping', after: 'Slides', desc: 'Progress is a working product in front of real users, not a roadmap.' },
+	{ num: '03', before: 'Durability', after: 'Burn', desc: 'We build systems a small team can run. Technology should be an asset, not a liability.' },
 ];
 ---
 
 <section class="manifesto">
 	<div class="container">
-		<div class="manifesto-grid">
-			<!-- Left: The Statement -->
-			<div>
-				<h2 class="manifesto-title">
-					LESS NARRATIVE.<br />
-					<span class="manifesto-muted">MORE SOFTWARE.</span>
-				</h2>
-				<p class="manifesto-text">
-					Venture rewards the story more often than the system. We do the opposite: we invest in teams that
-					ship, then work with them to ship better.
-				</p>
-				<p class="manifesto-text manifesto-text-gap">
-					We are engineers before we are investors. That shapes who we back and how we spend our time.
-				</p>
-			</div>
-
-			<!-- Right: The Core Tenets -->
-			<div class="manifesto-tenets">
-				{
-					tenets.map(([num, title, desc]) => (
-						<div class="manifesto-tenet">
-							<h3 class="manifesto-tenet-title">
-								<span class="manifesto-tenet-num">{num}</span>
-								{title}
-							</h3>
-							<p class="manifesto-tenet-desc">{desc}</p>
-						</div>
-					))
-				}
-			</div>
+		<div class="manifesto-eyebrowrow eyebrow">
+			<span class="manifesto-eyebrow"><span class="manifesto-sq" aria-hidden="true"></span>Manifesto</span>
+			<span class="manifesto-aside">// Engineers before investors</span>
 		</div>
+
+		<h2 class="manifesto-title">
+			LESS NARRATIVE.<br />
+			<span class="manifesto-muted">MORE SOFTWARE.</span>
+		</h2>
+
+		<p class="manifesto-lead">
+			Venture rewards the story more often than the system. <strong>We do the opposite:</strong> we invest in
+			teams that ship, then work with them to ship better. We are engineers before we are investors — that
+			shapes who we back and how we spend our time.
+		</p>
+
+		<hr class="manifesto-rule" />
+
+		<div class="manifesto-tenets">
+			{
+				tenets.map((t) => (
+					<div class="manifesto-tenet">
+						<p class="manifesto-tenet-num">{t.num}</p>
+						<h3 class="manifesto-tenet-title">
+							{t.before} <span class="manifesto-tenet-gt">&gt;</span> {t.after}
+						</h3>
+						<p class="manifesto-tenet-desc">{t.desc}</p>
+					</div>
+				))
+			}
+		</div>
+
+		<p class="manifesto-foot eyebrow" aria-hidden="true">
+			<span><span class="manifesto-sq manifesto-sq-sm"></span>Capital, then code</span>
+			<span>No deck required</span>
+		</p>
 	</div>
 </section>
 
@@ -47,93 +54,151 @@ const tenets = [
 	.manifesto {
 		background: var(--black);
 		color: var(--white);
-		padding: 6rem 1.5rem;
+		padding: 5rem 1.5rem 4rem;
 		border-top: 1px solid var(--neutral-800);
 		border-bottom: 1px solid var(--neutral-800);
 	}
 
-	.manifesto-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 4rem;
-		align-items: start;
+	/* Label row: section name left, positioning aside right (hidden on mobile) */
+	.manifesto-eyebrowrow {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+		color: var(--gray-400);
+		letter-spacing: 0.16em;
+	}
+	.manifesto-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.manifesto-sq {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--white);
+		flex-shrink: 0;
+	}
+	.manifesto-aside {
+		color: var(--gray-500);
+		text-align: right;
 	}
 
 	.manifesto-title {
-		font-size: 2.25rem;
+		font-size: clamp(2.25rem, 7vw, 4.75rem);
 		font-weight: 900;
 		letter-spacing: -0.05em;
-		margin-bottom: 2rem;
-		line-height: 1.25;
+		line-height: 1;
+		text-wrap: balance;
 	}
-
+	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
 	.manifesto-muted {
 		color: #737373;
 	}
+	@supports (-webkit-text-stroke: 1px var(--white)) {
+		.manifesto-muted {
+			color: transparent;
+			-webkit-text-stroke: 2px var(--white);
+		}
+	}
 
-	.manifesto-text {
+	.manifesto-lead {
 		color: #a3a3a3;
 		font-size: 1.125rem;
-		line-height: 1.625;
-		max-width: 36rem;
+		line-height: 1.65;
+		max-width: 38rem;
+		margin-top: 1.75rem;
+	}
+	.manifesto-lead strong {
+		color: var(--white);
+		font-weight: 600;
 	}
 
-	.manifesto-text-gap {
-		margin-top: 1.5rem;
+	.manifesto-rule {
+		border: 0;
+		border-top: 1px solid var(--neutral-800);
+		margin: 2.5rem 0 0;
 	}
 
-	.manifesto-tenets > * + * {
-		margin-top: 2rem;
+	/* Tenets as parallel X > Y columns; stacked on mobile */
+	.manifesto-tenets {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		margin-top: 1.75rem;
 	}
-
 	.manifesto-tenet {
-		border-left: 2px solid var(--neutral-800);
-		padding-left: 1.5rem;
-		transition: border-color 0.3s ease;
+		border-top: 2px solid var(--white);
+		padding-top: 1rem;
 	}
-
-	.manifesto-tenet-title {
-		font-size: 1.5rem;
-		font-weight: 700;
-		margin-bottom: 0.5rem;
-		transition: color 0.3s ease;
-	}
-
 	.manifesto-tenet-num {
-		color: #525252;
-		margin-right: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		color: var(--gray-400);
+		margin-bottom: 0.75rem;
 		transition: color 0.3s ease;
 	}
-
+	.manifesto-tenet-title {
+		font-size: 1.25rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+		margin-bottom: 0.5rem;
+	}
+	.manifesto-tenet-gt {
+		color: var(--gray-400);
+		font-weight: 900;
+	}
 	.manifesto-tenet-desc {
-		color: #737373;
+		color: var(--gray-400);
+		font-size: 0.9375rem;
+		line-height: 1.6;
 		transition: color 0.3s ease;
 	}
-
-	.manifesto-tenet:hover {
-		border-left-color: var(--white);
-	}
-
-	.manifesto-tenet:hover .manifesto-tenet-title,
 	.manifesto-tenet:hover .manifesto-tenet-num {
 		color: var(--white);
 	}
-
 	.manifesto-tenet:hover .manifesto-tenet-desc {
 		color: #d4d4d4;
 	}
 
-	@media (min-width: 768px) {
-		.manifesto-title {
-			font-size: 3.75rem;
+	.manifesto-foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		color: var(--gray-500);
+		letter-spacing: 0.14em;
+	}
+	.manifesto-foot span:first-child {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.manifesto-sq-sm {
+		width: 0.4rem;
+		height: 0.4rem;
+	}
+
+	@media (max-width: 640px) {
+		.manifesto-aside {
+			display: none;
+		}
+		.manifesto {
+			padding: 4rem 1.5rem 3rem;
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.manifesto-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	@media (min-width: 768px) {
+		.manifesto-tenets {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.5rem;
 		}
-		.manifesto-text {
+		.manifesto-lead {
 			font-size: 1.25rem;
 		}
 	}
