@@ -1,0 +1,14 @@
+---
+title: The Day Linux Stopped Being Neutral
+desc: In October 2024 the kernel delisted maintainers over sanctions compliance, breaking the idea that code is judged by what it does, not by who wrote it.
+series: SIGNALS
+tags: [OPEN SOURCE, GEOPOLITICS]
+date: 2024-10-18
+---
+
+
+On 18 October 2024, Greg Kroah-Hartman committed a patch to the Linux kernel's MAINTAINERS file. Its entire explanation: "Remove some entries due to various compliance requirements. They can come back in the future if sufficient documentation is provided." It changed no code. It deleted 178 lines and removed eleven people from the file — nine maintainers and two reviewers, including everyone listed under a .ru address. None of them was addressed in the patch mail. Linus Torvalds merged it on 20 October.
+
+The kernel had followed a simple rule: code is judged by what it does, not by who wrote it. This patch followed a different one. Two maintainers asked publicly what the requirements were, and for days there was no official answer. On 23 October Torvalds dismissed the reaction as "lots of Russian trolls out and about," wrote that the change was "not getting reverted," and added that the requirements were "not just a US thing." On 24 October James Bottomley apologized for the handling and summarized the legal advice: if your employer is on the US OFAC SDN list, "you cannot be in the MAINTAINERS file."
+
+The stated ground was employer ties to sanctioned companies, not nationality. But the sweep removed every .ru address at once, and only one of the eleven was later restored. That is the precedent: once a project's policy follows a government list, every contributor's standing depends on what that government does next.
