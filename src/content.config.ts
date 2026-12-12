@@ -24,7 +24,7 @@ const team = defineCollection({
 		name: z.string(),
 		role: z.string(),
 		desc: z.string(),
-		photo: z.string(), // path under /team/ (public dir), e.g. "/team/kevin-sterling.png"
+		photo: z.string().optional(), // path under /team/ (public dir), e.g. "/team/kevin-sterling.png"; omit until a photo exists — UI shows an initials fallback
 		links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
 		order: z.number().optional(),
 		hobbies: z.array(z.object({ emoji: z.string(), title: z.string() })).default([]),

@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 
 const { member } = Astro.props;
 const { Content } = await render(member);
+const initials = member.data.name.split(/\s+/).map((p) => p[0]).join('').toUpperCase();
 ---
 
 <Layout
@@ -25,7 +26,11 @@ const { Content } = await render(member);
 
 			<div class="person-grid">
 				<div class="person-photo-wrap">
-					<img src={asset(member.data.photo)} alt={member.data.name} class="person-photo" loading="eager" decoding="async" />
+					{member.data.photo ? (
+						<img src={asset(member.data.photo)} alt={member.data.name} class="person-photo" loading="eager" decoding="async" />
+					) : (
+						<div class="person-photo person-initials" aria-hidden="true">{initials}</div>
+					)}
 				</div>
 
 				<div class="person-body">
@@ -119,6 +124,18 @@ const { Content } = await render(member);
 		height: 100%;
 		object-fit: cover;
 		object-position: center;
+	}
+
+	/* No photo yet — initials monogram fills the frame instead of a broken img */
+	.person-initials {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--gray-100);
+		color: var(--black);
+		font-size: 5rem;
+		font-weight: 900;
+		letter-spacing: -0.05em;
 	}
 
 	.person-body {

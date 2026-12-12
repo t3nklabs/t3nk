@@ -5,6 +5,7 @@ import { render, getCollection } from 'astro:content';
 import { url, asset } from '../../consts';
 
 const members = (await getCollection('team')).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').toUpperCase();
 ---
 
 <section id="team" class="team">
@@ -20,7 +21,11 @@ const members = (await getCollection('team')).sort((a, b) => (a.data.order ?? 0)
 				members.map((member) => (
 					<a href={url(`team/${member.id}`)} class="team-member" aria-label={`${member.data.name} — ${member.data.role}`}>
 						<div class="team-member-photo">
-							<img src={asset(member.data.photo)} alt={member.data.name} class="team-member-img" loading="lazy" decoding="async" />
+							{member.data.photo ? (
+								<img src={asset(member.data.photo)} alt={member.data.name} class="team-member-img" loading="lazy" decoding="async" />
+							) : (
+								<div class="team-member-img team-member-initials" aria-hidden="true">{initials(member.data.name)}</div>
+							)}
 							<div class="team-member-shade"></div>
 							<span class="team-member-view">PROFILE →</span>
 						</div>
@@ -92,6 +97,19 @@ const members = (await getCollection('team')).sort((a, b) => (a.data.order ?? 0)
 		object-position: center;
 		filter: grayscale(100%);
 		transition: filter 0.5s ease;
+	}
+
+	/* No photo yet — initials monogram fills the frame instead of a broken img */
+	.team-member-initials {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--gray-100);
+		color: var(--black);
+		font-weight: 900;
+		font-size: 4rem;
+		letter-spacing: -0.05em;
+		filter: none;
 	}
 
 	.team-member:hover .team-member-img {

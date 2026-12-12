@@ -14,6 +14,8 @@ import {
 	text,
 	topRow,
 	GRAY,
+	INK,
+	PAPER,
 	type El,
 } from '../../../lib/og';
 
@@ -42,14 +44,33 @@ function nameSize(name: string): number {
 	return 58;
 }
 
-function card(member: Member, photo: string): El {
-	const photoEl = {
-		type: 'img',
-		props: {
-			src: photo,
-			style: { width: 380, height: 470, objectFit: 'cover' },
-		},
-	};
+function card(member: Member, photo: string | null): El {
+	// No photo yet — initials monogram block in place of the img.
+	const initials = member.data.name.split(/\s+/).map((p) => p[0]).join('').toUpperCase();
+	const photoEl: El = photo
+		? {
+				type: 'img',
+				props: {
+					src: photo,
+					style: { width: 380, height: 470, objectFit: 'cover' },
+				},
+			}
+		: el(
+				'div',
+				{
+					display: 'flex',
+					width: 380,
+					height: 470,
+					backgroundColor: INK,
+					color: PAPER,
+					alignItems: 'center',
+					justifyContent: 'center',
+					fontWeight: 900,
+					fontSize: 120,
+					letterSpacing: '-0.04em',
+				},
+				initials,
+			);
 	const columns = el(
 		'div',
 		{
@@ -100,6 +121,6 @@ function card(member: Member, photo: string): El {
 
 export const GET: APIRoute = async ({ props }) => {
 	const { member } = props as { member: Member };
-	const photo = await photoDataUri(member.data.photo);
+	const photo = member.data.photo ? await photoDataUri(member.data.photo) : null;
 	return pngResponse(await renderPng(card(member, photo)));
 };
