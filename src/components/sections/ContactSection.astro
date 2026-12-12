@@ -1,6 +1,6 @@
 ---
-// Ported from deer.capital's contact section (light, centered pitch block
-// with stats row + embedded site footer). Replaces the dark two-card layout.
+// Ported from deer.capital's contact section (light, centered pitch block).
+// Routes founders to the /contact page; no email shown here.
 import Icon from '../Icon.astro';
 import { url } from '../../consts';
 ---
@@ -26,10 +26,6 @@ import { url } from '../../consts';
 			// We respond to every founder. No deck required for first contact.
 		</p>
 	</div>
-
-	<footer class="contact-footer">
-		t3nk.com &copy; ALL RIGHTS RESERVED.
-	</footer>
 </section>
 
 <style>
@@ -102,21 +98,6 @@ import { url } from '../../consts';
 		font-size: 0.875rem;
 		font-family: var(--font-mono);
 		color: var(--gray-500);
-	}
-
-	/* Embedded site footer strip */
-	.contact-footer {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-		width: 100%;
-		padding: 1.5rem 0;
-		text-align: center;
-		border-top: 1px solid var(--gray-100);
-		background: var(--gray-50);
-		font-size: 0.75rem;
-		color: var(--gray-400);
-		font-family: var(--font-mono);
 	}
 
 	@media (min-width: 640px) {
