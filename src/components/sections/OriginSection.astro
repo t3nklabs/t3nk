@@ -1,0 +1,216 @@
+---
+// Origin section — where T3NK is from: Kathua, on the banks of the Ravi.
+// Eyebrow + ghost word + sketch-map layout in the spirit of the "lore"
+// section on yantr.org (same hometown), drawn in T3NK's monochrome tokens.
+---
+
+<section id="origin" class="origin">
+	<div class="origin-inner">
+		<div class="origin-ghost" aria-hidden="true">KATHUA</div>
+
+		<p class="eyebrow origin-eyebrow">ORIGIN</p>
+		<h2 class="origin-title">
+			Made with <span class="origin-heart" aria-hidden="true">♥</span><span class="sr-only">love</span><br />
+			in Kathua.
+		</h2>
+		<p class="origin-sub">
+			On the banks of the Ravi, in Kathua — Jammu &amp; Kashmir. Capital and code, from here.
+		</p>
+
+		<div class="origin-map-wrap">
+			<svg
+				class="origin-map"
+				viewBox="0 0 1200 360"
+				role="img"
+				aria-label="Sketch map of the Ravi river from its Himalayan source, past Kathua, across the Punjab plain to the Chenab."
+			>
+				<!-- Himalaya ridges -->
+				<path class="ridge ridge-far" d="M-10,200 L70,128 L140,172 L210,112 L285,168 L355,118 L430,176 L505,138 L580,190 L660,160 L740,205" />
+				<path class="ridge" d="M-10,248 L90,192 L180,232 L265,178 L350,228 L440,190 L530,238 L620,205 L710,250" />
+
+				<!-- Ravi: source -> Kathua -> plain -> Chenab -->
+				<path class="river" d="M330,92 C360,150 420,172 472,196 C522,219 562,214 612,228 C722,256 822,246 932,271 C1022,291 1102,306 1185,332" />
+				<!-- Indira Gandhi Canal branch off the Ravi at Kathua -->
+				<path class="canal" d="M565,222 C632,262 692,296 762,326" />
+
+				<!-- Plain markers -->
+				<circle class="plain-dot" cx="762" cy="283" r="3" />
+				<circle class="plain-dot" cx="884" cy="293" r="3" />
+				<circle class="plain-dot" cx="1002" cy="302" r="3" />
+
+				<!-- Source + Kathua markers -->
+				<circle class="dot-source" cx="330" cy="92" r="6" />
+				<circle class="dot-halo" cx="565" cy="222" r="13" />
+				<circle class="dot-kathua" cx="565" cy="222" r="6" />
+
+				<text class="lbl" x="96" y="96">HIMALAYA</text>
+				<text class="lbl" x="348" y="88">SOURCE</text>
+				<text class="lbl lbl-strong" x="590" y="216">KATHUA</text>
+				<text class="lbl" x="702" y="208">RAVI</text>
+				<text class="lbl lbl-canal" x="636" y="292" transform="rotate(24 636 292)">INDIRA GANDHI CANAL</text>
+				<text class="lbl" x="856" y="304">PUNJAB PLAIN</text>
+				<text class="lbl" x="1092" y="348">CHENAB</text>
+			</svg>
+		</div>
+
+		<div class="origin-captions">
+			<p class="origin-caption">The Ravi, from the Himalaya to the plain.</p>
+			<p class="origin-coords">32.52° N, 75.11° E · sketch, not to scale</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.origin {
+		position: relative;
+		overflow: hidden;
+		background: var(--gray-50);
+		color: var(--black);
+		padding: 8rem 1.5rem;
+		text-align: center;
+	}
+	.origin-inner {
+		position: relative;
+		max-width: 76rem;
+		margin: 0 auto;
+	}
+
+	/* Giant ghost word behind the headline */
+	.origin-ghost {
+		position: absolute;
+		top: -3.5rem;
+		left: 50%;
+		transform: translateX(-50%);
+		font-size: clamp(7rem, 21vw, 16rem);
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		color: var(--black);
+		opacity: 0.05;
+		white-space: nowrap;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.origin-eyebrow {
+		position: relative;
+		color: var(--gray-500);
+		letter-spacing: 0.1em;
+	}
+	.origin-title {
+		position: relative;
+		font-size: clamp(2.75rem, 6vw, 4.5rem);
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+		margin-top: 1rem;
+	}
+	.origin-heart {
+		color: var(--gray-600);
+	}
+	.origin-sub {
+		position: relative;
+		max-width: 40rem;
+		margin: 1.5rem auto 0;
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--gray-600);
+	}
+
+	/* Sketch map: scrolls sideways on narrow screens so labels stay legible */
+	.origin-map-wrap {
+		margin-top: 4rem;
+		padding-top: 3rem;
+		border-top: 1px solid var(--gray-200);
+		overflow-x: auto;
+	}
+	.origin-map {
+		display: block;
+		width: 100%;
+		min-width: 680px;
+		height: auto;
+	}
+	.origin-map .ridge {
+		fill: none;
+		stroke: var(--gray-300);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	.origin-map .ridge-far {
+		opacity: 0.55;
+	}
+	.origin-map .river {
+		fill: none;
+		stroke: var(--gray-500);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.origin-map .canal {
+		fill: none;
+		stroke: var(--gray-400);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-dasharray: 0.5 7;
+	}
+	.origin-map .plain-dot {
+		fill: var(--gray-300);
+	}
+	.origin-map .dot-source {
+		fill: var(--gray-50);
+		stroke: var(--gray-600);
+		stroke-width: 2;
+	}
+	.origin-map .dot-halo {
+		fill: none;
+		stroke: var(--black);
+		stroke-width: 1.5;
+		opacity: 0.35;
+	}
+	.origin-map .dot-kathua {
+		fill: var(--black);
+		stroke: var(--gray-50);
+		stroke-width: 2;
+	}
+	.origin-map .lbl {
+		fill: var(--gray-500);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		letter-spacing: 0.18em;
+	}
+	.origin-map .lbl-strong {
+		fill: var(--black);
+		font-weight: 700;
+	}
+	.origin-map .lbl-canal {
+		font-size: 11px;
+	}
+
+	.origin-captions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem 2rem;
+		margin-top: 1.5rem;
+		text-align: left;
+	}
+	.origin-caption {
+		font-size: 0.9rem;
+		color: var(--gray-500);
+	}
+	.origin-coords {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		color: var(--black);
+	}
+
+	@media (max-width: 640px) {
+		.origin-captions {
+			justify-content: center;
+			text-align: center;
+		}
+	}
+</style>
