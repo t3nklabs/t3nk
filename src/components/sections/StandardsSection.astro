@@ -1,86 +1,108 @@
 ---
-// Ported from t3nk-old StandardsSection.vue — engineering standards + terminal card.
-import Icon from '../Icon.astro';
-
+// Standards — engineering standards as an open ledger: checklist rows
+// (formerly a fake terminal card), the "don't" list as the one black
+// panel, and outcomes as numbered top-border columns. Same solid/outline
+// headline system as Manifesto. All copy carried over from the old section.
 const standards = [
-	'Architecture review',
-	'Code review',
-	'CI/CD and environments',
-	'Observability and alerts',
-	'Threat modeling',
-	'Documentation',
+	{ item: 'Architecture review', desc: 'Before it hardens' },
+	{ item: 'Code review', desc: 'Before it ships' },
+	{ item: 'CI/CD and environments', desc: 'Reproducible builds' },
+	{ item: 'Observability and alerts', desc: 'From first deploy' },
+	{ item: 'Threat modeling', desc: 'Day one' },
+	{ item: 'Documentation', desc: 'Your team can use' },
+];
+
+const donts = [
+	'Ship a prototype and disappear.',
+	'Sell an audit we should have done during the build.',
+	'Guarantee outcomes we do not control.',
+];
+
+const outcomes = [
+	{
+		num: '01',
+		title: 'Code you can own',
+		text: 'Your team gets the architecture, documentation, and context to maintain the system without us.',
+	},
+	{
+		num: '02',
+		title: 'Security from day one',
+		text: 'Threat modeling and code review are part of the build, not a post-launch audit.',
+	},
+	{
+		num: '03',
+		title: 'We stay involved',
+		text: 'We work through the first scaling problems, not just the first release.',
+	},
 ];
 ---
 
 <section id="standards" class="standards">
 	<div class="container">
-		<div class="standards-grid">
+		<div class="standards-eyebrowrow eyebrow">
+			<span class="standards-eyebrow"><span class="standards-sq" aria-hidden="true"></span>Engineering Standards</span>
+			<span class="standards-aside">// In the repo from day one</span>
+		</div>
+
+		<h2 class="standards-title">
+			We build what<br />
+			<span class="standards-muted">we back.</span>
+		</h2>
+
+		<div class="standards-toprow">
+			<div class="standards-copy">
+				<p>Our engineers work in the same repository as your team. That changes what gets built and how.</p>
+				<p>
+					We review architecture before it hardens, review code before it ships, and leave documentation your
+					team can use.
+				</p>
+			</div>
+			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>No handoff. No black box.</p>
+		</div>
+
+		<hr class="standards-rule" />
+
+		<div class="standards-main">
 			<div>
-				<span class="standards-badge">Engineering Standards</span>
-				<h2 class="standards-title">
-					We build what<br />
-					<span class="fade-text fade-text-light">we back.</span>
-				</h2>
-				<div class="standards-copy">
-					<p>Our engineers work in the same repository as your team. That changes what gets built and how.</p>
-					<p>
-						We review architecture before it hardens, review code before it ships, and leave documentation your
-						team can use.
-					</p>
-					<p class="standards-strong">No handoff. No black box.</p>
-				</div>
+				<p class="standards-label">In the repo from day one</p>
+				<ul class="standards-list">
+					{
+						standards.map((s) => (
+							<li class="standards-row">
+								<span class="standards-check" aria-hidden="true">✓</span>
+								<span class="standards-item">{s.item}</span>
+								<span class="standards-desc">{s.desc}</span>
+							</li>
+						))
+					}
+				</ul>
 			</div>
 
-			<div class="standards-terminal">
-				<div class="standards-terminal-bar">
-					<div class="standards-terminal-dot"></div>
-					<div class="standards-terminal-dot"></div>
-					<div class="standards-terminal-dot"></div>
-					<span class="standards-terminal-label">engineering-standards — zsh</span>
-				</div>
-
-				<div class="standards-terminal-body">
-					<div class="standards-terminal-caption">// In the repo from day one</div>
-
-					<ul class="standards-list">
-						{
-							standards.map((item) => (
-								<li class="standards-item">
-									<span class="standards-check">
-										<Icon name="check" size={16} aria-hidden="true" />
-									</span>
-									<span>{item}</span>
-								</li>
-							))
-						}
-					</ul>
-
-					<div class="standards-terminal-caption standards-terminal-caption-gap">// What we don't do</div>
-
-					<ul class="standards-not-list">
-						<li>Ship a prototype and disappear.</li>
-						<li>Sell an audit we should have done during the build.</li>
-						<li>Guarantee outcomes we do not control.</li>
-					</ul>
-				</div>
+			<div class="standards-panel">
+				<p class="standards-panel-label">// What we don't do</p>
+				<ul class="standards-not-list">
+					{
+						donts.map((d) => (
+							<li>
+								<span class="standards-x" aria-hidden="true">×</span>
+								{d}
+							</li>
+						))
+					}
+				</ul>
 			</div>
 		</div>
 
-		<div class="standards-cards">
-			<div class="standards-card">
-				<h3 class="standards-card-title">Code you can own</h3>
-				<p class="standards-card-text">
-					Your team gets the architecture, documentation, and context to maintain the system without us.
-				</p>
-			</div>
-			<div class="standards-card">
-				<h3 class="standards-card-title">Security from day one</h3>
-				<p class="standards-card-text">Threat modeling and code review are part of the build, not a post-launch audit.</p>
-			</div>
-			<div class="standards-card">
-				<h3 class="standards-card-title">We stay involved</h3>
-				<p class="standards-card-text">We work through the first scaling problems, not just the first release.</p>
-			</div>
+		<div class="standards-outcomes">
+			{
+				outcomes.map((o) => (
+					<div class="standards-outcome">
+						<p class="standards-outcome-num">{o.num}</p>
+						<h3 class="standards-outcome-title">{o.title}</h3>
+						<p class="standards-outcome-text">{o.text}</p>
+					</div>
+				))
+			}
 		</div>
 	</div>
 </section>
@@ -88,177 +110,234 @@ const standards = [
 <style>
 	.standards {
 		position: relative;
-		padding: 8rem 1.5rem;
+		padding: 6rem 1.5rem;
 		background: var(--gray-50);
 		color: var(--black);
 	}
 
-	.standards-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 4rem;
+	/* Label row: section name left, positioning aside right (hidden on mobile) */
+	.standards-eyebrowrow {
+		display: flex;
+		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 5rem;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+		color: var(--gray-700);
+		letter-spacing: 0.16em;
 	}
-
-	.standards-badge {
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--white);
+	.standards-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.standards-sq {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
 		background: var(--black);
-		padding: 0.25rem 0.5rem;
+		flex-shrink: 0;
+	}
+	.standards-aside {
+		color: var(--gray-500);
+		text-align: right;
 	}
 
 	.standards-title {
-		font-family: var(--font-sans);
-		font-size: 3rem;
+		font-size: clamp(2.5rem, 7vw, 4.75rem);
 		font-weight: 900;
-		margin: 1.5rem 0 2rem;
+		letter-spacing: -0.05em;
+		line-height: 1;
 		text-transform: uppercase;
-		line-height: 1.25;
+		text-wrap: balance;
 	}
-
-	.standards-copy > * + * {
-		margin-top: 1.5rem;
-	}
-
-	.standards-copy p {
-		font-size: 1.125rem;
-		color: var(--gray-700);
-		font-family: var(--font-sans);
-	}
-
-	.standards-strong {
-		font-weight: 700;
-	}
-
-	/* Terminal card */
-	.standards-terminal {
-		position: relative;
-		background: var(--black);
-		color: var(--white);
-		padding: 2rem;
-		font-family: var(--font-mono);
-		border-radius: 0.5rem;
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-		overflow: hidden;
-		border: 1px solid var(--gray-800);
-	}
-
-	.standards-terminal-bar {
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 2rem;
-		background: #111;
-		border-bottom: 1px solid var(--gray-800);
-		display: flex;
-		align-items: center;
-		padding: 0 1rem;
-		gap: 0.5rem;
-	}
-
-	.standards-terminal-dot {
-		width: 0.75rem;
-		height: 0.75rem;
-		border-radius: 50%;
-		background: var(--gray-700);
-	}
-
-	.standards-terminal-label {
-		margin-left: 1rem;
-		font-size: 0.75rem;
+	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
+	.standards-muted {
 		color: var(--gray-500);
 	}
-
-	.standards-terminal-body {
-		margin-top: 2rem;
-	}
-
-	.standards-terminal-body > * + * {
-		margin-top: 1.5rem;
-	}
-
-	.standards-terminal-caption {
-		color: var(--gray-500);
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		font-size: 0.75rem;
-		border-bottom: 1px solid var(--gray-800);
-		padding-bottom: 0.5rem;
-	}
-
-	.standards-terminal-caption-gap {
-		padding-top: 0.5rem;
-	}
-
-	.standards-list > * + * {
-		margin-top: 0.75rem;
-	}
-
-	.standards-item {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.75rem;
-		font-size: 0.875rem;
-		color: #d1d5db;
-	}
-
-	.standards-check {
-		margin-top: 0.125rem;
-		color: #22c55e;
-		flex-shrink: 0;
-	}
-
-	.standards-not-list > * + * {
-		margin-top: 0.75rem;
-	}
-
-	.standards-not-list {
-		font-size: 0.875rem;
-		color: var(--gray-500);
-	}
-
-	/* Bottom cards */
-	.standards-cards {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 2rem;
-		margin-top: 4rem;
-	}
-
-	.standards-card {
-		background: var(--white);
-		padding: 2rem;
-		border: 1px solid var(--gray-200);
-		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-	}
-
-	.standards-card-title {
-		font-weight: 700;
-		font-size: 1.25rem;
-		margin-bottom: 0.75rem;
-		text-transform: uppercase;
-	}
-
-	.standards-card-text {
-		color: var(--gray-600);
-		font-size: 0.875rem;
-		line-height: 1.625;
-	}
-
-	@media (min-width: 768px) {
-		.standards-cards {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	@supports (-webkit-text-stroke: 1px var(--black)) {
+		.standards-muted {
+			color: transparent;
+			-webkit-text-stroke: 2px var(--black);
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.standards-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	/* Lead copy left, pull statement right */
+	.standards-toprow {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+		margin-top: 1.75rem;
+		align-items: start;
+	}
+	.standards-copy {
+		max-width: 36rem;
+	}
+	.standards-copy > * + * {
+		margin-top: 1.25rem;
+	}
+	.standards-copy p {
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--gray-700);
+	}
+	.standards-pull {
+		font-size: clamp(1.5rem, 3vw, 2rem);
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+	}
+	.standards-pull .standards-sq {
+		margin-right: 0.6rem;
+		vertical-align: baseline;
+	}
+
+	.standards-rule {
+		border: 0;
+		border-top: 2px solid var(--black);
+		margin: 3rem 0 0;
+	}
+
+	/* Ledger checklist + black "don't" panel */
+	.standards-main {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+		margin-top: 2rem;
+		align-items: start;
+	}
+	.standards-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--gray-500);
+		margin-bottom: 0.5rem;
+	}
+	.standards-row {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.8rem 0;
+		border-bottom: 1px solid var(--gray-200);
+	}
+	.standards-row:first-child {
+		border-top: 1px solid var(--gray-200);
+	}
+	.standards-check {
+		flex: 0 0 auto;
+		width: 1.15rem;
+		height: 1.15rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--black);
+		color: var(--white);
+		font-size: 0.72rem;
+		font-weight: 900;
+		line-height: 1;
+	}
+	.standards-item {
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+	.standards-desc {
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		text-align: right;
+		color: var(--gray-500);
+		white-space: nowrap;
+	}
+
+	.standards-panel {
+		background: var(--black);
+		color: var(--gray-400);
+		padding: 1.5rem;
+	}
+	.standards-panel-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gray-400);
+		border-bottom: 1px solid var(--neutral-800);
+		padding-bottom: 0.75rem;
+		margin-bottom: 1rem;
+	}
+	.standards-not-list > * + * {
+		margin-top: 0.8rem;
+	}
+	.standards-not-list li {
+		font-size: 0.9rem;
+		line-height: 1.55;
+	}
+	.standards-x {
+		color: var(--white);
+		font-weight: 900;
+		margin-right: 0.55rem;
+	}
+
+	/* Outcomes: numbered top-border columns (Manifesto component language) */
+	.standards-outcomes {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		margin-top: 3rem;
+	}
+	.standards-outcome {
+		border-top: 2px solid var(--black);
+		padding-top: 1rem;
+	}
+	.standards-outcome-num {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		color: var(--gray-500);
+		margin-bottom: 0.6rem;
+	}
+	.standards-outcome-title {
+		font-weight: 800;
+		font-size: 1.05rem;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		margin-bottom: 0.5rem;
+	}
+	.standards-outcome-text {
+		color: var(--gray-600);
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 640px) {
+		.standards-aside {
+			display: none;
+		}
+		.standards {
+			padding: 4.5rem 1.5rem;
+		}
+	}
+	@media (max-width: 480px) {
+		.standards-desc {
+			display: none;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.standards-outcomes {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.5rem;
+		}
+	}
+	@media (min-width: 900px) {
+		.standards-toprow {
+			grid-template-columns: 7fr 5fr;
+			gap: 3rem;
+		}
+		.standards-main {
+			grid-template-columns: 7fr 5fr;
+			gap: 3rem;
 		}
 	}
 </style>
