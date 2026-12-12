@@ -1,8 +1,10 @@
 ---
 import { url } from '../../consts';
+import ParticleGraph from '../ParticleGraph.astro';
 ---
 
 <section class="hero">
+	<ParticleGraph />
 	<div class="hero-inner">
 		<p class="hero-eyebrow">The engineering-first VC</p>
 		<h1 class="hero-title">T3NK</h1>
@@ -39,6 +41,8 @@ import { url } from '../../consts';
 
 <style>
 	.hero {
+		position: relative;
+		overflow: hidden;
 		min-height: 100vh;
 		display: flex;
 		align-items: center;
@@ -49,6 +53,8 @@ import { url } from '../../consts';
 	}
 
 	.hero-inner {
+		position: relative;
+		z-index: 1;
 		width: min(100%, 52rem);
 		margin: 0 auto;
 		text-align: center;

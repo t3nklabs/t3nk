@@ -1,0 +1,165 @@
+---
+// Repo-graph particle field: monochrome nodes + faint links drifting on
+// white, gently repelled by the cursor. Fills the hero's empty corners;
+// a radial mask fades it out behind the central text block. Pauses when
+// off-screen; prefers-reduced-motion gets one static frame. No library.
+---
+
+<canvas data-particle-graph class="particle-graph" aria-hidden="true"></canvas>
+
+<script>
+	const canvas = document.querySelector<HTMLCanvasElement>('[data-particle-graph]');
+	const host = canvas?.parentElement;
+
+	if (canvas && host) {
+		const ctx = canvas.getContext('2d');
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		type P = { x: number; y: number; vx: number; vy: number; hx: number; hy: number; r: number };
+		let W = 0;
+		let H = 0;
+		let pts: P[] = [];
+		let mx = -9999;
+		let my = -9999;
+		let raf = 0;
+		let visible = true;
+
+		const LINK = 105;
+		const REPEL = 90;
+
+		const seed = () => {
+			const n = Math.max(28, Math.min(90, Math.round((W * H) / 16000)));
+			pts = Array.from({ length: n }, () => {
+				const vx = (Math.random() - 0.5) * 0.35;
+				const vy = (Math.random() - 0.5) * 0.35;
+				return {
+					x: Math.random() * W,
+					y: Math.random() * H,
+					vx,
+					vy,
+					hx: vx,
+					hy: vy,
+					r: Math.random() * 1.4 + 0.8,
+				};
+			});
+		};
+
+		const resize = () => {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			W = host.clientWidth;
+			H = host.clientHeight;
+			canvas.width = W * dpr;
+			canvas.height = H * dpr;
+			ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+			seed();
+			if (reduced) draw(0);
+		};
+
+		const draw = (dt: number) => {
+			if (!ctx) return;
+			ctx.clearRect(0, 0, W, H);
+
+			for (const p of pts) {
+				if (dt > 0) {
+					const dx = p.x - mx;
+					const dy = p.y - my;
+					const d2 = dx * dx + dy * dy;
+					if (d2 < REPEL * REPEL && d2 > 0.01) {
+						const d = Math.sqrt(d2);
+						const f = ((REPEL - d) / REPEL) * 0.08 * dt;
+						p.vx += (dx / d) * f;
+						p.vy += (dy / d) * f;
+					}
+					// Relax back toward the home drift so cursor pushes stay local.
+					p.vx += (p.hx - p.vx) * 0.02 * dt;
+					p.vy += (p.hy - p.vy) * 0.02 * dt;
+					p.x += p.vx * dt;
+					p.y += p.vy * dt;
+					if (p.x < 0) p.x = W;
+					if (p.x > W) p.x = 0;
+					if (p.y < 0) p.y = H;
+					if (p.y > H) p.y = 0;
+				}
+			}
+
+			ctx.lineWidth = 1;
+			for (let i = 0; i < pts.length; i++) {
+				for (let j = i + 1; j < pts.length; j++) {
+					const a = pts[i];
+					const b = pts[j];
+					const dx = a.x - b.x;
+					const dy = a.y - b.y;
+					const d2 = dx * dx + dy * dy;
+					if (d2 < LINK * LINK) {
+						ctx.strokeStyle = `rgba(0, 0, 0, ${(1 - Math.sqrt(d2) / LINK) * 0.14})`;
+						ctx.beginPath();
+						ctx.moveTo(a.x, a.y);
+						ctx.lineTo(b.x, b.y);
+						ctx.stroke();
+					}
+				}
+			}
+
+			ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+			for (const p of pts) {
+				ctx.beginPath();
+				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		};
+
+		let last = 0;
+		const loop = (ts: number) => {
+			if (!visible) return;
+			const dt = Math.min(last ? (ts - last) / 16.7 : 1, 3);
+			last = ts;
+			draw(dt);
+			raf = requestAnimationFrame(loop);
+		};
+		const start = () => {
+			if (reduced || raf) return;
+			last = 0;
+			raf = requestAnimationFrame(loop);
+		};
+		const stop = () => {
+			cancelAnimationFrame(raf);
+			raf = 0;
+		};
+
+		host.addEventListener('pointermove', (e) => {
+			const rect = canvas.getBoundingClientRect();
+			mx = e.clientX - rect.left;
+			my = e.clientY - rect.top;
+		});
+		host.addEventListener('pointerleave', () => {
+			mx = -9999;
+			my = -9999;
+		});
+		window.addEventListener('resize', resize);
+
+		new IntersectionObserver(
+			([entry]) => {
+				visible = entry.isIntersecting;
+				if (visible) start();
+				else stop();
+			},
+			{ threshold: 0 }
+		).observe(host);
+
+		resize();
+		start();
+	}
+</script>
+
+<style>
+	.particle-graph {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		/* Fade out behind the centred hero text; strongest at the edges */
+		-webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 25%, #000 78%);
+		mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, transparent 25%, #000 78%);
+	}
+</style>
