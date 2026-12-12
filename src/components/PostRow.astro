@@ -274,51 +274,80 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 		}
 	}
 
-	/* Dark-on-black variant (home posts strip): card on black, light type. */
+	/* Dark ledger variant (home posts strip): no box — rows hang on a
+	   hairline rule, hover/focus inverts the whole row to white on black
+	   type. First row (newest) is featured: outlined numeral, larger title. */
 	.post-row-dark {
-		background: rgba(255, 255, 255, 0.03);
-		border-color: rgba(255, 255, 255, 0.1);
+		background: transparent;
+		border: none;
+		border-bottom: 1px solid var(--neutral-800);
+		border-radius: 0;
+		padding: 1.5rem 0.4rem;
+		transition: background-color 0.2s ease, color 0.2s ease;
 	}
 
-	.post-row-dark:hover {
-		border-color: rgba(255, 255, 255, 0.3);
-		box-shadow: none;
-	}
-
+	.post-row-dark:hover,
 	.post-row-dark:focus-within {
-		border-color: rgba(255, 255, 255, 0.5);
+		background: var(--white);
+		border-bottom-color: var(--white);
+		transform: none;
+		box-shadow: none;
 		outline-color: var(--white);
+		outline-offset: -2px;
 	}
 
 	.post-row-dark .post-no {
-		color: var(--gray-500);
+		color: var(--gray-400);
 	}
 
 	.post-row-dark .post-title {
 		color: var(--white);
+		font-size: 1.16rem;
 	}
 
 	.post-row-dark .post-desc {
 		color: var(--gray-400);
+		max-width: 36rem;
 	}
 
+	/* Tags as one inline mono meta line (series bold white, rest grey,
+	   separated by mid-dots) instead of pill chips. */
+	.post-row-dark .post-tags {
+		gap: 0;
+		align-items: baseline;
+		margin-top: 0.85rem;
+	}
 	.post-row-dark .post-tag {
-		color: var(--gray-300);
-		background: rgba(255, 255, 255, 0.06);
+		background: transparent;
+		padding: 0;
+		border-radius: 0;
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gray-400);
 	}
-
+	.post-row-dark .post-tag + .post-tag::before {
+		content: '·';
+		margin-right: 0.6em;
+		color: #525252;
+	}
 	.post-row-dark .post-tag:hover {
-		background: var(--white);
-		color: var(--black);
+		background: transparent;
+		color: var(--white);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
-
+	.post-row-dark .post-tag:focus-visible {
+		outline-offset: 2px;
+	}
 	.post-row-dark .post-tag-series {
-		background: var(--white);
-		color: var(--black);
+		background: transparent;
+		color: var(--white);
+		font-weight: 700;
 	}
-
 	.post-row-dark .post-tag-series:hover {
-		background: var(--gray-300);
+		background: transparent;
+		color: var(--white);
 	}
 
 	.post-row-dark .post-read {
@@ -327,6 +356,73 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 
 	.post-row-dark .post-arrow {
 		color: var(--white);
+	}
+
+	/* Inverted row (hover/focus): every child flips to dark-on-white */
+	.post-row-dark:hover .post-title,
+	.post-row-dark:focus-within .post-title,
+	.post-row-dark:hover .post-no,
+	.post-row-dark:focus-within .post-no {
+		color: var(--black);
+	}
+	.post-row-dark:hover .post-desc,
+	.post-row-dark:focus-within .post-desc {
+		color: var(--gray-700);
+	}
+	.post-row-dark:hover .post-tag,
+	.post-row-dark:focus-within .post-tag,
+	.post-row-dark:hover .post-tag-series,
+	.post-row-dark:focus-within .post-tag-series {
+		background: transparent;
+		color: var(--gray-600);
+	}
+	.post-row-dark:hover .post-tag-series,
+	.post-row-dark:focus-within .post-tag-series {
+		color: var(--black);
+	}
+	.post-row-dark:hover .post-arrow,
+	.post-row-dark:focus-within .post-arrow {
+		color: var(--black);
+	}
+
+	/* Featured newest row: big outlined numeral, larger title */
+	.post-row-dark:first-child {
+		grid-template-columns: 6rem 1fr auto;
+		gap: 1.2rem;
+		padding: 1.75rem 0.4rem;
+	}
+	.post-row-dark:first-child .post-no {
+		font-family: var(--font-sans);
+		font-size: 2.9rem;
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		padding-top: 0;
+		color: var(--gray-500);
+	}
+	@supports (-webkit-text-stroke: 1px var(--white)) {
+		.post-row-dark:first-child .post-no {
+			color: transparent;
+			-webkit-text-stroke: 1.5px var(--white);
+		}
+		.post-row-dark:first-child:hover .post-no,
+		.post-row-dark:first-child:focus-within .post-no {
+			-webkit-text-stroke-color: var(--black);
+		}
+	}
+	.post-row-dark:first-child .post-title {
+		font-size: 1.55rem;
+	}
+
+	@media (max-width: 640px) {
+		.post-row-dark,
+		.post-row-dark:first-child {
+			grid-template-columns: 1fr;
+			padding: 1.4rem 0.25rem;
+		}
+		.post-row-dark:first-child .post-title {
+			font-size: 1.3rem;
+		}
 	}
 
 	/* Dark scheme — bare variant only (it renders exclusively on blog pages). */

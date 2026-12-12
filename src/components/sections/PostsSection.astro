@@ -2,6 +2,8 @@
 // Home "latest posts" strip: the 3 newest entries from the posts collection,
 // statically rendered at build (no client JS). Numbering matches /posts
 // (newest = highest), so a post keeps its number across both views.
+// Ledger layout on flat black: the newest row is featured (see PostRow's
+// dark variant), rows hang on hairline rules and invert on hover.
 import { getCollection } from 'astro:content';
 import { url } from '../../consts';
 import PostRow from '../PostRow.astro';
@@ -14,44 +16,42 @@ const latest = sorted.slice(0, 3);
 ---
 
 <section id="posts" class="lp">
-	<!-- Faint grid, masked from the top — same motif as the dark contact block -->
-	<div class="lp-bg"></div>
-
 	<div class="container lp-inner">
 		<div class="lp-head">
-			<div>
-				<span class="eyebrow lp-eyebrow">Posts</span>
-				<h2 class="lp-title">Latest from <span class="fade-text">the partners.</span></h2>
-				<p class="lp-sub">Decisions, engineering logs and signals. Not a blog.</p>
+			<div class="lp-eyebrowrow eyebrow">
+				<span class="lp-eyebrow"><span class="lp-sq" aria-hidden="true"></span>Posts</span>
+				<span class="lp-aside">{total} entries — newest first</span>
 			</div>
-			<a href={url('posts')} class="lp-all">ALL POSTS →</a>
+
+			<h2 class="lp-title">
+				Logs, not<br />
+				<span class="lp-muted">posts.</span>
+			</h2>
+
+			<div class="lp-subrow">
+				<p class="lp-sub">Decisions, engineering logs and signals. Not a blog.</p>
+				<a href={url('posts')} class="lp-all">ALL POSTS →</a>
+			</div>
 		</div>
 
 		<div class="lp-rows">
 			{latest.map((post, i) => <PostRow post={post} no={total - i} dark />)}
 		</div>
+
+		<p class="lp-foot eyebrow" aria-hidden="true">
+			<span><span class="lp-sq"></span>Signals, logs &amp; decisions</span>
+			<span>Hover a row</span>
+		</p>
 	</div>
 </section>
 
 <style>
 	.lp {
 		position: relative;
-		padding: 8rem 1.5rem;
+		padding: 6rem 1.5rem 4rem;
 		background: var(--black);
 		color: var(--white);
 		overflow: hidden;
-	}
-
-	.lp-bg {
-		position: absolute;
-		inset: 0;
-		background-image:
-			linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-		background-size: 4rem 4rem;
-		mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
-		-webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
-		pointer-events: none;
 	}
 
 	.lp-inner {
@@ -59,67 +59,113 @@ const latest = sorted.slice(0, 3);
 		z-index: 10;
 	}
 
-	.lp-head {
-		max-width: 56rem;
-		margin: 0 auto 3rem;
+	/* Label row: section name left, live entry count right (hidden on mobile) */
+	.lp-eyebrowrow {
 		display: flex;
-		align-items: flex-end;
 		justify-content: space-between;
-		gap: 2rem;
-	}
-
-	.lp-eyebrow {
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
 		color: var(--gray-400);
-		display: block;
-		margin-bottom: 0.75rem;
+		letter-spacing: 0.16em;
+	}
+	.lp-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.lp-sq {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--white);
+		flex-shrink: 0;
+	}
+	.lp-aside {
+		color: var(--gray-500);
+		text-align: right;
 	}
 
 	.lp-title {
-		font-size: 2.25rem;
+		font-size: clamp(2.5rem, 7vw, 4.75rem);
 		font-weight: 900;
-		letter-spacing: -0.025em;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
+	.lp-muted {
+		color: var(--gray-500);
+	}
+	@supports (-webkit-text-stroke: 1px var(--white)) {
+		.lp-muted {
+			color: transparent;
+			-webkit-text-stroke: 2px var(--white);
+		}
 	}
 
+	/* Subline left, square outline button right */
+	.lp-subrow {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1.5rem 2rem;
+		margin-top: 1.5rem;
+	}
 	.lp-sub {
-		margin-top: 0.75rem;
 		font-family: var(--font-mono);
 		font-size: 1rem;
+		line-height: 1.6;
 		color: var(--gray-400);
+		max-width: 30rem;
 	}
-
 	.lp-all {
 		flex-shrink: 0;
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
 		font-weight: 700;
+		letter-spacing: 0.05em;
 		padding: 0.75rem 1.25rem;
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.05);
-		color: var(--gray-300);
-		backdrop-filter: blur(4px);
-		transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-	}
-
-	.lp-all:hover {
-		border-color: rgba(255, 255, 255, 0.45);
+		border: 1px solid rgba(255, 255, 255, 0.4);
 		color: var(--white);
-		transform: translateY(-0.25rem);
+		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+	}
+	.lp-all:hover {
+		background: var(--white);
+		border-color: var(--white);
+		color: var(--black);
 	}
 
+	/* Ledger rows under a 2px white rule (row styling lives in PostRow) */
 	.lp-rows {
-		max-width: 56rem;
-		margin: 0 auto;
-		display: grid;
+		margin-top: 2.5rem;
+		border-top: 2px solid var(--white);
+	}
+
+	.lp-foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
 		gap: 1rem;
+		margin-top: 1.25rem;
+		color: var(--gray-500);
+		letter-spacing: 0.14em;
+	}
+	.lp-foot span:first-child {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 	}
 
 	@media (max-width: 640px) {
 		.lp {
-			padding: 5rem 1.5rem;
+			padding: 4.5rem 1.5rem 3rem;
 		}
-
-		.lp-head {
+		.lp-aside {
+			display: none;
+		}
+		.lp-subrow {
 			flex-direction: column;
 			align-items: flex-start;
 		}
