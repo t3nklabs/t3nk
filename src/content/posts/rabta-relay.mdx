@@ -1,0 +1,14 @@
+---
+title: Rabta Relay — self-hosted relay for signed events
+desc: A tiny self-hosted relay for signed events and encrypted blobs — one binary, no account, your app defines what the events mean.
+series: PROJECTS
+tags: [TOOL]
+date: 2026-11-01
+---
+
+
+Rabta is a tiny self-hosted relay for signed events and encrypted blobs: clients and your private backend meet at one node instead of each other, and nodes sync peer-to-peer. One binary, no account — your app defines what the events mean, from local-first sync and agent memory to encrypted files.
+
+**How it works.** An event is a small signed JSON envelope — its id is the SHA-256 of the canonical envelope, signed with the owner's Ed25519 key — and a blob is an opaque payload the client encrypted before upload, addressed by its hash. The node checks the signatures and stores the bytes; it never interprets your data. Publishing is idempotent because two identical envelopes are the same event.
+
+T3NK backed Rabta with a [₹6,23,000 grant](/posts/rabta-relay-grant) in November 2026. Source and issues live on [GitHub](https://github.com/besoeasy/rabta), and the site is [rabta.space](https://rabta.space).
