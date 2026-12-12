@@ -1,5 +1,5 @@
 ---
-title: Originless
+title: Originless — file hosting by CID, no origin server
 desc: A decentralized and anonymous file sharing backend utilizing IPFS and Nostr.
 series: PROJECTS
 tags: [WEB3]
@@ -7,6 +7,8 @@ date: 2025-03-22
 ---
 
 
-Originless is a decentralized, anonymous file-sharing backend built on IPFS and Nostr. No accounts, no origin server — just content addressed and shared over open protocols.
+Originless is a decentralized, anonymous file-sharing backend built on IPFS and Nostr. No accounts, no origin server — just content-addressed files shared over open protocols.
 
-The source, issues and releases live on GitHub.
+**How it works.** Run one container — Kubo, the HTTP API and a dashboard ship together. Upload a file or folder and you get back its CID, the hash of the bytes itself; fetch it later by that CID from any node holding the bytes. Keep your originals and re-upload if a copy disappears: the same file always produces the same CID, so the address never dies. No domain, no DNS, no account, no cloud bill.
+
+Source, issues and releases live on [GitHub](https://github.com/besoeasy/originless).
