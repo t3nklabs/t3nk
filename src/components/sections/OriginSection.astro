@@ -2,20 +2,21 @@
 // Origin section — where T3NK is from: Kathua, on the banks of the Ravi.
 // Eyebrow + ghost word + sketch-map layout in the spirit of the "lore"
 // section on yantr.org (same hometown), drawn in T3NK's monochrome tokens.
+// Last section on the homepage: a compact sign-off, map scales on mobile.
 ---
 
 <section id="origin" class="origin">
 	<div class="origin-inner">
-		<div class="origin-ghost" aria-hidden="true">KATHUA</div>
-
-		<p class="eyebrow origin-eyebrow">ORIGIN</p>
-		<h2 class="origin-title">
-			Made with <span class="origin-heart" aria-hidden="true">♥</span><span class="sr-only">love</span><br />
-			in Kathua.
-		</h2>
-		<p class="origin-sub">
-			On the banks of the Ravi, in Kathua — Jammu &amp; Kashmir. Capital and code, from here.
-		</p>
+		<div class="origin-head">
+			<div class="origin-ghost" aria-hidden="true">KATHUA</div>
+			<p class="eyebrow origin-eyebrow">ORIGIN</p>
+			<h2 class="origin-title">
+				Made with <span class="origin-heart" aria-hidden="true">♥</span><span class="sr-only">love</span> in Kathua.
+			</h2>
+			<p class="origin-sub">
+				On the banks of the Ravi, in Kathua — Jammu &amp; Kashmir. Capital and code, from here.
+			</p>
+		</div>
 
 		<div class="origin-map-wrap">
 			<svg
@@ -55,10 +56,9 @@
 
 		<div class="origin-captions">
 			<p class="origin-caption">The Ravi, from the Himalaya to the plain.</p>
+			<p class="origin-copy">t3nk.com &copy; ALL RIGHTS RESERVED.</p>
 			<p class="origin-coords">32.52° N, 75.11° E · sketch, not to scale</p>
 		</div>
-
-		<p class="origin-strip">t3nk.com &copy; ALL RIGHTS RESERVED.</p>
 	</div>
 </section>
 
@@ -68,7 +68,7 @@
 		overflow: hidden;
 		background: var(--gray-50);
 		color: var(--black);
-		padding: 8rem 1.5rem;
+		padding: 5rem 1.5rem;
 		text-align: center;
 	}
 	.origin-inner {
@@ -77,13 +77,16 @@
 		margin: 0 auto;
 	}
 
-	/* Giant ghost word behind the headline */
+	/* Compact head: ghost word sits only behind the title block */
+	.origin-head {
+		position: relative;
+	}
 	.origin-ghost {
 		position: absolute;
-		top: -3.5rem;
+		top: -1.25rem;
 		left: 50%;
 		transform: translateX(-50%);
-		font-size: clamp(7rem, 21vw, 16rem);
+		font-size: clamp(4.5rem, 12vw, 9rem);
 		font-weight: 900;
 		letter-spacing: -0.04em;
 		line-height: 1;
@@ -93,7 +96,6 @@
 		pointer-events: none;
 		user-select: none;
 	}
-
 	.origin-eyebrow {
 		position: relative;
 		color: var(--gray-500);
@@ -101,35 +103,33 @@
 	}
 	.origin-title {
 		position: relative;
-		font-size: clamp(2.75rem, 6vw, 4.5rem);
+		font-size: clamp(2rem, 4.5vw, 3.25rem);
 		font-weight: 900;
 		letter-spacing: -0.04em;
 		line-height: 1.05;
-		margin-top: 1rem;
+		margin-top: 0.75rem;
+		text-wrap: balance;
 	}
 	.origin-heart {
 		color: var(--gray-600);
 	}
 	.origin-sub {
 		position: relative;
-		max-width: 40rem;
-		margin: 1.5rem auto 0;
-		font-size: 1.125rem;
+		max-width: 32rem;
+		margin: 1rem auto 0;
+		font-size: 1.0625rem;
 		line-height: 1.6;
 		color: var(--gray-600);
 	}
 
-	/* Sketch map: scrolls sideways on narrow screens so labels stay legible */
+	/* Narrower map that scales down on mobile instead of sideways-scrolling */
 	.origin-map-wrap {
-		margin-top: 4rem;
-		padding-top: 3rem;
-		border-top: 1px solid var(--gray-200);
-		overflow-x: auto;
+		max-width: 56rem;
+		margin: 2.75rem auto 0;
 	}
 	.origin-map {
 		display: block;
 		width: 100%;
-		min-width: 680px;
 		height: auto;
 	}
 	.origin-map .ridge {
@@ -188,18 +188,26 @@
 		font-size: 11px;
 	}
 
+	/* One merged closing row: caption / copyright / coordinates */
 	.origin-captions {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 0.75rem 2rem;
-		margin-top: 1.5rem;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--gray-200);
 		text-align: left;
 	}
 	.origin-caption {
 		font-size: 0.9rem;
 		color: var(--gray-500);
+	}
+	.origin-copy {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--gray-400);
 	}
 	.origin-coords {
 		font-family: var(--font-mono);
@@ -208,17 +216,11 @@
 		letter-spacing: 0.05em;
 		color: var(--black);
 	}
-	.origin-strip {
-		margin-top: 2.5rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--gray-200);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--gray-400);
-		text-align: center;
-	}
 
 	@media (max-width: 640px) {
+		.origin {
+			padding: 4rem 1.5rem;
+		}
 		.origin-captions {
 			justify-content: center;
 			text-align: center;
