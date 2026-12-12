@@ -126,6 +126,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	ogType={detail ? 'article' : 'website'}
 	image={image}
 	imageAlt={detail ? `${detail.data.title} — T3NK post card` : `${props.kind === 'feed' ? props.tag : 'Posts'} — T3NK posts`}
+	pageTheme="blog"
 >
 	{schemaJSON && <script is:inline type="application/ld+json" set:html={schemaJSON} />}
 	{
@@ -982,6 +983,144 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		.neighbor-next {
 			text-align: left;
 			align-items: flex-start;
+		}
+	}
+
+	/* ---------- Dark mode (post pages follow the OS scheme) ---------- */
+	@media (prefers-color-scheme: dark) {
+		.post {
+			background: var(--neutral-950);
+			color: var(--gray-100);
+		}
+		#reading-progress-bar {
+			background: var(--white);
+		}
+		.post-breadcrumb {
+			color: var(--gray-500);
+		}
+		.post-breadcrumb a {
+			color: var(--gray-400);
+		}
+		.post-breadcrumb a:hover {
+			color: var(--white);
+		}
+		.post-title {
+			color: var(--white);
+		}
+		.post-meta {
+			color: var(--gray-400);
+		}
+		.post-tag {
+			background: transparent;
+			border-color: rgba(255, 255, 255, 0.2);
+			color: var(--gray-200);
+		}
+		.post-tag:hover {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.post-tag:focus-visible {
+			outline-color: var(--white);
+		}
+		.post-tag-series {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.post-tag-series:hover {
+			background: var(--gray-300);
+			border-color: var(--gray-300);
+			color: var(--black);
+		}
+		.post-lede {
+			color: var(--gray-300);
+		}
+		.post-share {
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.share-btn {
+			background: transparent;
+			border-color: rgba(255, 255, 255, 0.25);
+			color: var(--white);
+		}
+		.share-btn:hover {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.post-toc {
+			border-top-color: var(--white);
+		}
+		.post-toc summary {
+			color: var(--white);
+		}
+		.post-toc li a {
+			color: var(--gray-400);
+			border-left-color: rgba(255, 255, 255, 0.18);
+		}
+		.post-toc li a:hover {
+			color: var(--white);
+		}
+		.post-toc li a.is-active {
+			color: var(--white);
+			border-left-color: var(--white);
+		}
+		.post-body {
+			color: var(--gray-300);
+		}
+		.post-endmark {
+			color: var(--gray-500);
+		}
+		.post-totop {
+			color: var(--gray-400);
+		}
+		.post-totop:hover {
+			color: var(--white);
+		}
+		/* Subscribe strip stays a black block — just needs an edge. */
+		.post-subscribe {
+			border: 1px solid rgba(255, 255, 255, 0.16);
+		}
+		.neighbor-card {
+			border-top-color: var(--white);
+		}
+		.neighbor-card:focus-visible {
+			outline-color: var(--white);
+		}
+		.neighbor-label {
+			color: var(--gray-500);
+		}
+		.neighbor-title {
+			color: var(--white);
+		}
+		.neighbor-meta {
+			color: var(--gray-500);
+		}
+		.related-title {
+			border-bottom-color: var(--white);
+			color: var(--white);
+		}
+		.related-card {
+			border-top-color: var(--white);
+		}
+		.related-card:focus-within {
+			outline-color: var(--white);
+		}
+		.related-media img {
+			border-color: rgba(255, 255, 255, 0.16);
+		}
+		.related-meta {
+			color: var(--gray-400);
+		}
+		.related-heading {
+			color: var(--white);
+		}
+		.related-desc {
+			color: var(--gray-400);
+		}
+		.related-series {
+			color: var(--gray-500);
 		}
 	}
 </style>

@@ -108,4 +108,30 @@ const links = [
 			flex-direction: column;
 		}
 	}
+
+	/* Dark scheme follows the blog pages only (body[data-page="blog"]). */
+	@media (prefers-color-scheme: dark) {
+		:global(body[data-page='blog']) .site-footer {
+			background: var(--neutral-950);
+			border-top-color: rgba(255, 255, 255, 0.12);
+		}
+		:global(body[data-page='blog']) .footer-name {
+			color: var(--white);
+		}
+		:global(body[data-page='blog']) .footer-name span {
+			color: var(--gray-400);
+		}
+		:global(body[data-page='blog']) .footer-tag {
+			color: var(--gray-400);
+		}
+		:global(body[data-page='blog']) .footer-link {
+			color: var(--gray-300);
+		}
+		:global(body[data-page='blog']) .footer-link:hover {
+			color: var(--white);
+		}
+		:global(body[data-page='blog']) .footer-copy {
+			color: var(--gray-500);
+		}
+	}
 </style>

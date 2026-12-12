@@ -899,4 +899,153 @@ const featuredSearch = featured
 			transition: none;
 		}
 	}
+
+	/* ---------- Dark mode (blog follows the OS scheme) ---------- */
+	@media (prefers-color-scheme: dark) {
+		.blog-page {
+			background: var(--neutral-950);
+			color: var(--gray-100);
+		}
+		.blog-eyebrow {
+			color: var(--gray-400);
+		}
+		.blog-title {
+			color: var(--white);
+		}
+		.blog-sub {
+			color: var(--gray-300);
+		}
+		.blog-stats {
+			color: var(--gray-400);
+		}
+		.blog-stats strong {
+			color: var(--white);
+		}
+		.blog-stats-rss {
+			color: var(--white);
+			border-bottom-color: var(--white);
+		}
+		.blog-stats-rss:hover {
+			color: var(--gray-300);
+			border-bottom-color: var(--gray-500);
+		}
+
+		.blog-search {
+			background: rgba(255, 255, 255, 0.04);
+			border-color: rgba(255, 255, 255, 0.18);
+		}
+		.blog-search:focus-within {
+			border-color: var(--white);
+		}
+		.blog-search-input {
+			color: var(--white);
+		}
+		.blog-search-kbd {
+			background: rgba(255, 255, 255, 0.08);
+			border-color: rgba(255, 255, 255, 0.18);
+			color: var(--gray-300);
+		}
+		.blog-search-clear {
+			background: var(--white);
+			color: var(--black);
+		}
+		.blog-search-clear:hover {
+			background: var(--gray-300);
+		}
+		.blog-count {
+			color: var(--gray-500);
+		}
+
+		.featured {
+			border-top-color: var(--white);
+		}
+		.featured:focus-within {
+			outline-color: var(--white);
+		}
+		.featured-pill {
+			background: var(--white);
+			color: var(--black);
+		}
+		.featured-title {
+			color: var(--white);
+		}
+		.featured-media img {
+			border-color: rgba(255, 255, 255, 0.16);
+		}
+		.featured-desc {
+			color: var(--gray-300);
+		}
+		.featured-meta {
+			color: var(--gray-400);
+		}
+		.featured-series {
+			background: var(--white);
+			color: var(--black);
+		}
+		.featured-series:hover {
+			background: var(--gray-300);
+		}
+		.featured-read {
+			color: var(--white);
+		}
+
+		.year-title {
+			border-bottom-color: var(--white);
+			color: var(--white);
+		}
+		.year-count {
+			color: var(--gray-500);
+		}
+
+		.blog-empty {
+			border-color: rgba(255, 255, 255, 0.25);
+		}
+		.blog-empty-title {
+			color: var(--white);
+		}
+		.blog-empty-sub {
+			color: var(--gray-400);
+		}
+		.blog-empty-reset {
+			background: var(--white);
+			color: var(--black);
+		}
+		.blog-empty-reset:hover {
+			background: var(--gray-300);
+		}
+
+		.side-card {
+			border-top-color: var(--white);
+			color: var(--gray-300);
+		}
+		.side-title {
+			color: var(--white);
+		}
+		.side-note {
+			color: var(--gray-500);
+		}
+		/* Subscribe stays a black block — just needs an edge on the dark page. */
+		.side-subscribe {
+			border: 1px solid rgba(255, 255, 255, 0.16);
+		}
+		.side-topic {
+			background: transparent;
+			border-color: rgba(255, 255, 255, 0.2);
+			color: var(--gray-200);
+		}
+		.side-topic:hover {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.side-topic:hover .side-topic-count {
+			color: var(--gray-600);
+		}
+		.side-archive a {
+			color: var(--white);
+		}
+		.side-archive-count {
+			color: var(--gray-500);
+		}
+	}
 </style>

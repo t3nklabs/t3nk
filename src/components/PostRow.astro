@@ -328,4 +328,51 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	.post-row-dark .post-arrow {
 		color: var(--white);
 	}
+
+	/* Dark scheme — bare variant only (it renders exclusively on blog pages). */
+	@media (prefers-color-scheme: dark) {
+		.post-row-bare {
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.post-row-bare:hover {
+			border-bottom-color: var(--white);
+		}
+		.post-row-bare:focus-within {
+			outline-color: var(--white);
+		}
+		.post-row-bare .post-no {
+			color: var(--gray-500);
+		}
+		.post-row-bare .post-title {
+			color: var(--white);
+		}
+		.post-row-bare .post-desc {
+			color: var(--gray-300);
+		}
+		.post-row-bare .post-tag {
+			background: transparent;
+			border-color: rgba(255, 255, 255, 0.2);
+			color: var(--gray-200);
+		}
+		.post-row-bare .post-tag:hover {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.post-row-bare .post-tag-series {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.post-row-bare .post-tag-series:hover {
+			background: var(--gray-300);
+			border-color: var(--gray-300);
+		}
+		.post-row-bare .post-read {
+			color: var(--gray-500);
+		}
+		.post-row-bare .post-arrow {
+			color: var(--white);
+		}
+	}
 </style>

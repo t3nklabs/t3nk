@@ -87,4 +87,21 @@ const isActive = (path: string) => {
 			gap: 1.5rem;
 		}
 	}
+
+	/* Dark scheme follows the blog pages only (body[data-page="blog"]). */
+	@media (prefers-color-scheme: dark) {
+		:global(body[data-page='blog']) .site-header {
+			background: rgba(10, 10, 10, 0.8);
+			border-bottom-color: rgba(255, 255, 255, 0.1);
+		}
+		:global(body[data-page='blog']) .header-nav-link {
+			color: var(--gray-300);
+		}
+		:global(body[data-page='blog']) .header-nav-link:hover {
+			color: var(--white);
+		}
+		:global(body[data-page='blog']) .header-nav-link.is-active {
+			border-bottom-color: var(--white);
+		}
+	}
 </style>

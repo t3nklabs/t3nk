@@ -336,3 +336,63 @@ body {
   border-bottom: 1px solid var(--gray-200);
   vertical-align: top;
 }
+
+/* ---------- Dark mode (blog pages only) ----------
+   The blog follows the OS scheme; the rest of the site stays as designed.
+   The `body[data-page="blog"]` gate (set in Layout) scopes every rule here.
+   `color-scheme: dark` also darkens form controls and scrollbars. */
+@media (prefers-color-scheme: dark) {
+  body[data-page="blog"] {
+    background: var(--neutral-950);
+    color-scheme: dark;
+  }
+  body[data-page="blog"] ::selection {
+    background: var(--white);
+    color: var(--black);
+  }
+  /* Article typography on dark */
+  body[data-page="blog"] .prose-basic {
+    color: var(--gray-300);
+  }
+  body[data-page="blog"] .prose-basic h2,
+  body[data-page="blog"] .prose-basic h3,
+  body[data-page="blog"] .prose-basic h4,
+  body[data-page="blog"] .prose-basic strong {
+    color: var(--white);
+  }
+  body[data-page="blog"] .prose-basic a {
+    color: var(--white);
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+  }
+  body[data-page="blog"] .prose-basic a:hover {
+    text-decoration-color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  body[data-page="blog"] .prose-basic code {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--gray-100);
+  }
+  body[data-page="blog"] .prose-basic pre {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  body[data-page="blog"] .prose-basic blockquote {
+    border-left-color: var(--white);
+    color: var(--gray-300);
+  }
+  body[data-page="blog"] .prose-basic li::marker {
+    color: var(--gray-500);
+  }
+  body[data-page="blog"] .prose-basic hr::after {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  body[data-page="blog"] .prose-basic img {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  body[data-page="blog"] .prose-basic th {
+    border-bottom-color: var(--white);
+  }
+  body[data-page="blog"] .prose-basic td {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+}

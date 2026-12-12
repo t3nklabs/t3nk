@@ -98,4 +98,34 @@ const tabs = [
 	.posts-tab.is-active:hover {
 		color: var(--white);
 	}
+
+	/* Dark scheme (this bar only renders on blog pages). */
+	@media (prefers-color-scheme: dark) {
+		.posts-tab {
+			background: transparent;
+			border-color: rgba(255, 255, 255, 0.2);
+			color: var(--gray-200);
+		}
+		.posts-tab:hover {
+			border-color: var(--white);
+			color: var(--white);
+		}
+		.posts-tab:focus-visible {
+			outline-color: var(--white);
+		}
+		.posts-tab-count {
+			color: var(--gray-500);
+		}
+		.posts-tab.is-active {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.posts-tab.is-active:hover {
+			color: var(--black);
+		}
+		.posts-tab.is-active .posts-tab-count {
+			color: var(--gray-600);
+		}
+	}
 </style>

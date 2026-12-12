@@ -25,4 +25,11 @@ const label = date.toLocaleDateString('en-GB', {
 		color: var(--gray-500);
 		white-space: nowrap;
 	}
+
+	/* Only rendered on dark-capable surfaces (blog dark scheme, home strip). */
+	@media (prefers-color-scheme: dark) {
+		.formatted-date {
+			color: var(--gray-400);
+		}
+	}
 </style>
