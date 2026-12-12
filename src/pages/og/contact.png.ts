@@ -38,11 +38,11 @@ function card(): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'Two inboxes. No forms, no portals. Pitch at vc@t3nk.com, everything else at in@t3nk.com.',
+					'One inbox. No forms, no portals. Pitch or say hello at mail@t3nk.com.',
 				),
 			],
 		),
-		bottomRow([tagPill('REPLIES IN DAYS')], 'IN@T3NK.COM'),
+		bottomRow([tagPill('REPLIES IN DAYS')], 'MAIL@T3NK.COM'),
 	]);
 }
 

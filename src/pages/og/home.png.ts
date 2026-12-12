@@ -66,7 +66,7 @@ function card(): ReturnType<typeof canvas> {
 				]),
 			],
 		),
-		bottomRow([kindPill('PITCH US'), tagPill('CAPITAL + CODE')], 'IN@T3NK.COM'),
+		bottomRow([kindPill('PITCH US'), tagPill('CAPITAL + CODE')], 'MAIL@T3NK.COM'),
 	]);
 }
 

@@ -2,7 +2,7 @@
 // Ported from deer.capital's contact section (light, centered pitch block
 // with stats row + embedded site footer). Replaces the dark two-card layout.
 import Icon from '../Icon.astro';
-import { url } from '../../consts';
+import { url, CONTACT_EMAIL } from '../../consts';
 
 const year = new Date().getFullYear();
 ---
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
 		</p>
 
 		<p class="contact-alt">
-			Prefer email? <a href="mailto:in@t3nk.com" class="contact-alt-link">in@t3nk.com</a>
+			Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} class="contact-alt-link">{CONTACT_EMAIL}</a>
 		</p>
 	</div>
 

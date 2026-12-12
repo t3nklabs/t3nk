@@ -1,24 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { url, asset } from '../consts';
+import { url, asset, CONTACT_EMAIL } from '../consts';
 
 const channels = [
 	{
-		icon: 'zap',
-		title: 'Pitch a company',
-		desc: 'Pre-seed to Series A. Technical founders building software that has to work.',
-		action: 'vc@t3nk.com',
-		href: 'mailto:vc@t3nk.com',
-		note: 'Problem, product, traction, team, and what you need.',
-	},
-	{
 		icon: 'mail',
-		title: 'General contact',
-		desc: 'Everything else — partnerships, press, hello.',
-		action: 'in@t3nk.com',
-		href: 'mailto:in@t3nk.com',
-		note: 'We read everything. We reply when there is a fit.',
+		title: 'Pitch or say hello',
+		desc: 'Pre-seed to Series A. Technical founders building software that has to work — and everything else: partnerships, press, hello.',
+		action: CONTACT_EMAIL,
+		href: `mailto:${CONTACT_EMAIL}`,
+		note: 'Pitching? Problem, product, traction, team, and what you need. We read everything and reply when there is a fit.',
 	},
 ];
 ---
@@ -33,7 +25,7 @@ const channels = [
 		<div class="contact-inner">
 			<p class="eyebrow contact-eyebrow">CONTACT / T3NK</p>
 			<h1 class="contact-title">TALK TO US.</h1>
-			<p class="contact-sub">Two inboxes. No forms, no portals. A human reads every email.</p>
+			<p class="contact-sub">One inbox. No forms, no portals. A human reads every email.</p>
 
 			<div class="contact-grid">
 				{
@@ -107,6 +99,7 @@ const channels = [
 		grid-template-columns: 1fr;
 		gap: 1rem;
 		margin-bottom: 3rem;
+		max-width: 44rem;
 	}
 	.channel {
 		display: block;
@@ -204,9 +197,6 @@ const channels = [
 	}
 
 	@media (min-width: 768px) {
-		.contact-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 		.contact-meta {
 			grid-template-columns: 3fr 2fr;
 		}

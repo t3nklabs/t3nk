@@ -4,6 +4,7 @@
 // https://t3nklabs.github.io/t3nk/).
 
 export const SITE_TITLE = 'T3NK — Capital + Code';
+export const CONTACT_EMAIL = 'mail@t3nk.com';
 export const SITE_DESCRIPTION =
 	'T3NK is the engineering-first VC. We invest in early-stage software companies, then our team joins the repo and helps them ship.';
 
