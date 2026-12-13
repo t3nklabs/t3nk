@@ -1,9 +1,14 @@
 ---
-// Binary drift: JetBrains Mono 0/1 glyphs drifting slowly upward on white,
-// strongly repelled by the cursor (with pointer-velocity drag and a slight
-// swirl), brightening and flipping as they pass near it, and occasionally
-// flipping bit on their own. Fills the hero's empty corners; a radial mask
-// fades it behind the central text.
+// Binary drift: JetBrains Mono 0/1 glyphs drifting slowly upward on white —
+// 0s in light green, 1s in light red (colour follows the bit, so a flip
+// swaps green <-> red) — strongly repelled by the cursor (with
+// pointer-velocity drag and a slight swirl), brightening and flipping as
+// they pass near it, and occasionally flipping bit on their own. Glyphs
+// keep a clear zone around the hero's
+// main content (.hero-inner, padded): they spawn outside it, are softly
+// pushed away as they approach, and are clamped out if they cross it, so
+// they only drift through the empty margins/corners. A radial mask fades
+// anything that still strays behind the central text.
 // Pauses when off-screen; prefers-reduced-motion gets one static frame.
 // Canvas text API only — no images, no library.
 ---
@@ -13,6 +18,8 @@
 <script>
 	const canvas = document.querySelector<HTMLCanvasElement>('[data-binary-drift]');
 	const host = canvas?.parentElement;
+	// The hero's main content column. Glyphs must stay clear of it.
+	const heroInner = host?.querySelector<HTMLElement>('.hero-inner') ?? null;
 
 	if (canvas && host) {
 		const ctx = canvas.getContext('2d');
@@ -45,20 +52,96 @@
 
 		const REPEL = 140;
 
+		// Clear zone around .hero-inner (already padded) that glyphs must
+		// not enter. Recomputed on resize and each frame, so it tracks
+		// fonts/layout changes without a resize event.
+		type Zone = { left: number; right: number; top: number; bottom: number };
+		let zone: Zone | null = null;
+
+		const refreshZone = () => {
+			if (!heroInner || !host) {
+				zone = null;
+				return;
+			}
+			const narrow = W <= 680;
+			const padX = narrow ? 28 : 56;
+			const padY = narrow ? 24 : 40;
+			const hr = host.getBoundingClientRect();
+			const r = heroInner.getBoundingClientRect();
+			zone = {
+				left: Math.max(0, r.left - hr.left - padX),
+				right: Math.min(W, r.right - hr.left + padX),
+				top: Math.max(0, r.top - hr.top - padY),
+				bottom: Math.min(H, r.bottom - hr.top + padY),
+			};
+		};
+
+		const insideZone = (x: number, y: number) =>
+			!!zone && x > zone.left && x < zone.right && y > zone.top && y < zone.bottom;
+
+		// A random point outside the clear zone: retry a few times, then
+		// fall back to the top/bottom strips (all that remains on mobile,
+		// where the content column spans nearly the full width).
+		const spawnOutside = () => {
+			for (let i = 0; i < 16; i++) {
+				const x = Math.random() * W;
+				const y = Math.random() * H;
+				if (!insideZone(x, y)) return { x, y };
+			}
+			if (zone && zone.top > 8) return { x: Math.random() * W, y: Math.random() * zone.top };
+			if (zone && H - zone.bottom > 8)
+				return { x: Math.random() * W, y: zone.bottom + Math.random() * (H - zone.bottom) };
+			return { x: Math.random() * W, y: Math.random() * H };
+		};
+
+		// Hard clamp: if a glyph crosses into the zone (cursor shove, wrap),
+		// put it back on the nearest edge with its velocity pointing out.
+		const pushOutOfZone = (p: P) => {
+			if (!zone || !insideZone(p.x, p.y)) return;
+			const toLeft = p.x - zone.left;
+			const toRight = zone.right - p.x;
+			const toTop = p.y - zone.top;
+			const toBottom = zone.bottom - p.y;
+			const nearest = Math.min(toLeft, toRight, toTop, toBottom);
+			if (nearest === toLeft) {
+				p.x = zone.left;
+				p.vx = -Math.abs(p.vx) - 0.02;
+			} else if (nearest === toRight) {
+				p.x = zone.right;
+				p.vx = Math.abs(p.vx) + 0.02;
+			} else if (nearest === toTop) {
+				p.y = zone.top;
+				p.vy = -Math.abs(p.vy) - 0.02;
+			} else {
+				p.y = zone.bottom;
+				p.vy = Math.abs(p.vy) + 0.02;
+			}
+		};
+
 		const seed = () => {
-			const n = Math.max(26, Math.min(80, Math.round((W * H) / 10000)));
+			let n = Math.max(26, Math.min(80, Math.round((W * H) / 10000)));
+			// Keep the same density in the space glyphs are allowed to use,
+			// instead of cramming the full count into the margins.
+			if (zone && W > 0 && H > 0) {
+				const zoneArea = Math.max(0, zone.right - zone.left) * Math.max(0, zone.bottom - zone.top);
+				const outsideRatio = Math.max(0.12, 1 - zoneArea / (W * H));
+				n = Math.max(14, Math.min(n, Math.round(n * outsideRatio)));
+			}
 			pts = Array.from({ length: n }, () => {
 				const hx = (Math.random() - 0.5) * 0.3;
 				const hy = -(0.18 + Math.random() * 0.35);
+				const { x, y } = spawnOutside();
 				return {
-					x: Math.random() * W,
-					y: Math.random() * H,
+					x,
+					y,
 					vx: hx,
 					vy: hy,
 					hx,
 					hy,
 					size: 10 + Math.random() * 7,
-					alpha: 0.14 + Math.random() * 0.3,
+					// Pastel green/red needs a higher alpha than the old
+					// black-on-white glyphs to stay visible on white.
+					alpha: 0.32 + Math.random() * 0.33,
 					ch: Math.random() < 0.5 ? '0' : '1',
 					hot: false,
 				};
@@ -72,12 +155,14 @@
 			canvas.width = W * dpr;
 			canvas.height = H * dpr;
 			ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+			refreshZone();
 			seed();
 			if (reduced) draw(0);
 		};
 
 		const draw = (dt: number) => {
 			if (!ctx) return;
+			refreshZone();
 			ctx.clearRect(0, 0, W, H);
 			ctx.textAlign = 'center';
 			ctx.textBaseline = 'middle';
@@ -89,6 +174,25 @@
 
 			for (const p of pts) {
 				if (dt > 0) {
+					// Keep clear of the main content: softly push glyphs away
+					// from the zone (with a tangential slide so they deflect
+					// around its corners instead of piling up on one edge).
+					if (zone) {
+						const SOFT = W <= 680 ? 56 : 96;
+						const cx = Math.min(Math.max(p.x, zone.left), zone.right);
+						const cy = Math.min(Math.max(p.y, zone.top), zone.bottom);
+						const zdx = p.x - cx;
+						const zdy = p.y - cy;
+						const zd = Math.hypot(zdx, zdy);
+						if (zd < SOFT && zd > 0.01) {
+							const ux = zdx / zd;
+							const uy = zdy / zd;
+							const fall = 1 - zd / SOFT;
+							const f = fall * fall * 0.5 * dt;
+							p.vx += ux * f + -uy * f * 0.45;
+							p.vy += uy * f + ux * f * 0.45;
+						}
+					}
 					const dx = p.x - mx;
 					const dy = p.y - my;
 					const d2 = dx * dx + dy * dy;
@@ -121,7 +225,11 @@
 						p.x = Math.random() * W;
 					}
 					if (p.y > H + 14) p.y = -14;
+					// A cursor shove or a wrap must never land a glyph on the text.
+					pushOutOfZone(p);
 					if (Math.random() < 0.003 * dt) p.ch = p.ch === '0' ? '1' : '0';
+				} else {
+					pushOutOfZone(p);
 				}
 				// Near the cursor: brighten, grow slightly, flip once on entry.
 				const hd = Math.hypot(p.x - mx, p.y - my);
@@ -134,7 +242,10 @@
 				}
 				const boost = near ? 1 - hd / REPEL : 0;
 				ctx.font = `700 ${p.size * (1 + boost * 0.35)}px "JetBrains Mono", ui-monospace, monospace`;
-				ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(0.85, p.alpha + boost * 0.45)})`;
+				// Colour follows the bit: 0 = light green, 1 = light red.
+				// Near the cursor the alpha rises, so the pastel deepens.
+				const rgb = p.ch === '0' ? '74, 222, 128' : '248, 113, 113';
+				ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.95, p.alpha + boost * 0.35)})`;
 				ctx.fillText(p.ch, p.x, p.y);
 			}
 		};
@@ -200,8 +311,10 @@
 		width: 100%;
 		height: 100%;
 		pointer-events: none;
-		/* Fade out behind the centred hero text; strongest at the edges */
-		-webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 18%, #000 68%);
-		mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 18%, #000 68%);
+		/* Fade out behind the centred hero text; strongest at the edges.
+		   The canvas already keeps glyphs out of the content zone — this
+		   wider transparent core is a second guard if one strays near it. */
+		-webkit-mask-image: radial-gradient(ellipse 60% 52% at 50% 50%, transparent 32%, #000 82%);
+		mask-image: radial-gradient(ellipse 60% 52% at 50% 50%, transparent 32%, #000 82%);
 	}
 </style>
