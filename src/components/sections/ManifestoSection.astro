@@ -9,7 +9,7 @@ const tenets = [
 ];
 ---
 
-<section class="manifesto">
+<section class="manifesto" data-header="dark">
 	<div class="container">
 		<div class="manifesto-eyebrowrow eyebrow">
 			<span class="manifesto-eyebrow"><span class="manifesto-sq" aria-hidden="true"></span>Manifesto</span>
@@ -82,7 +82,7 @@ const tenets = [
 		flex-shrink: 0;
 	}
 	.manifesto-aside {
-		color: var(--gray-500);
+		color: var(--gray-400);
 		text-align: right;
 	}
 
@@ -95,7 +95,7 @@ const tenets = [
 	}
 	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
 	.manifesto-muted {
-		color: #737373;
+		color: var(--gray-400);
 	}
 	@supports (-webkit-text-stroke: 1px var(--white)) {
 		.manifesto-muted {
@@ -171,7 +171,7 @@ const tenets = [
 		align-items: center;
 		gap: 1rem;
 		margin-top: 2.5rem;
-		color: var(--gray-500);
+		color: var(--gray-400);
 		letter-spacing: 0.14em;
 	}
 	.manifesto-foot span:first-child {

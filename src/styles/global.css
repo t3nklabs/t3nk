@@ -238,7 +238,7 @@ body {
   padding-left: 0.25rem;
 }
 .prose-basic li::marker {
-  color: var(--gray-400);
+  color: var(--gray-500);
   font-family: var(--font-mono);
   font-size: 0.875em;
 }
@@ -381,7 +381,7 @@ body {
     color: var(--gray-300);
   }
   body[data-page="blog"] .prose-basic li::marker {
-    color: var(--gray-500);
+    color: var(--gray-400);
   }
   body[data-page="blog"] .prose-basic hr::after {
     color: rgba(255, 255, 255, 0.3);

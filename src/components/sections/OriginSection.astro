@@ -2,11 +2,11 @@
 // Origin section — where T3NK is from: Kathua, on the banks of the Ravi.
 // Eyebrow + ghost word + sketch-map layout in the spirit of the "lore"
 // section on yantr.org (same hometown), drawn in T3NK's monochrome tokens.
-// Last section on the homepage: a dark sign-off (the light Contact section
-// above it would otherwise wash into a light Origin), map scales on mobile.
+// Last home section: a dark sign-off before the shared Footer (the light
+// Contact section above it would otherwise wash into a light Origin).
 ---
 
-<section id="origin" class="origin">
+<section id="origin" class="origin" data-header="dark">
 	<div class="origin-inner">
 		<div class="origin-head">
 			<div class="origin-ghost" aria-hidden="true">KATHUA</div>
@@ -57,7 +57,6 @@
 
 		<div class="origin-captions">
 			<p class="origin-caption">The Ravi, from the Himalaya to the plain.</p>
-			<p class="origin-copy">t3nk.com &copy; ALL RIGHTS RESERVED.</p>
 			<p class="origin-coords">32.52° N, 75.11° E · sketch, not to scale</p>
 		</div>
 	</div>
@@ -151,7 +150,7 @@
 	}
 	.origin-map .canal {
 		fill: none;
-		stroke: var(--gray-500);
+		stroke: var(--gray-400);
 		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-dasharray: 0.5 7;
@@ -189,7 +188,7 @@
 		font-size: 11px;
 	}
 
-	/* One merged closing row: caption / copyright / coordinates */
+	/* Closing row: caption left, coordinates right (copyright lives in Footer) */
 	.origin-captions {
 		display: flex;
 		flex-wrap: wrap;
@@ -204,11 +203,6 @@
 	.origin-caption {
 		font-size: 0.9rem;
 		color: var(--gray-400);
-	}
-	.origin-copy {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--gray-500);
 	}
 	.origin-coords {
 		font-family: var(--font-mono);

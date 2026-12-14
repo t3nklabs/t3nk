@@ -104,7 +104,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	.post-no {
 		font-family: var(--font-mono);
 		font-size: 0.875rem;
-		color: var(--gray-400);
+		color: var(--gray-500);
 		padding-top: 0.3rem;
 	}
 
@@ -178,7 +178,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 		font-size: 0.6875rem;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: var(--gray-400);
+		color: var(--gray-500);
 		white-space: nowrap;
 	}
 
@@ -329,7 +329,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	.post-row-dark .post-tag + .post-tag::before {
 		content: '·';
 		margin-right: 0.6em;
-		color: #525252;
+		color: var(--gray-400);
 	}
 	.post-row-dark .post-tag:hover {
 		background: transparent;
@@ -351,6 +351,16 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	}
 
 	.post-row-dark .post-read {
+		color: var(--gray-400);
+	}
+
+	/* Date inherits FormattedDate's light-surface gray-500; on black it
+	   needs gray-400, flipping back to gray-500 when the row inverts. */
+	.post-row-dark :global(.formatted-date) {
+		color: var(--gray-400);
+	}
+	.post-row-dark:hover :global(.formatted-date),
+	.post-row-dark:focus-within :global(.formatted-date) {
 		color: var(--gray-500);
 	}
 
@@ -376,6 +386,10 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 		background: transparent;
 		color: var(--gray-600);
 	}
+	.post-row-dark:hover .post-tag::before,
+	.post-row-dark:focus-within .post-tag::before {
+		color: var(--gray-500);
+	}
 	.post-row-dark:hover .post-tag-series,
 	.post-row-dark:focus-within .post-tag-series {
 		color: var(--black);
@@ -398,7 +412,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 		letter-spacing: -0.04em;
 		line-height: 1;
 		padding-top: 0;
-		color: var(--gray-500);
+		color: var(--gray-400);
 	}
 	@supports (-webkit-text-stroke: 1px var(--white)) {
 		.post-row-dark:first-child .post-no {
@@ -437,7 +451,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 			outline-color: var(--white);
 		}
 		.post-row-bare .post-no {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.post-row-bare .post-title {
 			color: var(--white);
@@ -465,7 +479,7 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 			border-color: var(--gray-300);
 		}
 		.post-row-bare .post-read {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.post-row-bare .post-arrow {
 			color: var(--white);

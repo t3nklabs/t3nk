@@ -1,0 +1,167 @@
+---
+// Shared site footer, rendered by Layout on every page. A black sign-off
+// block (flows straight on from the home page's dark Origin section);
+// secondary text is gray-400, which passes AA on black.
+import { url, CONTACT_EMAIL } from '../consts';
+
+const year = new Date().getFullYear();
+const rssURL = new URL('rss.xml', Astro.site).toString();
+const links = [
+	{ path: '', label: 'HOME' },
+	{ path: 'posts', label: 'POSTS' },
+	{ path: 'team', label: 'TEAM' },
+	{ path: 'contact', label: 'CONTACT' },
+];
+---
+
+<footer class="site-footer" data-header="dark">
+	<div class="footer-inner">
+		<div class="footer-top">
+			<div class="footer-brandblock">
+				<a href={url('')} class="footer-brand" aria-label="T3NK — home">
+					<span class="footer-brand-sq" aria-hidden="true"></span>T3NK
+				</a>
+				<p class="footer-tag">Capital. Then Code. — the engineering-first VC.</p>
+			</div>
+
+			<nav class="footer-nav" aria-label="Footer">
+				{
+					links.map((link) => (
+						<a href={url(link.path)} class="footer-nav-link">
+							{link.label}
+						</a>
+					))
+				}
+			</nav>
+		</div>
+
+		<div class="footer-bottom">
+			<p class="footer-copy">© {year} T3NK. All rights reserved.</p>
+			<div class="footer-meta">
+				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				<a href={rssURL}>RSS ↗</a>
+				<a href="https://github.com/t3nklabs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--black);
+		color: var(--gray-300);
+		border-top: 1px solid var(--neutral-800);
+	}
+
+	.footer-inner {
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: 3rem 1.5rem 2rem;
+	}
+
+	.footer-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1.5rem 3rem;
+		padding-bottom: 2rem;
+	}
+
+	.footer-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: var(--font-sans);
+		font-size: 1.5rem;
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		color: var(--white);
+		text-decoration: none;
+	}
+	.footer-brand-sq {
+		display: inline-block;
+		width: 0.55rem;
+		height: 0.55rem;
+		background: var(--white);
+		flex-shrink: 0;
+	}
+	.footer-brand:focus-visible,
+	.footer-nav-link:focus-visible,
+	.footer-meta a:focus-visible {
+		outline: 2px solid var(--white);
+		outline-offset: 3px;
+	}
+
+	.footer-tag {
+		margin-top: 0.7rem;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.6;
+		color: var(--gray-400);
+	}
+
+	.footer-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2rem;
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		font-weight: 500;
+		padding-top: 0.35rem;
+	}
+	.footer-nav-link {
+		color: var(--gray-300);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	.footer-nav-link:hover {
+		color: var(--white);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem 2rem;
+		border-top: 1px solid var(--neutral-800);
+		padding-top: 1.5rem;
+	}
+
+	.footer-copy {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		color: var(--gray-400);
+	}
+
+	.footer-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.75rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+	}
+	.footer-meta a {
+		color: var(--gray-400);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+	.footer-meta a:hover {
+		color: var(--white);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 640px) {
+		.footer-top,
+		.footer-bottom {
+			flex-direction: column;
+		}
+	}
+</style>

@@ -15,7 +15,7 @@ const total = sorted.length;
 const latest = sorted.slice(0, 3);
 ---
 
-<section id="posts" class="lp">
+<section id="posts" class="lp" data-header="dark">
 	<div class="container lp-inner">
 		<div class="lp-head">
 			<div class="lp-eyebrowrow eyebrow">
@@ -82,7 +82,7 @@ const latest = sorted.slice(0, 3);
 		flex-shrink: 0;
 	}
 	.lp-aside {
-		color: var(--gray-500);
+		color: var(--gray-400);
 		text-align: right;
 	}
 
@@ -96,7 +96,7 @@ const latest = sorted.slice(0, 3);
 	}
 	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
 	.lp-muted {
-		color: var(--gray-500);
+		color: var(--gray-400);
 	}
 	@supports (-webkit-text-stroke: 1px var(--white)) {
 		.lp-muted {
@@ -149,7 +149,7 @@ const latest = sorted.slice(0, 3);
 		align-items: center;
 		gap: 1rem;
 		margin-top: 1.25rem;
-		color: var(--gray-500);
+		color: var(--gray-400);
 		letter-spacing: 0.14em;
 	}
 	.lp-foot span:first-child {

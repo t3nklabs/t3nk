@@ -1,7 +1,8 @@
 ---
 // Binary drift: JetBrains Mono 0/1 glyphs drifting slowly upward on white —
-// 0s in light green, 1s in light red (colour follows the bit, so a flip
-// swaps green <-> red) — strongly repelled by the cursor (with
+// 0s in mid gray, 1s in near-black (tone follows the bit, so a flip swaps
+// gray <-> black; monochrome, like the rest of the site) — strongly
+// repelled by the cursor (with
 // pointer-velocity drag and a slight swirl), brightening and flipping as
 // they pass near it, and occasionally flipping bit on their own. Glyphs
 // keep a clear zone around the hero's
@@ -139,8 +140,8 @@
 					hx,
 					hy,
 					size: 10 + Math.random() * 7,
-					// Pastel green/red needs a higher alpha than the old
-					// black-on-white glyphs to stay visible on white.
+					// Mid-gray 0s need the higher alpha range to stay visible
+					// on white; near-black 1s read at any alpha.
 					alpha: 0.32 + Math.random() * 0.33,
 					ch: Math.random() < 0.5 ? '0' : '1',
 					hot: false,
@@ -242,9 +243,10 @@
 				}
 				const boost = near ? 1 - hd / REPEL : 0;
 				ctx.font = `700 ${p.size * (1 + boost * 0.35)}px "JetBrains Mono", ui-monospace, monospace`;
-				// Colour follows the bit: 0 = light green, 1 = light red.
-				// Near the cursor the alpha rises, so the pastel deepens.
-				const rgb = p.ch === '0' ? '74, 222, 128' : '248, 113, 113';
+				// Tone follows the bit: 0 = gray-500, 1 = near-black, so a
+				// flip visibly darkens. Near the cursor alpha rises to .95,
+				// where even the gray glyphs clear AA on white.
+				const rgb = p.ch === '0' ? '107, 114, 128' : '23, 23, 23';
 				ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.95, p.alpha + boost * 0.35)})`;
 				ctx.fillText(p.ch, p.x, p.y);
 			}

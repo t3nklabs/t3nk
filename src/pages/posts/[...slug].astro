@@ -231,7 +231,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 								</a>
 							</p>
 
-							<section class="post-subscribe" aria-label="Subscribe to new posts">
+							<section class="post-subscribe" aria-label="Subscribe to new posts" data-header="dark">
 								<div>
 									<h2>Get new posts like this one</h2>
 									<p>
@@ -481,7 +481,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		color: var(--gray-400);
+		color: var(--gray-500);
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
@@ -627,7 +627,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 
 	.post-toc summary::after {
 		content: ' +';
-		color: var(--gray-400);
+		color: var(--gray-500);
 	}
 
 	.post-toc[open] summary::after {
@@ -695,7 +695,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		color: var(--gray-400);
+		color: var(--gray-500);
 		margin: 3rem 0 2.5rem;
 		display: flex;
 		align-items: baseline;
@@ -839,7 +839,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		color: var(--gray-400);
+		color: var(--gray-500);
 	}
 
 	.neighbor-title {
@@ -853,7 +853,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	.neighbor-meta {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		color: var(--gray-400);
+		color: var(--gray-500);
 	}
 
 	/* ---------- Related ---------- */
@@ -984,7 +984,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 			background: var(--white);
 		}
 		.post-breadcrumb {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.post-breadcrumb a {
 			color: var(--gray-400);
@@ -1058,7 +1058,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 			color: var(--gray-300);
 		}
 		.post-endmark {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.post-totop {
 			color: var(--gray-400);
@@ -1077,13 +1077,13 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 			outline-color: var(--white);
 		}
 		.neighbor-label {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.neighbor-title {
 			color: var(--white);
 		}
 		.neighbor-meta {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 		.related-title {
 			border-bottom-color: var(--white);
@@ -1105,7 +1105,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 			color: var(--gray-400);
 		}
 		.related-series {
-			color: var(--gray-500);
+			color: var(--gray-400);
 		}
 	}
 </style>
