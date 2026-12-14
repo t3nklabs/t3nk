@@ -1,10 +1,25 @@
 ---
 import { url } from '../../consts';
-import BinaryDrift from '../BinaryDrift.astro';
 ---
 
 <section class="hero">
-	<BinaryDrift />
+	<!-- Static binary corners: the old BinaryDrift motif, frozen. 0s in
+	     gray-500, 1s near-black; masked out toward the centred content
+	     and hidden where the column fills the width (<=680px). -->
+	<div class="hero-bin hero-bin-tl" aria-hidden="true">
+		<span class="bin-line">0<span class="bin-one">1</span>0<span class="bin-one">1</span> 00<span class="bin-one">1</span><span class="bin-one">1</span> <span class="bin-one">1</span>0<span class="bin-one">1</span>0 0<span class="bin-one">1</span><span class="bin-one">1</span>0</span>
+		<span class="bin-line"><span class="bin-one">1</span>0<span class="bin-one">1</span>0 <span class="bin-one">1</span><span class="bin-one">1</span>00 0<span class="bin-one">1</span>0<span class="bin-one">1</span> 00<span class="bin-one">1</span>0</span>
+		<span class="bin-line">00<span class="bin-one">1</span><span class="bin-one">1</span> 0<span class="bin-one">1</span>0<span class="bin-one">1</span> 0<span class="bin-one">1</span><span class="bin-one">1</span>0 <span class="bin-one">1</span>00<span class="bin-one">1</span></span>
+		<span class="bin-line"><span class="bin-one">1</span><span class="bin-one">1</span>00 0<span class="bin-one">1</span>0<span class="bin-one">1</span> <span class="bin-one">1</span>00<span class="bin-one">1</span> 0<span class="bin-one">1</span><span class="bin-one">1</span>0</span>
+		<span class="bin-line">0<span class="bin-one">1</span><span class="bin-one">1</span>0 <span class="bin-one">1</span>00<span class="bin-one">1</span> 00<span class="bin-one">1</span>0 <span class="bin-one">1</span><span class="bin-one">1</span>0<span class="bin-one">1</span></span>
+	</div>
+	<div class="hero-bin hero-bin-br" aria-hidden="true">
+		<span class="bin-line">0<span class="bin-one">1</span><span class="bin-one">1</span>0 <span class="bin-one">1</span>00<span class="bin-one">1</span> <span class="bin-one">1</span><span class="bin-one">1</span>0<span class="bin-one">1</span> 00<span class="bin-one">1</span>0</span>
+		<span class="bin-line"><span class="bin-one">1</span>00<span class="bin-one">1</span> 0<span class="bin-one">1</span><span class="bin-one">1</span>0 00<span class="bin-one">1</span>0 <span class="bin-one">1</span><span class="bin-one">1</span>0<span class="bin-one">1</span></span>
+		<span class="bin-line">0<span class="bin-one">1</span>0<span class="bin-one">1</span> <span class="bin-one">1</span><span class="bin-one">1</span>00 0<span class="bin-one">1</span><span class="bin-one">1</span>0 <span class="bin-one">1</span>00<span class="bin-one">1</span></span>
+		<span class="bin-line"><span class="bin-one">1</span><span class="bin-one">1</span>0<span class="bin-one">1</span> 00<span class="bin-one">1</span>0 <span class="bin-one">1</span>00<span class="bin-one">1</span> 0<span class="bin-one">1</span><span class="bin-one">1</span>0</span>
+		<span class="bin-line">00<span class="bin-one">1</span>0 <span class="bin-one">1</span><span class="bin-one">1</span>0<span class="bin-one">1</span> 0<span class="bin-one">1</span>0<span class="bin-one">1</span> <span class="bin-one">1</span>00<span class="bin-one">1</span></span>
+	</div>
 	<div class="hero-inner">
 		<p class="hero-eyebrow">The engineering-first VC</p>
 		<h1 class="hero-title">T3NK</h1>
@@ -50,6 +65,40 @@ import BinaryDrift from '../BinaryDrift.astro';
 		background: var(--white);
 		color: var(--black);
 		padding: 8rem 1.5rem 5rem;
+	}
+
+	/* Frozen binary corners (see markup note): decorative, behind the
+	   centred content, fading out toward it. */
+	.hero-bin {
+		position: absolute;
+		z-index: 0;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.65;
+		letter-spacing: 0.28em;
+		color: var(--gray-500);
+		pointer-events: none;
+		user-select: none;
+	}
+	.bin-line {
+		display: block;
+		white-space: nowrap;
+	}
+	.bin-one {
+		color: var(--neutral-900);
+	}
+	.hero-bin-tl {
+		top: 6.5rem;
+		left: 2rem;
+		-webkit-mask-image: linear-gradient(to bottom right, #000 25%, transparent 78%);
+		mask-image: linear-gradient(to bottom right, #000 25%, transparent 78%);
+	}
+	.hero-bin-br {
+		bottom: 2rem;
+		right: 2rem;
+		text-align: right;
+		-webkit-mask-image: linear-gradient(to top left, #000 25%, transparent 78%);
+		mask-image: linear-gradient(to top left, #000 25%, transparent 78%);
 	}
 
 	.hero-inner {
@@ -187,6 +236,11 @@ import BinaryDrift from '../BinaryDrift.astro';
 	}
 
 	@media (max-width: 680px) {
+		/* Content column fills the width here — no safe margin for the bins. */
+		.hero-bin {
+			display: none;
+		}
+
 		.hero-eyebrow::before,
 		.hero-eyebrow::after {
 			width: 1.25rem;
