@@ -1,0 +1,218 @@
+---
+// Results — before/after numbers as numbered top-border columns (same
+// language as Standards outcomes). Figures are illustrative examples,
+// labelled as such on the page; swap in real measured numbers when ready.
+const results = [
+	{
+		num: '01',
+		metric: 'Response time (p99)',
+		before: '850 ms',
+		after: '120 ms',
+		delta: '7× faster',
+		desc: 'A checkout API slowed by one bad database query. One index and connection pooling later, responses are 7× faster.',
+	},
+	{
+		num: '02',
+		metric: 'Monthly cloud bill',
+		before: '$4,200/mo',
+		after: '$1,350/mo',
+		delta: '68% cheaper',
+		desc: 'The same traffic on oversized servers. Right-sizing plus caching cut the bill by two thirds.',
+	},
+	{
+		num: '03',
+		metric: 'Nightly batch job',
+		before: '6 hours',
+		after: '40 min',
+		delta: '9× faster',
+		desc: 'One worker loading everything into memory. Parallel workers and streaming finished the same job over the coffee break.',
+	},
+];
+---
+
+<section id="results" class="results">
+	<div class="container">
+		<div class="results-eyebrowrow eyebrow">
+			<span class="results-eyebrow"><span class="results-sq" aria-hidden="true"></span>Results</span>
+			<span class="results-aside">// Before → after, measured</span>
+		</div>
+
+		<h2 class="results-title">
+			Measured,<br />
+			<span class="results-muted">not promised.</span>
+		</h2>
+
+		<p class="results-lead">
+			Extreme optimization is not an opinion. It is this: a number before, a smaller number after.
+		</p>
+
+		<div class="results-grid">
+			{
+				results.map((r) => (
+					<div class="result">
+						<p class="result-num">
+							{r.num} <span class="result-tag">Example</span>
+						</p>
+						<h3 class="result-metric">{r.metric}</h3>
+						<p class="result-values">
+							<s>{r.before}</s> <span aria-hidden="true">→</span>{' '}
+							<strong>{r.after}</strong>
+						</p>
+						<p class="result-delta">{r.delta}</p>
+						<p class="result-desc">{r.desc}</p>
+					</div>
+				))
+			}
+		</div>
+
+		<p class="results-foot">
+			// Illustrative examples. Your numbers will differ — we measure your system first, then
+			promise only what the profile proves.
+		</p>
+	</div>
+</section>
+
+<style>
+	.results {
+		background: var(--white);
+		color: var(--black);
+		padding: 6rem 1.5rem;
+		border-bottom: 1px solid var(--gray-100);
+	}
+
+	.results-eyebrowrow {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+		color: var(--gray-700);
+		letter-spacing: 0.16em;
+	}
+	.results-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.results-sq {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--black);
+		flex-shrink: 0;
+	}
+	.results-aside {
+		color: var(--gray-500);
+		text-align: right;
+	}
+
+	.results-title {
+		font-size: clamp(2.5rem, 7vw, 4.75rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		text-transform: uppercase;
+		text-wrap: balance;
+	}
+	/* Outlined second line; solid grey fallback where text-stroke is unsupported */
+	.results-muted {
+		color: var(--gray-500);
+	}
+	@supports (-webkit-text-stroke: 1px var(--black)) {
+		.results-muted {
+			color: transparent;
+			-webkit-text-stroke: 2px var(--black);
+		}
+	}
+
+	.results-lead {
+		color: var(--gray-700);
+		font-size: 1.125rem;
+		line-height: 1.6;
+		max-width: 38rem;
+		margin-top: 1.75rem;
+	}
+
+	.results-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		margin-top: 3rem;
+	}
+	.result {
+		border-top: 2px solid var(--black);
+		padding-top: 1rem;
+	}
+	.result-num {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		color: var(--gray-500);
+		margin-bottom: 0.75rem;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.result-tag {
+		border: 1px solid var(--gray-300);
+		padding: 0.1rem 0.45rem;
+		font-size: 0.65rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--gray-500);
+	}
+	.result-metric {
+		font-weight: 800;
+		font-size: 1.05rem;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		margin-bottom: 0.75rem;
+	}
+	.result-values {
+		font-size: 1.375rem;
+		margin-bottom: 0.35rem;
+	}
+	.result-values s {
+		color: var(--gray-400);
+		text-decoration-thickness: 2px;
+	}
+	.result-values strong {
+		font-weight: 900;
+		letter-spacing: -0.02em;
+	}
+	.result-delta {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		font-size: 0.875rem;
+		letter-spacing: 0.06em;
+		margin-bottom: 0.75rem;
+	}
+	.result-desc {
+		color: var(--gray-600);
+		font-size: 0.9375rem;
+		line-height: 1.6;
+	}
+
+	.results-foot {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--gray-500);
+		margin-top: 2.5rem;
+	}
+
+	@media (max-width: 640px) {
+		.results {
+			padding: 4rem 1.5rem;
+		}
+		.results-aside {
+			display: none;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.results-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.5rem;
+		}
+	}
+</style>
