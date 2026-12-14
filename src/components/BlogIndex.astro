@@ -421,7 +421,8 @@ const featuredSearch = featured
 		outline: none;
 		background: transparent;
 		font-family: var(--font-mono);
-		font-size: 0.9375rem;
+		/* 16px stops iOS Safari zooming on focus. */
+		font-size: 1rem;
 		color: var(--black);
 		padding: 0.9rem 0.75rem;
 	}
@@ -447,6 +448,9 @@ const featuredSearch = featured
 	}
 
 	.blog-search-clear {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 700;
@@ -560,6 +564,9 @@ const featuredSearch = featured
 	.featured-series {
 		position: relative;
 		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-weight: 700;
 		color: var(--white);
 		background: var(--black);
@@ -649,6 +656,9 @@ const featuredSearch = featured
 	}
 
 	.blog-empty-reset {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 700;
@@ -745,6 +755,9 @@ const featuredSearch = featured
 	}
 
 	.side-copy {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 700;
@@ -803,7 +816,8 @@ const featuredSearch = featured
 		text-decoration: none;
 		display: inline-flex;
 		gap: 0.4rem;
-		align-items: baseline;
+		align-items: center;
+		min-height: 2.75rem;
 		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 	}
 
@@ -837,7 +851,7 @@ const featuredSearch = featured
 		font-weight: 700;
 		color: var(--black);
 		text-decoration: none;
-		padding: 0.45rem 0.25rem;
+		padding: 0.6rem 0.25rem;
 		border-radius: 0.35rem;
 	}
 

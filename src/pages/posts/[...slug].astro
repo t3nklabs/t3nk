@@ -491,6 +491,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	.post-breadcrumb a {
 		color: var(--gray-500);
 		text-decoration: none;
+		padding-block: 0.65rem;
 	}
 
 	.post-breadcrumb a:hover {
@@ -528,6 +529,9 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	}
 
 	.post-tag {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		text-transform: uppercase;
@@ -582,6 +586,9 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 	}
 
 	.share-btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 700;
@@ -619,6 +626,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		letter-spacing: 0.1em;
 		cursor: pointer;
 		list-style: none;
+		padding-block: 0.75rem;
 	}
 
 	.post-toc summary::-webkit-details-marker {
@@ -646,7 +654,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		line-height: 1.45;
 		color: var(--gray-600);
 		text-decoration: none;
-		padding: 0.3rem 0.5rem;
+		padding: 0.75rem 0.5rem;
 		border-left: 2px solid var(--gray-200);
 	}
 
@@ -707,6 +715,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		color: var(--gray-500);
 		text-decoration: none;
 		font-weight: 700;
+		padding-block: 0.65rem;
 	}
 
 	.post-totop:hover {
@@ -791,6 +800,7 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		font-weight: 700;
 		color: var(--gray-300);
 		text-decoration: none;
+		padding-block: 0.8rem;
 	}
 
 	.subscribe-all:hover {

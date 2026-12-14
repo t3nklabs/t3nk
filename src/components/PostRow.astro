@@ -132,6 +132,9 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	}
 
 	.post-tag {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.625rem;
 		text-transform: uppercase;
@@ -319,7 +322,12 @@ const searchText = [post.data.title, post.data.desc, post.data.series, ...post.d
 	}
 	.post-row-dark .post-tag {
 		background: transparent;
-		padding: 0;
+		/* Inline meta line: grow the hit area into the row padding with
+		   negative margins so the ledger layout does not move. */
+		display: inline-block;
+		padding-block: 0.85rem;
+		margin-block: -0.85rem;
+		padding-inline: 0;
 		border-radius: 0;
 		font-size: 0.68rem;
 		letter-spacing: 0.1em;
