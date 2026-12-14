@@ -101,6 +101,46 @@ body {
   color: var(--white);
 }
 
+/* ---------- Focus + skip link + anchor offset ---------- */
+/* Keyboard focus is visible everywhere by default; components on dark
+   surfaces override the colour (see their scoped styles). */
+:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* First focusable element on every page (in Layout, before the header):
+   hidden off-screen until tabbed to, then pinned above the fixed header. */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* The skip target takes programmatic focus without drawing a page outline. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Anchored sections clear the fixed 4rem header. :where() keeps this at
+   zero specificity so local rules (year groups, prose headings) still win. */
+:where(section[id]) {
+  scroll-margin-top: 4rem;
+}
+
 /* ---------- Shared primitives ---------- */
 /* Site container (max-w-7xl) */
 .container {
@@ -345,6 +385,11 @@ body {
   body[data-page="blog"] {
     background: var(--neutral-950);
     color-scheme: dark;
+  }
+  /* Global keyboard focus, recoloured for the dark page (components with
+     their own dark-scheme focus rules override this via scoped styles). */
+  body[data-page="blog"] :focus-visible {
+    outline-color: var(--white);
   }
   body[data-page="blog"] ::selection {
     background: var(--white);

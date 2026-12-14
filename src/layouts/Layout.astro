@@ -27,9 +27,10 @@ const { title, description, image, imageAlt, ogType, pageTheme } = Astro.props;
 		<BaseHead title={title} description={description} image={image} imageAlt={imageAlt} ogType={ogType} />
 	</head>
 	<body data-page={pageTheme}>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<NoiseCanvas />
 		<Header />
-		<main>
+		<main id="main-content" tabindex="-1">
 			<slot />
 		</main>
 		<Footer />

@@ -75,7 +75,8 @@ const featuredSearch = featured
 	</header>
 
 	<div class="blog-layout">
-		<main class="blog-main" id="blog-main">
+		<!-- Not a main element: Layout already renders the page's single main landmark. -->
+		<div class="blog-main" id="blog-main">
 			<div class="blog-search">
 				<label class="sr-only" for="post-search">Search posts</label>
 				<span class="blog-search-icon" aria-hidden="true">⌕</span>
@@ -149,7 +150,7 @@ const featuredSearch = featured
 					<button type="button" class="blog-empty-reset" id="blog-empty-reset">Show all posts</button>
 				</div>
 			</div>
-		</main>
+		</div>
 
 		<aside class="blog-sidebar" aria-label="Blog sidebar">
 			<section class="side-card">
@@ -703,6 +704,9 @@ const featuredSearch = featured
 	}
 
 	/* The one solid block on the page — subscribe stays a black card. */
+	.side-subscribe :focus-visible {
+		outline-color: var(--white);
+	}
 	.side-subscribe {
 		background: var(--black);
 		border: none;
@@ -879,6 +883,11 @@ const featuredSearch = featured
 
 	/* ---------- Dark mode (blog follows the OS scheme) ---------- */
 	@media (prefers-color-scheme: dark) {
+		/* Keyboard focus recolours to white on the dark page (the global
+		   black outline would vanish here). */
+		:focus-visible {
+			outline-color: var(--white);
+		}
 		.blog-page {
 			background: var(--neutral-950);
 			color: var(--gray-100);

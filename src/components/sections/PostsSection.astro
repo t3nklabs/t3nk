@@ -136,6 +136,10 @@ const latest = sorted.slice(0, 3);
 		border-color: var(--white);
 		color: var(--black);
 	}
+	/* On the black strip the global black outline would vanish. */
+	.lp-all:focus-visible {
+		outline-color: var(--white);
+	}
 
 	/* Ledger rows under a 2px white rule (row styling lives in PostRow) */
 	.lp-rows {

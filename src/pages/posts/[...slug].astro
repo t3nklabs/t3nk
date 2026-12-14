@@ -798,6 +798,10 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
+	/* Interactive elements on the black subscribe block need a light ring. */
+	.post-subscribe :focus-visible {
+		outline-color: var(--white);
+	}
 
 	/* ---------- Prev / next ---------- */
 	.post-neighbors {
@@ -976,6 +980,9 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 
 	/* ---------- Dark mode (post pages follow the OS scheme) ---------- */
 	@media (prefers-color-scheme: dark) {
+		:focus-visible {
+			outline-color: var(--white);
+		}
 		.post {
 			background: var(--neutral-950);
 			color: var(--gray-100);

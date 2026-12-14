@@ -239,5 +239,17 @@ const rssURL = new URL('rss.xml', Astro.site).toString();
 		:global(body[data-page='blog']) .header-nav-link.is-active {
 			border-bottom-color: var(--white);
 		}
+		:global(body[data-page='blog']) .header-brand,
+		:global(body[data-page='blog']) .header-rss {
+			color: var(--white);
+		}
+		:global(body[data-page='blog']) .header-brand-sq {
+			background: var(--white);
+		}
+		:global(body[data-page='blog']) .header-nav-link:focus-visible,
+		:global(body[data-page='blog']) .header-brand:focus-visible,
+		:global(body[data-page='blog']) .header-rss:focus-visible {
+			outline-color: var(--white);
+		}
 	}
 </style>

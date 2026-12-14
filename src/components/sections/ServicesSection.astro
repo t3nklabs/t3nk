@@ -276,6 +276,10 @@ const services: { icon: IconName; title: string; desc: string; tags: string[] }[
 	.services-banner-cta:hover {
 		background: #e5e7eb;
 	}
+	/* White button on the black banner: white ring reads, black would not. */
+	.services-banner-cta:focus-visible {
+		outline-color: var(--white);
+	}
 
 	/* Desktop */
 	@media (min-width: 768px) {
