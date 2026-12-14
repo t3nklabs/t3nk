@@ -45,7 +45,7 @@ function card(total: number): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'The engineers and operators behind T3NK. We work inside the companies we back.',
+					'The expert developers behind T3NK. Advanced systems and extreme optimization.',
 				),
 			],
 		),

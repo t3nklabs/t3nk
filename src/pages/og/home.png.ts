@@ -1,5 +1,5 @@
 // Build-time OG image for the landing page: /og/home.png
-// The contact section as a share card: two-tone "BUILDING SOMETHING BIG?"
+// The contact section as a share card: two-tone "HARD SOFTWARE? TALK TO US."
 // headline over the pitch lines. Pages pass it explicitly from index.astro.
 import type { APIRoute } from 'astro';
 import {
@@ -44,7 +44,7 @@ function card(): ReturnType<typeof canvas> {
 				el('div', { display: 'flex', flexDirection: 'column', gap: 4 }, [
 					text(
 						{ fontWeight: 900, fontSize: 92, letterSpacing: '-0.04em', lineHeight: 1 },
-						'BUILDING',
+						'HARD SOFTWARE?',
 					),
 					text(
 						{
@@ -54,7 +54,7 @@ function card(): ReturnType<typeof canvas> {
 							lineHeight: 1,
 							color: GRAY,
 						},
-						'SOMETHING BIG?',
+						'TALK TO US.',
 					),
 				]),
 				el('div', { display: 'flex', flexDirection: 'column', gap: 18 }, [
