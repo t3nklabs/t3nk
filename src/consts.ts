@@ -3,10 +3,10 @@
 // site keeps working under the GitHub Pages base path (repo deployed at
 // https://t3nklabs.github.io/t3nk/).
 
-export const SITE_TITLE = 'T3NK — Capital + Code';
+export const SITE_TITLE = 'T3NK — Advanced Systems. Optimized to the Extreme.';
 export const CONTACT_EMAIL = 'mail@t3nk.com';
 export const SITE_DESCRIPTION =
-	'T3NK is the engineering-first VC. We invest in early-stage software companies, then our team joins the repo and helps them ship.';
+	'T3NK is a team of expert software developers. We build advanced, unique, highly efficient systems and optimize software to the extreme. We also fund early-stage software and help funded teams build, fix bugs, and ship.';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 

@@ -1,9 +1,11 @@
-T3NK — Capital + Code
+T3NK — Advanced Systems. Optimized to the Extreme.
 
 This repo is the source of our website: https://t3nk.com
 
-T3NK is the engineering-first VC. We invest in early-stage software companies,
-then our engineers join the repo and help them ship.
+T3NK is a team of expert software developers. We build advanced, unique,
+highly efficient systems and optimize software to the extreme. We also run
+a VC: we fund early-stage software with our own capital, then help funded
+teams develop, fix bugs, and ship.
 
 Static site built with Astro, deployed to GitHub Pages on every push to main.
 

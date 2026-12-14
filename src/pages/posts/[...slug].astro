@@ -58,12 +58,12 @@ const headings = (rendered?.headings ?? []).filter((h) => h.depth >= 2);
 const showToc = headings.length >= 2;
 
 const detailDescription =
-	'Notes from the T3NK partners — decision notes, engineering logs and signals from the edge of capital + code.';
+	'Notes from T3NK\'s developers — advanced systems, extreme optimization, and shipping early-stage software.';
 // Feeds get their own description (tag + live count) instead of repeating the /posts one.
 const feedCount = props.kind === 'feed' ? props.posts.length : 0;
 const feedDescription =
 	props.kind === 'feed'
-		? `Posts tagged “${props.tag}” — ${feedCount} ${feedCount === 1 ? 'post' : 'posts'} from the T3NK partners: decision notes, engineering logs and signals.`
+		? `Posts tagged “${props.tag}” — ${feedCount} ${feedCount === 1 ? 'post' : 'posts'} from T3NK's developers: advanced systems, optimization logs and shipping notes.`
 		: detailDescription;
 const description = detail ? detail.data.desc : feedDescription;
 // Build-time OG cards: per-post (src/pages/og/[slug].png.ts), per-feed (src/pages/og/tag/[slug].png.ts).

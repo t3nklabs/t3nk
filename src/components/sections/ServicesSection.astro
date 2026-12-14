@@ -6,40 +6,40 @@ import { url } from '../../consts';
 
 const services: { icon: IconName; title: string; desc: string; tags: string[] }[] = [
 	{
-		icon: 'code-2',
-		title: 'PRODUCT ENGINEERING',
-		desc: 'Web and mobile products, from first prototype to production.',
-		tags: ['Vue', 'React', 'TypeScript', 'Node.js'],
-	},
-	{
 		icon: 'brain',
-		title: 'AI SYSTEMS',
-		desc: 'LLM applications, agents, and evaluation pipelines that hold up in production.',
-		tags: ['Python', 'LLM APIs', 'RAG', 'Evals'],
+		title: 'ADVANCED SYSTEMS',
+		desc: 'Unique, hard systems — self-hosted, secure, and highly efficient. Not everyday business software.',
+		tags: ['Go', 'Rust', 'C/C++', 'Self-hosted'],
 	},
 	{
-		icon: 'server',
-		title: 'INFRASTRUCTURE',
-		desc: 'Deployment, observability, and cost control for systems that have to stay up.',
-		tags: ['Docker', 'Kubernetes', 'Terraform', 'Linux'],
+		icon: 'zap',
+		title: 'EXTREME OPTIMIZATION',
+		desc: 'Existing software made faster, smaller, and cheaper to run. Profile, fix, measure.',
+		tags: ['Profiling', 'Benchmarks', 'Performance', 'Cost'],
 	},
 	{
 		icon: 'shield-check',
 		title: 'SECURITY',
-		desc: 'Threat modeling, code review, and penetration testing before launch.',
-		tags: ['OWASP', 'Auth', 'Encryption', 'Audits'],
+		desc: 'Systems that handle sensitive data, secured from day one — not patched after launch.',
+		tags: ['Encryption', 'Auth', 'Threat modeling', 'Audits'],
 	},
 	{
-		icon: 'database',
-		title: 'DATA',
-		desc: 'Pipelines, analytics, and the data model behind the product.',
-		tags: ['PostgreSQL', 'Redis', 'Python', 'Analytics'],
+		icon: 'server',
+		title: 'DATA & RUNNING COSTS',
+		desc: 'Deployment, data, and infrastructure efficiency — systems that stay up and stay cheap.',
+		tags: ['Linux', 'Docker', 'PostgreSQL', 'Observability'],
 	},
 	{
-		icon: 'users',
-		title: 'TECHNICAL HIRING',
-		desc: 'We define roles and interview the first engineers with you.',
-		tags: ['Hiring', 'Architecture', 'Mentorship'],
+		icon: 'dollar-sign',
+		title: 'EARLY-STAGE FUNDING',
+		desc: 'We invest our own capital in early-stage software companies, pre-seed to Series A.',
+		tags: ['Own capital', 'Pre-seed', 'Series A', 'Software only'],
+	},
+	{
+		icon: 'code-2',
+		title: 'BUILD, FIX, SHIP',
+		desc: 'For teams we fund: our engineers develop, fix bugs, harden, and ship with you.',
+		tags: ['Development', 'Bug fixing', 'Hardening', 'Shipping'],
 	},
 ];
 ---
@@ -47,9 +47,9 @@ const services: { icon: IconName; title: string; desc: string; tags: string[] }[
 <section id="services" class="services">
 	<div class="container">
 		<div class="services-head">
-			<span class="eyebrow services-eyebrow">02 / Where we help</span>
-			<h2 class="services-title">WHAT WE BUILD</h2>
-			<p class="services-sub">We work inside your team on the parts that decide whether the product ships.</p>
+			<span class="eyebrow services-eyebrow">02 / What we do</span>
+			<h2 class="services-title">WHAT WE DO</h2>
+			<p class="services-sub">Advanced systems. Extreme optimization. And funding plus shipping help for early-stage teams.</p>
 		</div>
 
 		<div class="services-grid">
@@ -85,10 +85,10 @@ const services: { icon: IconName; title: string; desc: string; tags: string[] }[
 		<div class="services-banner">
 			<div class="services-banner-copy">
 				<span class="services-banner-dot"></span>
-				<p>Every company we back gets our engineering team in the repo.</p>
+				<p>Every team we fund gets our engineers in the repo — to build, fix bugs, and ship.</p>
 			</div>
 			<a href={url('contact')} class="services-banner-cta">
-				Pitch your company →
+				Pitch your software team →
 			</a>
 		</div>
 	</div>

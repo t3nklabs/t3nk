@@ -4,25 +4,25 @@
 // panel, and outcomes as numbered top-border columns. Same solid/outline
 // headline system as Manifesto. All copy carried over from the old section.
 const standards = [
+	{ item: 'Profiling and benchmarks', desc: 'Before we change anything' },
 	{ item: 'Architecture review', desc: 'Before it hardens' },
 	{ item: 'Code review', desc: 'Before it ships' },
-	{ item: 'CI/CD and environments', desc: 'Reproducible builds' },
-	{ item: 'Observability and alerts', desc: 'From first deploy' },
+	{ item: 'Performance and cost', desc: 'Measured, not guessed' },
 	{ item: 'Threat modeling', desc: 'Day one' },
 	{ item: 'Documentation', desc: 'Your team can use' },
 ];
 
 const donts = [
-	'Ship a prototype and disappear.',
-	'Sell an audit we should have done during the build.',
+	'Build everyday software and call it advanced.',
+	'Guess at performance instead of measuring it.',
 	'Guarantee outcomes we do not control.',
 ];
 
 const outcomes = [
 	{
 		num: '01',
-		title: 'Code you can own',
-		text: 'Your team gets the architecture, documentation, and context to maintain the system without us.',
+		title: 'Advanced and efficient',
+		text: 'Systems that are fast, small, and cheap to run — documented so your team can own them.',
 	},
 	{
 		num: '02',
@@ -31,8 +31,8 @@ const outcomes = [
 	},
 	{
 		num: '03',
-		title: 'We stay involved',
-		text: 'We work through the first scaling problems, not just the first release.',
+		title: 'We help ship',
+		text: 'For teams we fund, we stay in the repo through the first hard bugs and scaling problems.',
 	},
 ];
 ---
@@ -45,19 +45,19 @@ const outcomes = [
 		</div>
 
 		<h2 class="standards-title">
-			We build what<br />
-			<span class="standards-muted">we back.</span>
+			We optimize<br />
+			<span class="standards-muted">what exists.</span>
 		</h2>
 
 		<div class="standards-toprow">
 			<div class="standards-copy">
-				<p>Our engineers work in the same repository as your team. That changes what gets built and how.</p>
+				<p>Our engineers work in the same repository — on our own advanced systems and with early-stage teams we fund.</p>
 				<p>
-					We review architecture before it hardens, review code before it ships, and leave documentation your
-					team can use.
+					We profile before we change, review code before it ships, and leave measurements your
+					team can check.
 				</p>
 			</div>
-			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>No handoff. No black box.</p>
+			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>Measure first. Ship second.</p>
 		</div>
 
 		<hr class="standards-rule" />

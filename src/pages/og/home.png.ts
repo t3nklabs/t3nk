@@ -1,6 +1,6 @@
 // Build-time OG image for the landing page: /og/home.png
 // The contact section as a share card: two-tone "BUILDING SOMETHING BIG?"
-// headline over the fund stats row. Pages pass it explicitly from index.astro.
+// headline over the pitch lines. Pages pass it explicitly from index.astro.
 import type { APIRoute } from 'astro';
 import {
 	bottomRow,
@@ -15,7 +15,7 @@ import {
 	GRAY,
 } from '../../lib/og';
 
-/** One fund stat: big numeric value + small mono label. */
+/** One pitch stat: big numeric value + small mono label. */
 function stat(value: string, label: string): ReturnType<typeof text> {
 	return el('div', { display: 'flex', flexDirection: 'column', gap: 8 }, [
 		text({ fontWeight: 900, fontSize: 72, letterSpacing: '-0.03em', lineHeight: 1 }, value),
@@ -58,15 +58,15 @@ function card(): ReturnType<typeof canvas> {
 					),
 				]),
 				el('div', { display: 'flex', flexDirection: 'column', gap: 18 }, [
-					text({ fontFamily: 'JetBrains Mono', fontSize: 22, letterSpacing: '0.06em' }, 'THE ENGINEERING-FIRST VC'),
+					text({ fontFamily: 'JetBrains Mono', fontSize: 22, letterSpacing: '0.06em' }, 'EXPERT SOFTWARE DEVELOPERS'),
 					text(
 						{ fontFamily: 'JetBrains Mono', fontSize: 22, color: GRAY, letterSpacing: '0.06em' },
-						'WE INVEST, THEN WE BUILD.',
+						'ADVANCED SYSTEMS. OPTIMIZED TO THE EXTREME.',
 					),
 				]),
 			],
 		),
-		bottomRow([kindPill('PITCH US'), tagPill('CAPITAL + CODE')], 'MAIL@T3NK.COM'),
+		bottomRow([kindPill('PITCH US'), tagPill('ADVANCED SYSTEMS')], 'MAIL@T3NK.COM'),
 	]);
 }
 

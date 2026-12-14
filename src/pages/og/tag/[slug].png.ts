@@ -59,7 +59,7 @@ function card(tag: string, count: number): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					`${count} ${count === 1 ? 'post' : 'posts'} from the T3NK partners — decision notes, engineering logs and signals.`,
+					`${count} ${count === 1 ? 'post' : 'posts'} from T3NK's developers — advanced systems, optimization logs and shipping notes.`,
 				),
 			],
 		),
