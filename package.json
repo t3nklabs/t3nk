@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
+    "check:links": "node scripts/check-links.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -21,6 +23,8 @@
     "sharp": "^0.35.0"
   },
   "devDependencies": {
-    "png-to-ico": "^3.0.2"
+    "@astrojs/check": "^0.9.12",
+    "png-to-ico": "^3.0.2",
+    "typescript": "^6.0.3"
   }
 }

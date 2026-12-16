@@ -11,7 +11,10 @@ export const INK = '#0a0a0a';
 export const PAPER = '#fffdfa';
 export const GRAY = '#52525b';
 
-export type El = { type: string; props: { style: Record<string, unknown>; children?: unknown } };
+export type El = {
+	type: string;
+	props: { style: Record<string, unknown>; children?: unknown; src?: string };
+};
 
 export const el = (type: string, style: Record<string, unknown>, children?: unknown): El => ({
 	type,
@@ -143,7 +146,7 @@ export function canvas(children: unknown[]): El {
 
 export interface OgNode {
 	type: string;
-	props: { style: Record<string, unknown>; children?: unknown };
+	props: { style: Record<string, unknown>; children?: unknown; src?: string };
 }
 
 const fontsPromise = Promise.all([
@@ -156,7 +159,7 @@ const fontsPromise = Promise.all([
 
 export async function renderPng(node: OgNode): Promise<Uint8Array> {
 	const fonts = await fontsPromise;
-	const svg = await satori(node, {
+	const svg = await satori(node as Parameters<typeof satori>[0], {
 		width: W,
 		height: H,
 		fonts: fonts.map((f) => ({ ...f, style: 'normal' })),
@@ -165,7 +168,9 @@ export async function renderPng(node: OgNode): Promise<Uint8Array> {
 }
 
 export function pngResponse(png: Uint8Array): Response {
-	return new Response(png, {
+	// TS 6's DOM BodyInit no longer accepts Uint8Array<ArrayBufferLike>;
+	// at runtime Response takes the bytes as-is.
+	return new Response(png as unknown as BodyInit, {
 		headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000' },
 	});
 }

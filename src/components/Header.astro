@@ -230,32 +230,33 @@ const rssURL = new URL('rss.xml', Astro.site).toString();
 		}
 	}
 
-	/* Dark scheme follows the blog pages only (body[data-page="blog"]).
-	   Declared after .is-dark so the OS scheme wins on those pages. */
+	/* Dark scheme is site-wide: in a dark OS the bar is always dark glass;
+	   in a light OS the .is-dark rules above flip it over dark sections.
+	   Declared after .is-dark so the OS scheme wins where both apply. */
 	@media (prefers-color-scheme: dark) {
-		:global(body[data-page='blog']) .site-header {
+		.site-header {
 			background: rgba(10, 10, 10, 0.8);
 			border-bottom-color: rgba(255, 255, 255, 0.1);
 		}
-		:global(body[data-page='blog']) .header-nav-link {
+		.header-nav-link {
 			color: var(--gray-300);
 		}
-		:global(body[data-page='blog']) .header-nav-link:hover {
+		.header-nav-link:hover {
 			color: var(--white);
 		}
-		:global(body[data-page='blog']) .header-nav-link.is-active {
+		.header-nav-link.is-active {
 			border-bottom-color: var(--white);
 		}
-		:global(body[data-page='blog']) .header-brand,
-		:global(body[data-page='blog']) .header-rss {
+		.header-brand,
+		.header-rss {
 			color: var(--white);
 		}
-		:global(body[data-page='blog']) .header-brand-sq {
+		.header-brand-sq {
 			background: var(--white);
 		}
-		:global(body[data-page='blog']) .header-nav-link:focus-visible,
-		:global(body[data-page='blog']) .header-brand:focus-visible,
-		:global(body[data-page='blog']) .header-rss:focus-visible {
+		.header-nav-link:focus-visible,
+		.header-brand:focus-visible,
+		.header-rss:focus-visible {
 			outline-color: var(--white);
 		}
 	}

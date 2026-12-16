@@ -97,4 +97,37 @@ import { url, asset } from '../consts';
 	.nf-link:not(.nf-link-solid):hover {
 		background: var(--gray-50);
 	}
+
+	/* Dark scheme: light fade gradient flips to white → gray (see
+	   ContactSection); the solid button inverts to white. */
+	@media (prefers-color-scheme: dark) {
+		.nf {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.nf-eyebrow {
+			color: var(--gray-400);
+		}
+		.nf-title :global(.fade-text-light) {
+			background-image: linear-gradient(to right, var(--white), var(--gray-400));
+		}
+		.nf-sub {
+			color: var(--gray-400);
+		}
+		.nf-link {
+			border-color: var(--gray-400);
+		}
+		.nf-link-solid {
+			background: var(--white);
+			color: var(--black);
+			border-color: var(--white);
+		}
+		.nf-link-solid:hover {
+			background: var(--gray-200);
+			border-color: var(--gray-200);
+		}
+		.nf-link:not(.nf-link-solid):hover {
+			background: rgba(255, 255, 255, 0.08);
+		}
+	}
 </style>

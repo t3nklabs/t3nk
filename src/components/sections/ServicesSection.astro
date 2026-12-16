@@ -302,4 +302,56 @@ const services: { icon: IconName; title: string; desc: string; tags: string[] }[
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
+
+	/* Dark scheme: cells sit on neutral-900 over hairline grid lines; the
+	   hover swap inverts to white (it already swaps to black on light). */
+	@media (prefers-color-scheme: dark) {
+		.services {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.services-eyebrow {
+			color: var(--gray-400);
+		}
+		.services-sub {
+			color: var(--gray-300);
+		}
+		.services-grid {
+			background: rgba(255, 255, 255, 0.14);
+			border-color: rgba(255, 255, 255, 0.14);
+		}
+		.service {
+			background: var(--neutral-900);
+		}
+		.service-desc {
+			color: var(--gray-300);
+		}
+		.service-pill {
+			border-color: rgba(255, 255, 255, 0.18);
+			background: var(--neutral-800);
+			color: var(--gray-300);
+		}
+		.service .service-pill {
+			border-color: rgba(255, 255, 255, 0.18);
+		}
+		.service:hover {
+			background: var(--white);
+			color: var(--black);
+		}
+		.service:hover .service-title {
+			color: var(--black);
+		}
+		.service:hover .service-desc {
+			color: var(--gray-700);
+		}
+		.service:hover .service-pill {
+			background: var(--gray-100);
+			color: var(--gray-700);
+			border-color: var(--gray-300);
+		}
+		.services-banner {
+			background: var(--neutral-900);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+		}
+	}
 </style>

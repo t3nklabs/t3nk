@@ -196,4 +196,36 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').t
 			margin-right: auto;
 		}
 	}
+
+	/* Dark scheme: neutral-950 ground; the PROFILE chip inverts to white. */
+	@media (prefers-color-scheme: dark) {
+		.team {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.team-eyebrow {
+			color: var(--gray-400);
+		}
+		.team-sub {
+			color: var(--gray-300);
+		}
+		.team-member-photo {
+			background: var(--neutral-900);
+		}
+		.team-member-initials {
+			background: var(--neutral-900);
+			color: var(--white);
+		}
+		.team-member-view {
+			background: var(--white);
+			color: var(--black);
+		}
+		.team-member-role {
+			color: var(--gray-400);
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.team-member-desc {
+			color: var(--gray-300);
+		}
+	}
 </style>

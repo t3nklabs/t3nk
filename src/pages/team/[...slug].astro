@@ -255,4 +255,78 @@ const initials = member.data.name.split(/\s+/).map((p) => p[0]).join('').toUpper
 			font-size: 4rem;
 		}
 	}
+
+	/* Dark scheme: mirrors the blog prose rules (global.css) for the bio,
+	   which renders through .prose-basic like a post body. */
+	@media (prefers-color-scheme: dark) {
+		.person {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.person-back {
+			color: var(--gray-400);
+		}
+		.person-back:hover {
+			color: var(--white);
+		}
+		.person-photo-wrap {
+			background: var(--neutral-900);
+		}
+		.person-initials {
+			background: var(--neutral-900);
+			color: var(--white);
+		}
+		.person-role {
+			color: var(--gray-400);
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.person-desc {
+			color: var(--gray-300);
+		}
+		.person-link {
+			border-color: rgba(255, 255, 255, 0.25);
+			color: var(--white);
+		}
+		.person-link:hover {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.person-bio {
+			color: var(--gray-300);
+		}
+		.person-bio :global(h2),
+		.person-bio :global(h3),
+		.person-bio :global(h4),
+		.person-bio :global(strong) {
+			color: var(--white);
+		}
+		.person-bio :global(a) {
+			color: var(--white);
+			text-decoration-color: rgba(255, 255, 255, 0.35);
+		}
+		.person-bio :global(a:hover) {
+			background: rgba(255, 255, 255, 0.08);
+		}
+		.person-bio :global(code) {
+			background: rgba(255, 255, 255, 0.08);
+			border-color: rgba(255, 255, 255, 0.16);
+			color: var(--gray-100);
+		}
+		.person-bio :global(blockquote) {
+			border-left-color: var(--white);
+			color: var(--gray-300);
+		}
+		.person-hobbies {
+			border-top-color: rgba(255, 255, 255, 0.14);
+		}
+		.person-hobbies-title {
+			color: var(--gray-400);
+		}
+		.person-hobby {
+			color: var(--gray-200);
+			background: var(--neutral-900);
+			border-color: rgba(255, 255, 255, 0.14);
+		}
+	}
 </style>

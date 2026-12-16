@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import type { IconName } from '../components/icons';
 import { url, asset, CONTACT_EMAIL } from '../consts';
 
-const channels = [
+const channels: { icon: IconName; title: string; desc: string; action: string; href: string; note: string }[] = [
 	{
 		icon: 'mail',
 		title: 'Pitch, hire, or say hello',
@@ -199,6 +200,60 @@ const channels = [
 	@media (min-width: 768px) {
 		.contact-meta {
 			grid-template-columns: 3fr 2fr;
+		}
+	}
+
+	/* Dark scheme: cards lift to neutral-900 over the neutral-950 ground;
+	   the black email chip inverts to white. */
+	@media (prefers-color-scheme: dark) {
+		.contact-page {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.contact-eyebrow {
+			color: var(--gray-400);
+		}
+		.contact-sub {
+			color: var(--gray-400);
+		}
+		.channel {
+			border-color: rgba(255, 255, 255, 0.14);
+			background: var(--neutral-900);
+		}
+		.channel:hover {
+			border-color: var(--white);
+		}
+		.channel-desc {
+			color: var(--gray-300);
+		}
+		.channel-action {
+			background: var(--white);
+			color: var(--black);
+		}
+		.channel-note {
+			color: var(--gray-400);
+		}
+		.meta-block {
+			background: var(--neutral-900);
+			border-color: rgba(255, 255, 255, 0.14);
+		}
+		.meta-block h3 {
+			color: var(--gray-400);
+		}
+		.meta-block ol li {
+			color: var(--gray-300);
+		}
+		.meta-block ol li span {
+			color: var(--gray-400);
+		}
+		.meta-block p {
+			color: var(--gray-300);
+		}
+		.meta-block p a {
+			border-bottom-color: var(--white);
+		}
+		.meta-note {
+			color: var(--gray-400);
 		}
 	}
 </style>

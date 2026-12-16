@@ -1,21 +1,8 @@
 ---
-const principles = [
-	[
-		'1',
-		'Any language, your codebase',
-		'Go, Rust, C/C++, Python, TypeScript, SQL, Shell. We work in the stack you have — rewriting everything is rarely the answer.',
-	],
-	[
-		'2',
-		'Profile before opinions',
-		'We measure where time, memory, and money actually go, then fix that one thing first.',
-	],
-	[
-		'3',
-		'Funding comes with builders',
-		'We invest our own capital in early-stage software, then develop, fix bugs, and ship alongside the team.',
-	],
-];
+// About carries only the track-record paragraph. The three principle
+// notes that used to sit here repeated the Manifesto tenets (profile
+// first / build & ship) and the TechStack language list, so they were
+// merged away — one statement of each claim on the page.
 ---
 
 <section id="about" class="about-sec">
@@ -35,19 +22,6 @@ const principles = [
 			engineers join their repo and help them ship.
 		</p>
 
-		<div class="about-sec-notes">
-			{
-				principles.map(([num, title, desc]) => (
-					<div class="about-sec-note">
-						<h3>
-							<sup class="about-sec-sup">{num}</sup>
-							{title}
-						</h3>
-						<p>{desc}</p>
-					</div>
-				))
-			}
-		</div>
 	</div>
 </section>
 
@@ -85,38 +59,23 @@ const principles = [
 		line-height: 1.7;
 		max-width: 38rem;
 	}
-	.about-sec-notes {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.75rem;
-		margin-top: 3.5rem;
-		padding-top: 1.75rem;
-		border-top: 1px solid var(--gray-200);
-	}
-	.about-sec-note h3 {
-		font-size: 1rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-		margin-bottom: 0.4rem;
-	}
-	.about-sec-sup {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		font-weight: 500;
-		color: var(--gray-500);
-		margin-right: 0.45rem;
-	}
-	.about-sec-note p {
-		font-size: 0.9rem;
-		color: var(--gray-600);
-		line-height: 1.65;
-		max-width: 22rem;
-	}
-
-	@media (min-width: 768px) {
-		.about-sec-notes {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 2.5rem;
+	/* Dark scheme: gray-50 ground becomes neutral-900, text steps up. */
+	@media (prefers-color-scheme: dark) {
+		.about-sec {
+			background: var(--neutral-900);
+			color: var(--white);
+			border-top-color: rgba(255, 255, 255, 0.1);
+			border-bottom-color: rgba(255, 255, 255, 0.1);
+		}
+		.about-sec-eyebrow {
+			color: var(--gray-400);
+		}
+		.about-sec-emphasis {
+			color: var(--gray-400);
+			text-decoration-color: rgba(255, 255, 255, 0.35);
+		}
+		.about-sec-text {
+			color: var(--gray-300);
 		}
 	}
 </style>

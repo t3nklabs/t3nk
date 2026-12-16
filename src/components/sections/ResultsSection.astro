@@ -1,6 +1,6 @@
 ---
 // Results — before/after numbers as numbered top-border columns (same
-// language as Standards outcomes). Figures are illustrative examples,
+// language as the Manifesto tenets). Figures are illustrative examples,
 // labelled as such on the page; swap in real measured numbers when ready.
 const results = [
 	{
@@ -213,6 +213,55 @@ const results = [
 		.results-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 2.5rem;
+		}
+	}
+
+	/* Dark scheme: white ground becomes neutral-950, rules turn to white. */
+	@media (prefers-color-scheme: dark) {
+		.results {
+			background: var(--neutral-950);
+			color: var(--white);
+			border-bottom-color: rgba(255, 255, 255, 0.1);
+		}
+		.results-eyebrowrow {
+			color: var(--gray-300);
+		}
+		.results-sq {
+			background: var(--white);
+		}
+		.results-aside {
+			color: var(--gray-400);
+		}
+		.results-muted {
+			color: var(--gray-400);
+		}
+		@supports (-webkit-text-stroke: 1px var(--white)) {
+			.results-muted {
+				color: transparent;
+				-webkit-text-stroke: 2px var(--white);
+			}
+		}
+		.results-lead {
+			color: var(--gray-300);
+		}
+		.result {
+			border-top-color: var(--white);
+		}
+		.result-num {
+			color: var(--gray-400);
+		}
+		.result-tag {
+			border-color: rgba(255, 255, 255, 0.25);
+			color: var(--gray-400);
+		}
+		.result-values s {
+			color: var(--gray-500);
+		}
+		.result-desc {
+			color: var(--gray-300);
+		}
+		.results-foot {
+			color: var(--gray-400);
 		}
 	}
 </style>

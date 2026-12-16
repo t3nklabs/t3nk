@@ -108,4 +108,35 @@ import { url } from '../../consts';
 			font-size: 2.25rem;
 		}
 	}
+
+	/* Dark scheme: the light fade gradient would vanish on the dark
+	   ground, so it flips to the dark-surface version (white → gray). */
+	@media (prefers-color-scheme: dark) {
+		.contact {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.contact-emblem :global(svg) {
+			color: var(--white);
+		}
+		.contact-title :global(.fade-text-light) {
+			background-image: linear-gradient(to right, var(--white), var(--gray-400));
+		}
+		.contact-link {
+			border-bottom-color: var(--white);
+		}
+		.contact-link:hover {
+			background: var(--white);
+			color: var(--black);
+		}
+		.contact-link-mail {
+			color: var(--gray-400);
+		}
+		.contact-link:hover .contact-link-mail {
+			color: var(--gray-600);
+		}
+		.contact-note {
+			color: var(--gray-400);
+		}
+	}
 </style>

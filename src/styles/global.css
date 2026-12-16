@@ -377,23 +377,41 @@ body {
   vertical-align: top;
 }
 
-/* ---------- Dark mode (blog pages only) ----------
-   The blog follows the OS scheme; the rest of the site stays as designed.
-   The `body[data-page="blog"]` gate (set in Layout) scopes every rule here.
+/* ---------- Dark mode (site-wide) ----------
+   The whole site follows the OS scheme. Body/focus/selection/buttons are
+   ungated; article prose stays scoped to blog pages
+   (`body[data-page="blog"]`, set in Layout), and each component carries its
+   own scoped dark block for its surfaces. Already-dark sections (Manifesto,
+   Process, Posts strip, Origin, footer) look the same in both schemes.
    `color-scheme: dark` also darkens form controls and scrollbars. */
 @media (prefers-color-scheme: dark) {
-  body[data-page="blog"] {
+  body {
     background: var(--neutral-950);
     color-scheme: dark;
   }
-  /* Global keyboard focus, recoloured for the dark page (components with
+  /* Global keyboard focus, recoloured for dark surfaces (components with
      their own dark-scheme focus rules override this via scoped styles). */
-  body[data-page="blog"] :focus-visible {
+  :focus-visible {
     outline-color: var(--white);
   }
-  body[data-page="blog"] ::selection {
+  ::selection {
     background: var(--white);
     color: var(--black);
+  }
+  /* Shared buttons invert so they stay visible on dark surfaces. */
+  .btn-solid {
+    background: var(--white);
+    color: var(--black);
+  }
+  .btn-solid:hover {
+    background: var(--gray-200);
+  }
+  .btn-outline {
+    border-color: var(--gray-400);
+    color: var(--white);
+  }
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
   }
   /* Article typography on dark */
   body[data-page="blog"] .prose-basic {
@@ -439,5 +457,21 @@ body {
   }
   body[data-page="blog"] .prose-basic td {
     border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* ---------- Reduced motion (site-wide safety net) ----------
+   Components may add gentler variants, but nothing should keep animating
+   or smooth-scrolling for users who asked for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

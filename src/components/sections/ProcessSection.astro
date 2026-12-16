@@ -159,4 +159,15 @@ const steps = [
 			display: block;
 		}
 	}
+
+	/* Dark scheme: the neighbouring sections are neutral-950 too, so this
+	   one drops to pure black with hairlines (like Manifesto) to stay a
+	   distinct band instead of merging into them. */
+	@media (prefers-color-scheme: dark) {
+		.process {
+			background: var(--black);
+			border-top: 1px solid rgba(255, 255, 255, 0.14);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+		}
+	}
 </style>

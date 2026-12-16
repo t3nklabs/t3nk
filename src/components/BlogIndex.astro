@@ -138,7 +138,7 @@ const featuredSearch = featured
 							</h2>
 							<div class="year-list">
 								{yearPosts.map((post) => (
-									<PostRow post={post} no={noOf.get(post.id)} bare />
+									<PostRow post={post} no={noOf.get(post.id)!} bare />
 								))}
 							</div>
 						</section>

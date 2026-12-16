@@ -1,8 +1,9 @@
 ---
 // Standards — engineering standards as an open ledger: checklist rows
-// (formerly a fake terminal card), the "don't" list as the one black
-// panel, and outcomes as numbered top-border columns. Same solid/outline
-// headline system as Manifesto. All copy carried over from the old section.
+// (formerly a fake terminal card) and the "don't" list as the one black
+// panel. Same solid/outline headline system as Manifesto. The numbered
+// outcomes columns that used to close this section repeated the Services
+// grid and Manifesto tenets, so they were merged away.
 const standards = [
 	{ item: 'Profiling and benchmarks', desc: 'Before we change anything' },
 	{ item: 'Architecture review', desc: 'Before it hardens' },
@@ -18,23 +19,6 @@ const donts = [
 	'Guarantee outcomes we do not control.',
 ];
 
-const outcomes = [
-	{
-		num: '01',
-		title: 'Advanced and efficient',
-		text: 'Systems that are fast, small, and cheap to run — documented so your team can own them.',
-	},
-	{
-		num: '02',
-		title: 'Security from day one',
-		text: 'Threat modeling and code review are part of the build, not a post-launch audit.',
-	},
-	{
-		num: '03',
-		title: 'We help ship',
-		text: 'For teams we fund, we stay in the repo through the first hard bugs and scaling problems.',
-	},
-];
 ---
 
 <section id="standards" class="standards">
@@ -51,10 +35,10 @@ const outcomes = [
 
 		<div class="standards-toprow">
 			<div class="standards-copy">
-				<p>Our engineers work in the same repository — on our own advanced systems and with early-stage teams we fund.</p>
 				<p>
-					We profile before we change, review code before it ships, and leave measurements your
-					team can check.
+					Our engineers work in the same repository — on our own advanced systems and with
+					early-stage teams we fund — profiling before we change, reviewing before we ship,
+					and leaving measurements your team can check.
 				</p>
 			</div>
 			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>Measure first. Ship second.</p>
@@ -93,17 +77,6 @@ const outcomes = [
 			</div>
 		</div>
 
-		<div class="standards-outcomes">
-			{
-				outcomes.map((o) => (
-					<div class="standards-outcome">
-						<p class="standards-outcome-num">{o.num}</p>
-						<h3 class="standards-outcome-title">{o.title}</h3>
-						<p class="standards-outcome-text">{o.text}</p>
-					</div>
-				))
-			}
-		</div>
 	</div>
 </section>
 
@@ -279,37 +252,6 @@ const outcomes = [
 		margin-right: 0.55rem;
 	}
 
-	/* Outcomes: numbered top-border columns (Manifesto component language) */
-	.standards-outcomes {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 2rem;
-		margin-top: 3rem;
-	}
-	.standards-outcome {
-		border-top: 2px solid var(--black);
-		padding-top: 1rem;
-	}
-	.standards-outcome-num {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.16em;
-		color: var(--gray-500);
-		margin-bottom: 0.6rem;
-	}
-	.standards-outcome-title {
-		font-weight: 800;
-		font-size: 1.05rem;
-		letter-spacing: -0.01em;
-		text-transform: uppercase;
-		margin-bottom: 0.5rem;
-	}
-	.standards-outcome-text {
-		color: var(--gray-600);
-		font-size: 0.9rem;
-		line-height: 1.6;
-	}
-
 	@media (max-width: 640px) {
 		.standards-aside {
 			display: none;
@@ -324,12 +266,6 @@ const outcomes = [
 		}
 	}
 
-	@media (min-width: 768px) {
-		.standards-outcomes {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 2.5rem;
-		}
-	}
 	@media (min-width: 900px) {
 		.standards-toprow {
 			grid-template-columns: 7fr 5fr;
@@ -338,6 +274,58 @@ const outcomes = [
 		.standards-main {
 			grid-template-columns: 7fr 5fr;
 			gap: 3rem;
+		}
+	}
+
+	/* Dark scheme: gray-50 ground becomes neutral-900; the black panel
+	   stays black and gains a hairline so it separates from the ground. */
+	@media (prefers-color-scheme: dark) {
+		.standards {
+			background: var(--neutral-900);
+			color: var(--white);
+		}
+		.standards-eyebrowrow {
+			color: var(--gray-300);
+		}
+		.standards-sq {
+			background: var(--white);
+		}
+		.standards-aside {
+			color: var(--gray-400);
+		}
+		.standards-muted {
+			color: var(--gray-400);
+		}
+		@supports (-webkit-text-stroke: 1px var(--white)) {
+			.standards-muted {
+				color: transparent;
+				-webkit-text-stroke: 2px var(--white);
+			}
+		}
+		.standards-copy p {
+			color: var(--gray-300);
+		}
+		.standards-rule {
+			border-top-color: var(--white);
+		}
+		.standards-label {
+			color: var(--gray-400);
+		}
+		.standards-row {
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.standards-row:first-child {
+			border-top-color: rgba(255, 255, 255, 0.14);
+		}
+		.standards-check {
+			background: var(--white);
+			color: var(--black);
+		}
+		.standards-desc {
+			color: var(--gray-400);
+		}
+		.standards-panel {
+			border: 1px solid rgba(255, 255, 255, 0.14);
 		}
 	}
 </style>

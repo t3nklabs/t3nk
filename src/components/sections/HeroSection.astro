@@ -273,4 +273,50 @@ import { url } from '../../consts';
 			transition: none;
 		}
 	}
+
+	/* Dark scheme: same layout on the neutral-950 ground the blog uses.
+	   Buttons invert via the shared .btn rules in global.css. */
+	@media (prefers-color-scheme: dark) {
+		.hero {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.bin-one {
+			color: var(--gray-300);
+		}
+		.hero-eyebrow {
+			color: var(--gray-400);
+		}
+		.hero-eyebrow::before,
+		.hero-eyebrow::after {
+			background: var(--neutral-800);
+		}
+		.hero-title {
+			color: var(--white);
+		}
+		.hero-thesis {
+			color: var(--gray-400);
+		}
+		.hero-thesis span {
+			color: var(--white);
+		}
+		.hero-lede {
+			color: var(--gray-300);
+		}
+		.hero-lede strong {
+			color: var(--white);
+		}
+		.hero-rule {
+			border-top-color: rgba(255, 255, 255, 0.14);
+		}
+		.hero-fact-k {
+			color: var(--gray-400);
+		}
+		.hero-note {
+			color: var(--gray-400);
+		}
+		.hero-note span {
+			color: var(--white);
+		}
+	}
 </style>

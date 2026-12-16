@@ -190,4 +190,46 @@ const row2 = [
 			font-size: 3rem;
 		}
 	}
+
+	/* Dark scheme: logos are forced monochrome by the CDN URL (?000000),
+	   so invert them to white instead of recolouring per-brand. */
+	@media (prefers-color-scheme: dark) {
+		.stack {
+			background: var(--neutral-950);
+			border-bottom-color: rgba(255, 255, 255, 0.1);
+		}
+		.stack-eyebrow {
+			color: var(--gray-400);
+		}
+		.stack-title {
+			color: var(--white);
+		}
+		.stack-sub {
+			color: var(--gray-400);
+		}
+		.stack-tech-logo {
+			filter: invert(1);
+		}
+		.stack-tech:hover .stack-tech-logo {
+			filter: invert(1);
+		}
+		.stack-tech-name {
+			background: var(--white);
+			color: var(--black);
+		}
+	}
+
+	/* Reduced motion: stop the marquees and let the rows scroll manually
+	   instead of clipping everything past the first set of logos. */
+	@media (prefers-reduced-motion: reduce) {
+		.stack-marquee {
+			overflow-x: auto;
+			mask-image: none;
+			-webkit-mask-image: none;
+		}
+		.stack-scroll-left,
+		.stack-scroll-right {
+			animation: none;
+		}
+	}
 </style>
