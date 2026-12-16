@@ -1,8 +1,10 @@
 ---
-// About carries only the track-record paragraph. The three principle
+// About carries only the track-record paragraph — the short teaser. The
+// full company story and the team live on /about. The three principle
 // notes that used to sit here repeated the Manifesto tenets (profile
 // first / build & ship) and the TechStack language list, so they were
 // merged away — one statement of each claim on the page.
+import { url } from '../../consts';
 ---
 
 <section id="about" class="about-sec">
@@ -21,6 +23,8 @@
 			and optimize systems that already exist. When our own money funds an early-stage team, our
 			engineers join their repo and help them ship.
 		</p>
+
+		<a href={url('about')} class="about-sec-more">More about T3NK →</a>
 
 	</div>
 </section>
@@ -59,6 +63,17 @@
 		line-height: 1.7;
 		max-width: 38rem;
 	}
+	.about-sec-more {
+		display: inline-block;
+		margin-top: 1.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
 	/* Dark scheme: gray-50 ground becomes neutral-900, text steps up. */
 	@media (prefers-color-scheme: dark) {
 		.about-sec {
@@ -76,6 +91,9 @@
 		}
 		.about-sec-text {
 			color: var(--gray-300);
+		}
+		.about-sec-more {
+			color: var(--white);
 		}
 	}
 </style>

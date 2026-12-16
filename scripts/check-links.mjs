@@ -61,16 +61,21 @@ for (const file of files) {
 	docs.set(rel, html);
 	idsByRel.set(rel, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])));
 
-	const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
-	if (!title) fail(rel, 'missing or empty <title>');
+	// Astro redirect stubs (meta refresh, e.g. /team → /about#team) are not
+	// documents: no lang, description, or <h1> to audit.
+	const isRedirect = /http-equiv="refresh"/i.test(html);
+	if (!isRedirect) {
+		const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+		if (!title) fail(rel, 'missing or empty <title>');
 
-	const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.trim();
-	if (!description) fail(rel, 'missing meta description');
+		const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.trim();
+		if (!description) fail(rel, 'missing meta description');
 
-	if (!/<html[^>]*\blang="/.test(html)) fail(rel, 'missing lang attribute on <html>');
+		if (!/<html[^>]*\blang="/.test(html)) fail(rel, 'missing lang attribute on <html>');
 
-	const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
-	if (h1Count !== 1) fail(rel, `expected exactly one <h1>, found ${h1Count}`);
+		const h1Count = (html.match(/<h1[\s>]/g) ?? []).length;
+		if (h1Count !== 1) fail(rel, `expected exactly one <h1>, found ${h1Count}`);
+	}
 
 	for (const img of html.matchAll(/<img\b[^>]*>/g)) {
 		if (!/\balt\s*=/.test(img[0])) fail(rel, `img without alt attribute: ${img[0].slice(0, 120)}`);

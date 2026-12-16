@@ -6,13 +6,22 @@ import { url, asset } from '../../consts';
 
 const members = (await getCollection('team')).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
 const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').toUpperCase();
+
+// Embedded on /about (below the company story): demote the headings so the
+// page keeps a single <h1>, and tighten the standalone page's padding.
+interface Props {
+	embedded?: boolean;
+}
+const { embedded = false } = Astro.props;
+const TitleTag = embedded ? 'h2' : 'h1';
+const NameTag = embedded ? 'h3' : 'h2';
 ---
 
-<section id="team" class="team">
+<section id="team" class:list={['team', embedded && 'team-embedded']}>
 	<div class="container">
 		<div class="team-head">
-			<span class="eyebrow team-eyebrow">03 / The team</span>
-			<h1 class="team-title">THE BUILDERS</h1>
+			<span class="eyebrow team-eyebrow">{embedded ? 'The team' : '03 / The team'}</span>
+			<TitleTag class="team-title">THE BUILDERS</TitleTag>
 			<p class="team-sub">A small team of expert developers. We build advanced systems — and work inside early-stage teams we fund.</p>
 		</div>
 
@@ -32,7 +41,7 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').t
 
 						<div>
 							<div class="team-member-head">
-								<h2 class="team-member-name">{member.data.name}</h2>
+								<NameTag class="team-member-name">{member.data.name}</NameTag>
 							</div>
 							<p class="team-member-role">{member.data.role}</p>
 							<p class="team-member-desc">{member.data.desc}</p>
@@ -50,6 +59,17 @@ const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').t
 		padding: 8rem 1.5rem;
 		background: var(--white);
 		color: var(--black);
+	}
+
+	/* On /about the intro above carries the top padding and the page <h1>. */
+	.team-embedded {
+		padding: 4.5rem 1.5rem 6rem;
+	}
+	.team-embedded .team-head {
+		margin-bottom: 3rem;
+	}
+	.team-embedded .team-title {
+		font-size: clamp(2.25rem, 6vw, 3rem);
 	}
 
 	.team-eyebrow {

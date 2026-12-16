@@ -16,7 +16,7 @@ const posts = defineCollection({
 });
 
 // TEAM — one markdown file per person. The body is their personal-page bio;
-// `desc` is the short card copy shown on /team; `hobbies` are emoji+title
+// `desc` is the short card copy shown on /about; `hobbies` are emoji+title
 // chips shown off the clock on the profile page.
 const team = defineCollection({
 	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/team' }),
