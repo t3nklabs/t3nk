@@ -1,357 +1,297 @@
 ---
-// Ported from t3nk-old ServicesSection.vue — hover-swap service grid.
-import Icon from '../Icon.astro';
-import type { IconName } from '../icons';
+// Services ("WHAT WE DO") — three offers as ledger rows in the Manifesto/
+// Standards component language: numbered top-border rows, each answering
+// what it is, who it is for, what you get, and the first step. This
+// replaces the old six-card hover-swap grid + founders-only banner: the
+// sub-copy always promised three offers, security and running costs are
+// outcomes inside every offer rather than offers of their own, and
+// FUNDING + BUILD/FIX/SHIP were always one engagement split in two.
 import { url } from '../../consts';
 
-const services: { icon: IconName; title: string; desc: string; tags: string[] }[] = [
+const offers = [
 	{
-		icon: 'brain',
-		title: 'ADVANCED SYSTEMS',
-		desc: 'For hard problems: self-hosted, secure systems designed to run anywhere — even on a Raspberry Pi.',
-		tags: ['Go', 'Rust', 'C/C++', 'Python'],
+		num: '01',
+		title: 'BUILD',
+		sub: 'ADVANCED SYSTEMS',
+		audience: 'For hard problems with no template',
+		desc: 'Self-hosted, secure systems designed from first principles — built to run anywhere, even on a Raspberry Pi.',
+		outcome: '// Yours to own: documented, small, cheap to run.',
+		cta: 'Pitch the problem',
 	},
 	{
-		icon: 'zap',
-		title: 'EXTREME OPTIMIZATION',
-		desc: 'Your software is slow or costly? We find the bottleneck, fix it, and show you the before-and-after numbers.',
-		tags: ['Profiling', 'Benchmarks', 'Speed', 'Cost'],
+		num: '02',
+		title: 'OPTIMIZE',
+		sub: 'EXISTING SOFTWARE, TO THE EXTREME',
+		audience: 'For software that is slow or costly',
+		desc: 'We profile where time, memory, and money actually go, fix that bottleneck, and show the before-and-after.',
+		outcome: '// Response time, batch time, monthly bill — measured.',
+		cta: 'Start with a profile',
 	},
 	{
-		icon: 'shield-check',
-		title: 'SECURITY',
-		desc: 'Built for sensitive data from day one — encryption and access designed in, not patched on later.',
-		tags: ['Encryption', 'Authentication', 'Threat modeling'],
-	},
-	{
-		icon: 'server',
-		title: 'RUNNING COSTS, CUT',
-		desc: 'Hosting, databases, and cloud bills — optimized so growth does not make your bill explode.',
-		tags: ['Linux', 'Docker', 'PostgreSQL', 'Cloud bills'],
-	},
-	{
-		icon: 'dollar-sign',
-		title: 'EARLY-STAGE FUNDING',
-		desc: 'Our own money, invested in early-stage software — we back teams we can also help technically.',
-		tags: ['Own money', 'Pre-seed', 'Series A', 'Software only'],
-	},
-	{
-		icon: 'code-2',
-		title: 'BUILD, FIX, SHIP',
-		desc: 'Only for teams we fund: we write code, fix bugs, and stay until it ships.',
-		tags: ['Development', 'Bug fixing', 'Shipping'],
+		num: '03',
+		title: 'FUND & SHIP',
+		sub: 'EARLY-STAGE TEAMS',
+		audience: 'For teams we invest in',
+		desc: 'Our own money in early-stage software — and our engineers in your repo to develop, fix bugs, and ship.',
+		outcome: '// Capital + builders, until it ships.',
+		cta: 'Pitch your team',
 	},
 ];
 ---
 
 <section id="services" class="services">
 	<div class="container">
-		<div class="services-head">
-			<span class="eyebrow services-eyebrow">02 / What we do</span>
-			<h2 class="services-title">WHAT WE DO</h2>
-			<p class="services-sub">Three offers, in order: advanced systems we build, existing software we optimize, and early-stage teams we fund and help ship.</p>
+		<div class="services-eyebrowrow eyebrow">
+			<span class="services-eyebrow"><span class="services-sq" aria-hidden="true"></span>02 / What we do</span>
+			<span class="services-aside">// Three offers — pick the problem, not a package</span>
 		</div>
 
-		<div class="services-grid">
-			{
-				services.map((service, index) => (
-					<div class="service">
-						<div>
-							<div class="service-top">
-								<span class="service-icon">
-									<Icon name={service.icon} aria-hidden="true" />
-								</span>
-								<span class="service-index">{`0${index + 1}`}</span>
-							</div>
-							<h3 class="service-title">{service.title}</h3>
-							<p class="service-desc">{service.desc}</p>
-						</div>
+		<h2 class="services-title">WHAT WE DO</h2>
+		<p class="services-sub">Three ways to work with us, in order. You bring the hard problem; we bring the engineers.</p>
 
-						<div class="service-tags">
-							<div class="service-pills">
-								{service.tags.map((tag) => (
-									<span class="service-pill">{tag}</span>
-								))}
-							</div>
-							<div class="service-arrow">
-								<span>→</span>
-							</div>
+		<div class="services-rows">
+			{
+				offers.map((offer) => (
+					<div class="service-row">
+						<div class="service-row-head">
+							<p class="service-num">{offer.num}</p>
+							<h3 class="service-title">
+								{offer.title}
+								<small class="service-sub-title">{offer.sub}</small>
+							</h3>
+						</div>
+						<p class="service-desc">
+							<span class="service-audience">{offer.audience}</span>
+							{offer.desc}
+						</p>
+						<div class="service-next">
+							<p class="service-outcome">{offer.outcome}</p>
+							<a href={url('contact')} class="service-cta">
+								{offer.cta} →
+							</a>
 						</div>
 					</div>
 				))
 			}
 		</div>
 
-		<div class="services-banner">
-			<div class="services-banner-copy">
-				<span class="services-banner-dot"></span>
-				<p>Every team we fund gets our engineers in the repo — to build, fix bugs, and ship.</p>
-			</div>
-			<a href={url('contact')} class="services-banner-cta">
-				Pitch your software team →
-			</a>
-		</div>
+		<p class="services-foot">
+			{'// In every row: threat modeling and code review from day one, cost measured like speed — see '}
+			<a href={url('#standards')}>Engineering Standards</a>.
+		</p>
 	</div>
 </section>
 
 <style>
 	.services {
 		position: relative;
-		padding: 8rem 1.5rem;
+		padding: 6rem 1.5rem;
 		background: var(--white);
 		color: var(--black);
 	}
 
-	.services-head {
-		margin-bottom: 5rem;
+	/* Label row: section name left, positioning aside right (hidden on mobile) */
+	.services-eyebrowrow {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+		color: var(--gray-700);
+		letter-spacing: 0.16em;
 	}
-
 	.services-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.services-sq {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		background: var(--black);
+		flex-shrink: 0;
+	}
+	.services-aside {
 		color: var(--gray-500);
-		font-size: 0.875rem;
-		letter-spacing: 0.05em;
+		text-align: right;
 	}
 
 	.services-title {
-		font-family: var(--font-sans);
-		font-size: 3rem;
+		font-size: clamp(2.5rem, 6vw, 3.75rem);
 		font-weight: 900;
-		margin: 1rem 0 1.5rem;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		margin: 0 0 1rem;
 	}
 
 	.services-sub {
 		font-size: 1.25rem;
+		line-height: 1.55;
 		color: var(--gray-600);
 		max-width: 42rem;
+		margin: 0 0 3rem;
 	}
 
-	/* 1px gaps rendered via background — gap-px trick */
-	.services-grid {
+	/* Offer ledger: numbered rows under a heavy rule (Manifesto tenets and
+	   Standards checklist speak the same language). */
+	.service-row {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 1px;
-		background: var(--gray-200);
-		border: 1px solid var(--gray-200);
+		gap: 1rem;
+		border-top: 2px solid var(--black);
+		padding: 1.5rem 0 1.75rem;
+	}
+	.service-row:last-child {
+		border-bottom: 1px solid var(--gray-200);
 	}
 
-	.service {
-		background: var(--white);
-		padding: 2rem;
-		min-height: 320px;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		transition: background-color 0.3s ease, color 0.3s ease;
-	}
-
-	.service-top {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-		margin-bottom: 2rem;
-	}
-
-	.service-icon :global(svg) {
-		width: 2rem;
-		height: 2rem;
-	}
-
-	.service-index {
+	.service-num {
 		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		opacity: 0.5;
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		color: var(--gray-500);
+		margin: 0 0 0.6rem;
 	}
 
 	.service-title {
+		font-size: 1.5rem;
+		font-weight: 900;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		margin: 0;
+	}
+	.service-sub-title {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
 		font-weight: 700;
-		font-size: 1.25rem;
-		margin-bottom: 1rem;
+		letter-spacing: 0.12em;
+		color: var(--gray-500);
+		margin-top: 0.4rem;
 	}
 
 	.service-desc {
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--gray-700);
+		margin: 0;
+		max-width: 30rem;
+	}
+	.service-audience {
+		display: block;
 		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		color: var(--gray-600);
-		margin-bottom: 1.5rem;
-		line-height: 1.625;
-	}
-
-	.service-tags > * + * {
-		margin-top: 1rem;
-	}
-
-	.service-pills {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		font-size: 0.75rem;
-		font-family: var(--font-mono);
-	}
-
-	.service-pill {
-		border: 1px solid var(--gray-200);
-		padding: 0.25rem 0.5rem;
-		border-radius: 0.25rem;
-		background: var(--gray-50);
-		color: var(--gray-600);
-		transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-	}
-
-	.service-arrow {
-		text-align: right;
-		opacity: 0;
-		transition: opacity 0.3s ease;
-		font-size: 1.5rem;
-	}
-
-	.service .service-pill {
-		border-color: var(--gray-200);
-	}
-
-	/* Hover swap to black */
-	.service:hover {
-		background: var(--black);
-		color: var(--white);
-	}
-
-	.service:hover .service-title {
-		color: var(--white);
-	}
-
-	.service:hover .service-desc {
-		color: #d1d5db;
-	}
-
-	.service:hover .service-pill {
-		background: var(--gray-800);
-		color: #d1d5db;
-		border-color: var(--gray-700);
-	}
-
-	.service:hover .service-arrow {
-		opacity: 1;
-	}
-
-	.services-banner {
-		margin-top: 4rem;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: space-between;
-		background: var(--black);
-		color: var(--white);
-		padding: 2rem;
-	}
-
-	.services-banner-copy {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.services-banner-dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		background: var(--white);
-		border-radius: 50%;
-		flex-shrink: 0;
-	}
-
-	.services-banner-copy p {
-		font-family: var(--font-mono);
+		font-size: 0.72rem;
 		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--gray-500);
+		margin-bottom: 0.6rem;
 	}
 
-	.services-banner-cta {
+	.service-outcome {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.6;
+		margin: 0 0 1rem;
+	}
+
+	.service-cta {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		padding: 0.75rem 2rem;
-		background: var(--white);
-		color: var(--black);
-		font-weight: 700;
 		font-family: var(--font-mono);
-		transition: background-color 0.15s ease;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
+		text-decoration: none;
+		color: inherit;
+		border-bottom: 2px solid currentColor;
+		padding-bottom: 0.2rem;
+	}
+	.service-cta:hover {
+		color: var(--gray-600);
 	}
 
-	.services-banner-cta:hover {
-		background: #e5e7eb;
+	.services-foot {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.6;
+		color: var(--gray-500);
+		margin: 1.75rem 0 0;
 	}
-	/* White button on the black banner: white ring reads, black would not. */
-	.services-banner-cta:focus-visible {
-		outline-color: var(--white);
+	.services-foot a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
-
-	/* Desktop */
-	@media (min-width: 768px) {
-		.services-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.services-banner {
-			flex-direction: row;
-		}
-		.services-banner-copy {
-			margin-bottom: 0;
-		}
+	.services-foot a:hover {
+		color: var(--black);
 	}
 
-	@media (min-width: 1024px) {
-		.services-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	@media (max-width: 640px) {
+		.services-aside {
+			display: none;
+		}
+		.services {
+			padding: 4.5rem 1.5rem;
 		}
 	}
 
-	/* Dark scheme: cells sit on neutral-900 over hairline grid lines; the
-	   hover swap inverts to white (it already swaps to black on light). */
+	@media (min-width: 900px) {
+		.service-row {
+			grid-template-columns: 13rem 1fr 15rem;
+			gap: 2.5rem;
+			align-items: start;
+		}
+	}
+
+	/* Dark scheme: ground drops to neutral-950 and the heavy rules invert
+	   to white, matching the Manifesto/Standards dark blocks. */
 	@media (prefers-color-scheme: dark) {
 		.services {
 			background: var(--neutral-950);
 			color: var(--white);
 		}
-		.services-eyebrow {
+		.services-eyebrowrow {
+			color: var(--gray-300);
+		}
+		.services-sq {
+			background: var(--white);
+		}
+		.services-aside {
 			color: var(--gray-400);
 		}
 		.services-sub {
 			color: var(--gray-300);
 		}
-		.services-grid {
-			background: rgba(255, 255, 255, 0.14);
-			border-color: rgba(255, 255, 255, 0.14);
+		.service-row {
+			border-top-color: var(--white);
 		}
-		.service {
-			background: var(--neutral-900);
+		.service-row:last-child {
+			border-bottom-color: rgba(255, 255, 255, 0.14);
+		}
+		.service-num {
+			color: var(--gray-400);
+		}
+		.service-sub-title {
+			color: var(--gray-400);
 		}
 		.service-desc {
 			color: var(--gray-300);
 		}
-		.service-pill {
-			border-color: rgba(255, 255, 255, 0.18);
-			background: var(--neutral-800);
+		.service-audience {
+			color: var(--gray-400);
+		}
+		.service-cta:hover {
 			color: var(--gray-300);
 		}
-		.service .service-pill {
-			border-color: rgba(255, 255, 255, 0.18);
+		.services-foot {
+			color: var(--gray-400);
 		}
-		.service:hover {
-			background: var(--white);
-			color: var(--black);
-		}
-		.service:hover .service-title {
-			color: var(--black);
-		}
-		.service:hover .service-desc {
-			color: var(--gray-700);
-		}
-		.service:hover .service-pill {
-			background: var(--gray-100);
-			color: var(--gray-700);
-			border-color: var(--gray-300);
-		}
-		.services-banner {
-			background: var(--neutral-900);
-			border: 1px solid rgba(255, 255, 255, 0.14);
+		.services-foot a:hover {
+			color: var(--white);
 		}
 	}
 </style>
