@@ -45,11 +45,11 @@ function card(total: number): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'Expert software developers since 2013. Advanced systems, optimized to the extreme.',
+					'Small engineering team in Kathua. Building reliable software since 2013.',
 				),
 			],
 		),
-		bottomRow([tagPill('THE BUILDERS')], `${total} ${total === 1 ? 'PERSON' : 'PEOPLE'} · SINCE 2013`),
+		bottomRow([tagPill('THE TEAM')], `${total} ${total === 1 ? 'PERSON' : 'PEOPLE'} · SINCE 2013`),
 	]);
 }
 

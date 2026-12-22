@@ -24,24 +24,19 @@ const latest = sorted.slice(0, 3);
 			</div>
 
 			<h2 class="lp-title">
-				NOTES FROM<br />
-				<span class="lp-muted">THE REPO.</span>
+				Writing &amp;<br />
+				<span class="lp-muted">releases.</span>
 			</h2>
 
 			<div class="lp-subrow">
-				<p class="lp-sub">Advanced systems, optimization lessons, and shipping notes — published when the work is done, not on a schedule.</p>
-				<a href={url('posts')} class="lp-all">ALL POSTS →</a>
+				<p class="lp-sub">Projects we shipped, grants we gave, and notes from the work. We publish when there is something worth writing down.</p>
+				<a href={url('posts')} class="lp-all">All posts →</a>
 			</div>
 		</div>
 
 		<div class="lp-rows">
 			{latest.map((post, i) => <PostRow post={post} no={total - i} dark />)}
 		</div>
-
-		<p class="lp-foot eyebrow" aria-hidden="true">
-			<span><span class="lp-sq"></span>Systems · Optimization · Shipping</span>
-			<span>Newest first</span>
-		</p>
 	</div>
 </section>
 

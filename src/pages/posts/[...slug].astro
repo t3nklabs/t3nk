@@ -58,12 +58,12 @@ const headings = (rendered?.headings ?? []).filter((h) => h.depth >= 2);
 const showToc = headings.length >= 2;
 
 const detailDescription =
-	'Notes from T3NK\'s developers — advanced systems, extreme optimization, and shipping early-stage software.';
+	'Projects, grants, and engineering notes from T3NK.';
 // Feeds get their own description (tag + live count) instead of repeating the /posts one.
 const feedCount = props.kind === 'feed' ? props.posts.length : 0;
 const feedDescription =
 	props.kind === 'feed'
-		? `Posts tagged “${props.tag}” — ${feedCount} ${feedCount === 1 ? 'post' : 'posts'} from T3NK's developers: advanced systems, optimization logs and shipping notes.`
+		? `${feedCount} ${feedCount === 1 ? 'post' : 'posts'} tagged “${props.tag}” from T3NK.`
 		: detailDescription;
 const description = detail ? detail.data.desc : feedDescription;
 // Build-time OG cards: per-post (src/pages/og/[slug].png.ts), per-feed (src/pages/og/tag/[slug].png.ts).
@@ -233,10 +233,9 @@ const isSeriesFeed = props.kind === 'feed' && all.some((p) => p.data.series === 
 
 							<section class="post-subscribe" aria-label="Subscribe to new posts" data-header="dark">
 								<div>
-									<h2>Get new posts like this one</h2>
+									<h2>Follow along</h2>
 									<p>
-										Posts land as they’re ready — decision notes, engineering logs and signals, no schedule.
-										Follow along in your reader of choice.
+										We post when we have finished something worth sharing. Subscribe in your RSS reader to get new entries.
 									</p>
 								</div>
 								<div class="post-subscribe-actions">

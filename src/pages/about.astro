@@ -8,18 +8,18 @@ import Team from '../components/sections/Team.astro';
 import { url, asset } from '../consts';
 
 const facts = [
-	{ k: 'Track record', v: 'Since 2013 — secure systems for more than 70 organisations' },
-	{ k: 'Sectors', v: 'Fintech, automation, and sensitive data, including payment and trading systems' },
-	{ k: 'Based in', v: 'Kathua, Jammu & Kashmir — on the banks of the Ravi' },
-	{ k: 'The work', v: 'Build advanced systems · optimize existing software · fund & ship early-stage teams' },
+	{ k: 'Since', v: '2013 — over 70 organizations shipped to' },
+	{ k: 'Sectors', v: 'Fintech, payments, trading, automation, and sensitive data' },
+	{ k: 'Location', v: 'Kathua, Jammu & Kashmir, on the banks of the Ravi' },
+	{ k: 'Focus', v: 'Custom systems, performance optimization, and early-stage funding' },
 ];
 ---
 
 <Layout
 	title="About"
-	description="T3NK is a small team of expert software developers. Building secure systems since 2013 for fintech, automation, and sensitive data — and the people behind it."
+	description="T3NK is a small engineering team in Kathua. Building reliable software since 2013 across fintech, automation, payments, and trading."
 	image={asset('/og/about.png')}
-	imageAlt="ABOUT T3NK — expert software developers. Advanced systems, optimized to the extreme."
+	imageAlt="About T3NK — engineering team based in Kathua since 2013."
 >
 	<div class="about-page">
 		<section class="about-intro">
@@ -27,28 +27,24 @@ const facts = [
 				<span class="eyebrow about-eyebrow">About T3NK</span>
 
 				<h1 class="about-title">
-					Expert developers.<br />
-					<span class="about-muted">Real systems.</span>
+					Small team.<br />
+					<span class="about-muted">Hard software.</span>
 				</h1>
 
 				<div class="about-copy">
 					<p class="about-lead">
-						T3NK is a small team of expert software developers. We build advanced, unique
-						systems of our own — and optimize software that already exists, measured before
-						and after.
+						T3NK is a small group of engineers building custom software and fixing performance
+						problems in codebases that already exist.
 					</p>
 					<p>
-						We have built secure systems for fintech, automation, and sensitive data since
-						2013, for more than 70 organisations — including payment and trading systems
-						where mistakes are expensive. We use the same skill two ways: design from first
-						principles when there is no template, and walk into any existing codebase, in any
-						language, and find where the time and money are going.
+						Since 2013 we have built secure backends for more than 70 organizations across fintech,
+						automation, payments, and trading. Those projects taught us to profile carefully, keep
+						systems simple, and take bugs seriously.
 					</p>
 					<p>
-						Our own money also funds early-stage teams — and then our engineers join their
-						repo to develop, fix bugs, and ship. We are based in{' '}
-						<a href={url('#origin')}>Kathua, Jammu &amp; Kashmir</a>, on the banks of the Ravi:
-						the systems are built here, and they run anywhere.
+						We also put our own money into early-stage software teams and join their repositories to
+						help build and ship. We are based in{' '}
+						<a href={url('#origin')}>Kathua, Jammu &amp; Kashmir</a>, on the banks of the Ravi.
 					</p>
 				</div>
 
@@ -69,8 +65,8 @@ const facts = [
 
 		<section class="about-cta">
 			<div class="container about-cta-inner">
-				<h2 class="about-cta-title">Hard software? Talk to us.</h2>
-				<a href={url('contact')} class="btn btn-solid">PITCH US</a>
+				<h2 class="about-cta-title">Have something we should look at?</h2>
+				<a href={url('contact')} class="btn btn-solid">Get in touch</a>
 			</div>
 		</section>
 	</div>

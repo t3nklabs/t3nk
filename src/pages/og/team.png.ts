@@ -45,11 +45,11 @@ function card(total: number): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'The expert developers behind T3NK. Advanced systems and extreme optimization.',
+					'The people behind T3NK in Kathua.',
 				),
 			],
 		),
-		bottomRow([tagPill('THE BUILDERS')], `${total} ${total === 1 ? 'PERSON' : 'PEOPLE'}`),
+		bottomRow([tagPill('THE TEAM')], `${total} ${total === 1 ? 'PERSON' : 'PEOPLE'}`),
 	]);
 }
 

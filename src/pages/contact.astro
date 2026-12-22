@@ -7,26 +7,26 @@ import { url, asset, CONTACT_EMAIL } from '../consts';
 const channels: { icon: IconName; title: string; desc: string; action: string; href: string; note: string }[] = [
 	{
 		icon: 'mail',
-		title: 'Pitch, hire, or say hello',
-		desc: 'Pitching an early-stage team? We invest our own capital — then our engineers help you develop, fix bugs, and ship. Hiring us? Advanced systems and extreme optimization only; we don\'t build everyday software. Partnerships, press, hello: also welcome.',
+		title: 'Email us directly',
+		desc: 'Tell us what you are building, what is running slow, or what kind of help you need. We take on custom systems, performance optimization, and early-stage teams we can invest in and build alongside. Press and general questions are welcome too.',
 		action: CONTACT_EMAIL,
 		href: `mailto:${CONTACT_EMAIL}`,
-		note: 'Send the problem, product, team, and what you need — funding, engineering help, or both. We read everything and reply when there is a fit.',
+		note: 'Include a brief note on the product, the bottleneck or goal, and who is on the team.',
 	},
 ];
 ---
 
 <Layout
 	title="Contact"
-	description="Contact T3NK — pitch a team, hire us, or say hello."
+	description="Get in touch with T3NK about custom software, performance optimization, or early-stage funding."
 	image={asset('/og/contact.png')}
-	imageAlt="CONTACT — T3NK. Pitch a team, hire us, or say hello."
+	imageAlt="Contact T3NK at mail@t3nk.com."
 >
 	<div class="contact-page">
 		<div class="contact-inner">
-			<p class="eyebrow contact-eyebrow">CONTACT / T3NK</p>
-			<h1 class="contact-title">TALK TO US.</h1>
-			<p class="contact-sub">One inbox. No forms, no portals. A human reads every email.</p>
+			<p class="eyebrow contact-eyebrow">Contact</p>
+			<h1 class="contact-title">Say hello.</h1>
+			<p class="contact-sub">One inbox, no contact forms. A person reads every email.</p>
 
 			<div class="contact-grid">
 				{
@@ -48,19 +48,18 @@ const channels: { icon: IconName; title: string; desc: string; action: string; h
 				<div class="meta-block">
 					<h3>What happens next</h3>
 					<ol>
-						<li><span>01</span> We read it — usually within a few days.</li>
-						<li><span>02</span> If there is a fit, we reply with a time to talk.</li>
-						<li><span>03</span> First call is about the problem and the system, not the deck.</li>
+						<li><span>01</span> We read your email, usually within a few days.</li>
+						<li><span>02</span> If it looks like a fit, we reply to set up a call.</li>
+						<li><span>03</span> We spend the call on the product and the technical problem.</li>
 					</ol>
 				</div>
 				<div class="meta-block">
 					<h3>Elsewhere</h3>
 					<p>
-						Writing lives in <a href={url('posts')}>POSTS</a>. What we do is on the{' '}
-						<a href={url('#about')}>HOME</a> page. Who we are — and the people — are in{' '}
-						<a href={url('about')}>ABOUT</a>.
+						Projects and notes live in <a href={url('posts')}>Posts</a>. Background and team are on{' '}
+						<a href={url('about')}>About</a>.
 					</p>
-					<p class="meta-note">// No deck required for first contact.</p>
+					<p class="meta-note">No pitch deck needed to start a conversation.</p>
 				</div>
 			</div>
 		</div>

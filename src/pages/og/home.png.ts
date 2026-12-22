@@ -40,11 +40,10 @@ function card(): ReturnType<typeof canvas> {
 				gap: 44,
 			},
 			[
-				// Deer-style two-tone headline: ink first line, gray second line.
 				el('div', { display: 'flex', flexDirection: 'column', gap: 4 }, [
 					text(
 						{ fontWeight: 900, fontSize: 92, letterSpacing: '-0.04em', lineHeight: 1 },
-						'HARD SOFTWARE?',
+						'GOT A HARD',
 					),
 					text(
 						{
@@ -54,19 +53,19 @@ function card(): ReturnType<typeof canvas> {
 							lineHeight: 1,
 							color: GRAY,
 						},
-						'TALK TO US.',
+						'PROBLEM?',
 					),
 				]),
 				el('div', { display: 'flex', flexDirection: 'column', gap: 18 }, [
-					text({ fontFamily: 'JetBrains Mono', fontSize: 22, letterSpacing: '0.06em' }, 'EXPERT SOFTWARE DEVELOPERS'),
+					text({ fontFamily: 'JetBrains Mono', fontSize: 22, letterSpacing: '0.06em' }, 'ENGINEERING STUDIO · KATHUA'),
 					text(
 						{ fontFamily: 'JetBrains Mono', fontSize: 22, color: GRAY, letterSpacing: '0.06em' },
-						'ADVANCED SYSTEMS. OPTIMIZED TO THE EXTREME.',
+						'CUSTOM SYSTEMS, OPTIMIZATION, AND EARLY-STAGE FUNDING.',
 					),
 				]),
 			],
 		),
-		bottomRow([kindPill('PITCH US'), tagPill('ADVANCED SYSTEMS')], 'MAIL@T3NK.COM'),
+		bottomRow([kindPill('GET IN TOUCH'), tagPill('SINCE 2013')], 'MAIL@T3NK.COM'),
 	]);
 }
 

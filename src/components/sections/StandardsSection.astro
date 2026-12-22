@@ -5,18 +5,18 @@
 // outcomes columns that used to close this section repeated the Services
 // grid and Manifesto tenets, so they were merged away.
 const standards = [
-	{ item: 'Profiling and benchmarks', desc: 'Before we change anything' },
-	{ item: 'Architecture review', desc: 'Before it hardens' },
-	{ item: 'Code review', desc: 'Before it ships' },
-	{ item: 'Performance and cost', desc: 'Measured, not guessed' },
-	{ item: 'Threat modeling', desc: 'Day one' },
-	{ item: 'Documentation', desc: 'Your team can use' },
+	{ item: 'Profiling and benchmarks', desc: 'Before changing code' },
+	{ item: 'Architecture review', desc: 'Before choices lock in' },
+	{ item: 'Code review', desc: 'On every change' },
+	{ item: 'Latency and cost tracking', desc: 'Measured in practice' },
+	{ item: 'Threat modeling', desc: 'From the start' },
+	{ item: 'Clear documentation', desc: 'For your team' },
 ];
 
 const donts = [
-	'Build everyday software and call it advanced.',
-	'Guess at performance instead of measuring it.',
-	'Guarantee outcomes we do not control.',
+	'Push big rewrites when a small fix solves the problem.',
+	'Guess at performance without running a profile first.',
+	'Promise savings or deadlines we cannot back up.',
 ];
 
 ---
@@ -24,31 +24,29 @@ const donts = [
 <section id="standards" class="standards">
 	<div class="container">
 		<div class="standards-eyebrowrow eyebrow">
-			<span class="standards-eyebrow"><span class="standards-sq" aria-hidden="true"></span>Engineering Standards</span>
-			<span class="standards-aside">// In the repo from day one</span>
+			<span class="standards-eyebrow"><span class="standards-sq" aria-hidden="true"></span>Standards</span>
 		</div>
 
 		<h2 class="standards-title">
-			We optimize<br />
-			<span class="standards-muted">what exists.</span>
+			How we<br />
+			<span class="standards-muted">work.</span>
 		</h2>
 
 		<div class="standards-toprow">
 			<div class="standards-copy">
 				<p>
-					Our engineers work in the same repository — on our own advanced systems and with
-					early-stage teams we fund — profiling before we change, reviewing before we ship,
-					and leaving measurements your team can check.
+					We work directly in the repository alongside your team, whether it is our own product or
+					one we invested in. Changes stay small, reviewed, and easy for someone else to pick up later.
 				</p>
 			</div>
-			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>Measure first. Ship second.</p>
+			<p class="standards-pull"><span class="standards-sq" aria-hidden="true"></span>Boring fixes that hold up.</p>
 		</div>
 
 		<hr class="standards-rule" />
 
 		<div class="standards-main">
 			<div>
-				<p class="standards-label">In the repo from day one</p>
+				<p class="standards-label">Default checklist</p>
 				<ul class="standards-list">
 					{
 						standards.map((s) => (
@@ -63,7 +61,7 @@ const donts = [
 			</div>
 
 			<div class="standards-panel">
-				<p class="standards-panel-label">// What we don't do</p>
+				<p class="standards-panel-label">What we avoid</p>
 				<ul class="standards-not-list">
 					{
 						donts.map((d) => (

@@ -45,12 +45,12 @@ function card(total: number): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '900px',
 					},
-					'Advanced systems, optimization lessons, and shipping notes.',
+					'Projects we shipped, grants we gave, and notes from the work.',
 				),
 			],
 		),
 		bottomRow(
-			[tagPill('ADVANCED SYSTEMS'), tagPill('OPTIMIZATION'), tagPill('SHIPPING')],
+			[tagPill('PROJECTS'), tagPill('GRANTS'), tagPill('NOTES')],
 			`${total} POSTS`,
 		),
 	]);

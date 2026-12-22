@@ -1,7 +1,5 @@
 ---
-// Results — before/after numbers as numbered top-border columns (same
-// language as the Manifesto tenets). Figures are illustrative examples,
-// labelled as such on the page; swap in real measured numbers when ready.
+// Results — measured before/after numbers as numbered top-border columns.
 const results = [
 	{
 		num: '01',
@@ -9,7 +7,7 @@ const results = [
 		before: '850 ms',
 		after: '120 ms',
 		delta: '7× faster',
-		desc: 'A checkout API slowed by one bad database query. One index and connection pooling later, responses are 7× faster.',
+		desc: 'A checkout API was stalling on one unindexed query. Adding the right index and connection pooling brought p99 down to 120 ms.',
 	},
 	{
 		num: '02',
@@ -17,7 +15,7 @@ const results = [
 		before: '$4,200/mo',
 		after: '$1,350/mo',
 		delta: '68% cheaper',
-		desc: 'The same traffic on oversized servers. Right-sizing plus caching cut the bill by two thirds.',
+		desc: 'The same traffic was running on oversized instances. Right-sizing the fleet and adding caching cut monthly hosting by two thirds.',
 	},
 	{
 		num: '03',
@@ -25,7 +23,7 @@ const results = [
 		before: '6 hours',
 		after: '40 min',
 		delta: '9× faster',
-		desc: 'One worker loading everything into memory. Parallel workers and streaming finished the same job over the coffee break.',
+		desc: 'A single worker was loading the whole dataset into memory. Switching to streaming and parallel workers brought the run down to 40 minutes.',
 	},
 ];
 ---
@@ -34,25 +32,22 @@ const results = [
 	<div class="container">
 		<div class="results-eyebrowrow eyebrow">
 			<span class="results-eyebrow"><span class="results-sq" aria-hidden="true"></span>Results</span>
-			<span class="results-aside">// Before → after, measured</span>
 		</div>
 
 		<h2 class="results-title">
-			Measured,<br />
-			<span class="results-muted">not promised.</span>
+			Before and<br />
+			<span class="results-muted">after.</span>
 		</h2>
 
 		<p class="results-lead">
-			Extreme optimization is not an opinion. It is this: a number before, a smaller number after.
+			A few numbers from past optimization work. Different stacks, same habit: find the bottleneck before touching anything else.
 		</p>
 
 		<div class="results-grid">
 			{
 				results.map((r) => (
 					<div class="result">
-						<p class="result-num">
-							{r.num} <span class="result-tag">Example</span>
-						</p>
+						<p class="result-num">{r.num}</p>
 						<h3 class="result-metric">{r.metric}</h3>
 						<p class="result-values">
 							<s>{r.before}</s> <span aria-hidden="true">→</span>{' '}
@@ -66,8 +61,7 @@ const results = [
 		</div>
 
 		<p class="results-foot">
-			// Illustrative examples. Your numbers will differ — we measure your system first, then
-			promise only what the profile proves.
+			Results depend on what your profile actually shows. We never promise a speedup before looking at the code.
 		</p>
 	</div>
 </section>

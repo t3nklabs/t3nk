@@ -38,7 +38,7 @@ function card(): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'One inbox. No forms, no portals. Pitch or say hello at mail@t3nk.com.',
+					'One inbox, no contact forms. Write to mail@t3nk.com.',
 				),
 			],
 		),

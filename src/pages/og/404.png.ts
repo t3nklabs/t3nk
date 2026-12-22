@@ -38,7 +38,7 @@ function card(): ReturnType<typeof canvas> {
 						lineHeight: 1.5,
 						maxWidth: '940px',
 					},
-					'This page moved. The work is still here.',
+					'That link is dead or the page moved.',
 				),
 			],
 		),
