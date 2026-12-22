@@ -1,5 +1,5 @@
 ---
-import { url } from '../../consts';
+import { url, CONTACT_EMAIL } from '../../consts';
 ---
 
 <section class="hero">
@@ -32,8 +32,22 @@ import { url } from '../../consts';
 		</p>
 
 		<div class="hero-actions">
-			<a href={url('contact')} class="btn btn-solid hero-btn">Work with us</a>
-			<a href={url('#results')} class="btn btn-outline hero-btn">See measured work</a>
+			<a href={`mailto:${CONTACT_EMAIL}?subject=Engineering%20inquiry`} class="hero-path">
+				<span class="hero-path-top">
+					<span class="hero-path-num">01</span>
+					<span class="hero-path-arrow" aria-hidden="true">→</span>
+				</span>
+				<span class="hero-path-title">Hire us</span>
+				<span class="hero-path-desc">Slow system or custom build</span>
+			</a>
+			<a href={`mailto:${CONTACT_EMAIL}?subject=Early-stage%20funding`} class="hero-path">
+				<span class="hero-path-top">
+					<span class="hero-path-num">02</span>
+					<span class="hero-path-arrow" aria-hidden="true">→</span>
+				</span>
+				<span class="hero-path-title">Early-stage funding</span>
+				<span class="hero-path-desc">Capital plus code in your repo</span>
+			</a>
 		</div>
 
 		<div class="hero-rule" aria-label="What we do">
@@ -51,7 +65,7 @@ import { url } from '../../consts';
 			</div>
 		</div>
 
-		<p class="hero-note">A short email describing the problem is enough to start.</p>
+		<p class="hero-note">A short email is enough. <a href={url('contact')}>See what happens next</a></p>
 	</div>
 </section>
 
@@ -171,21 +185,84 @@ import { url } from '../../consts';
 	}
 
 	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
+		width: 100%;
+		max-width: 46rem;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem;
 		margin-top: 2.25rem;
 	}
 
-	.hero-btn {
-		min-width: 11rem;
-		padding: 0.95rem 1.4rem;
+	.hero-path {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: left;
+		padding: 1.15rem 1.35rem 1.25rem;
+		border: 1px solid var(--gray-200);
+		border-top: 2px solid var(--black);
+		background: var(--white);
+		color: var(--black);
+		text-decoration: none;
+		transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+	}
+
+	.hero-path:hover,
+	.hero-path:focus-visible {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--white);
+	}
+
+	.hero-path-top {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 0.65rem;
 		font-family: var(--font-mono);
-		font-size: 0.74rem;
+		font-size: 0.68rem;
 		font-weight: 700;
-		letter-spacing: 0.08em;
-		border-width: 1px;
+		letter-spacing: 0.14em;
+		color: var(--gray-500);
+		transition: color 0.18s ease;
+	}
+
+	.hero-path-arrow {
+		font-size: 0.9rem;
+		color: var(--black);
+		transition: transform 0.18s ease, color 0.18s ease;
+	}
+
+	.hero-path:hover .hero-path-top,
+	.hero-path:focus-visible .hero-path-top {
+		color: var(--gray-400);
+	}
+
+	.hero-path:hover .hero-path-arrow,
+	.hero-path:focus-visible .hero-path-arrow {
+		color: var(--white);
+		transform: translateX(3px);
+	}
+
+	.hero-path-title {
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		margin-bottom: 0.2rem;
+	}
+
+	.hero-path-desc {
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--gray-600);
+		transition: color 0.18s ease;
+	}
+
+	.hero-path:hover .hero-path-desc,
+	.hero-path:focus-visible .hero-path-desc {
+		color: var(--gray-300);
 	}
 
 	.hero-rule {
@@ -232,8 +309,13 @@ import { url } from '../../consts';
 		letter-spacing: 0.01em;
 	}
 
-	.hero-note span {
+	.hero-note a {
 		color: var(--black);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.hero-note a:hover {
+		text-decoration-thickness: 2px;
 	}
 
 	@media (max-width: 680px) {
@@ -247,14 +329,9 @@ import { url } from '../../consts';
 			width: 1.25rem;
 		}
 
-		.hero-btn {
-			width: 100%;
-			min-width: 0;
-		}
-
 		.hero-actions {
-			width: 100%;
-			max-width: 22rem;
+			grid-template-columns: 1fr;
+			max-width: 24rem;
 		}
 
 		.hero-rule {
@@ -269,8 +346,15 @@ import { url } from '../../consts';
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-btn {
+		.hero-path,
+		.hero-path-top,
+		.hero-path-arrow,
+		.hero-path-desc {
 			transition: none;
+		}
+		.hero-path:hover .hero-path-arrow,
+		.hero-path:focus-visible .hero-path-arrow {
+			transform: none;
 		}
 	}
 
@@ -306,6 +390,39 @@ import { url } from '../../consts';
 		.hero-lede strong {
 			color: var(--white);
 		}
+		.hero-path {
+			background: var(--neutral-950);
+			border-color: rgba(255, 255, 255, 0.16);
+			border-top-color: var(--white);
+			color: var(--white);
+		}
+		.hero-path:hover,
+		.hero-path:focus-visible {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.hero-path-top {
+			color: var(--gray-400);
+		}
+		.hero-path-arrow {
+			color: var(--white);
+		}
+		.hero-path:hover .hero-path-top,
+		.hero-path:focus-visible .hero-path-top {
+			color: var(--gray-600);
+		}
+		.hero-path:hover .hero-path-arrow,
+		.hero-path:focus-visible .hero-path-arrow {
+			color: var(--black);
+		}
+		.hero-path-desc {
+			color: var(--gray-400);
+		}
+		.hero-path:hover .hero-path-desc,
+		.hero-path:focus-visible .hero-path-desc {
+			color: var(--gray-700);
+		}
 		.hero-rule {
 			border-top-color: rgba(255, 255, 255, 0.14);
 		}
@@ -318,7 +435,7 @@ import { url } from '../../consts';
 		.hero-note {
 			color: var(--gray-400);
 		}
-		.hero-note span {
+		.hero-note a {
 			color: var(--white);
 		}
 	}
