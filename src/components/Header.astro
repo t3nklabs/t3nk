@@ -6,6 +6,7 @@ import { url } from '../consts';
 
 const links = [
 	{ path: '', label: 'HOME' },
+	{ path: 'work', label: 'WORK' },
 	{ path: 'posts', label: 'POSTS' },
 	{ path: 'about', label: 'ABOUT' },
 	{ path: 'contact', label: 'CONTACT' },
@@ -213,8 +214,8 @@ const rssURL = new URL('rss.xml', Astro.site).toString();
 			display: none;
 		}
 		.header-nav {
-			gap: 1.25rem;
-			font-size: 0.8rem;
+			gap: 0.95rem;
+			font-size: 0.76rem;
 		}
 		.header-brand {
 			font-size: 0.85rem;
@@ -223,7 +224,8 @@ const rssURL = new URL('rss.xml', Astro.site).toString();
 
 	@media (max-width: 480px) {
 		.header-nav {
-			gap: 0.9rem;
+			gap: 0.65rem;
+			font-size: 0.7rem;
 		}
 		.header-brand-sq {
 			display: none;

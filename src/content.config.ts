@@ -31,4 +31,34 @@ const team = defineCollection({
 	}),
 });
 
-export const collections = { posts, team };
+// WORK — shipped software, open-source contributions, and backed projects.
+// Separate from /posts with structured project metadata (role, status,
+// category, stack, platforms, links, grant details).
+const work = defineCollection({
+	loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
+	schema: z.object({
+		name: z.string(),
+		title: z.string(),
+		desc: z.string(),
+		date: z.coerce.date(),
+		role: z.enum(['Built', 'Backed', 'Contributor']),
+		status: z.enum(['Active', 'Maintained', 'Archived']).default('Active'),
+		category: z.enum(['Privacy', 'Self-hosting', 'Tools', 'Web3', 'Open source']),
+		stack: z.array(z.string()).default([]),
+		platforms: z.array(z.string()).default([]),
+		repo: z.string().url().optional(),
+		website: z.string().url().optional(),
+		icon: z.string().optional(),
+		grant: z
+			.object({
+				amount: z.string(),
+				date: z.string(),
+				post: z.string(),
+			})
+			.optional(),
+		relatedPosts: z.array(z.string()).default([]),
+		featured: z.boolean().default(false),
+	}),
+});
+
+export const collections = { posts, team, work };

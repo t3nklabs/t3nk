@@ -1,0 +1,520 @@
+---
+// /work/<slug> — dedicated project page with structured metadata ledger,
+// direct repo/site links, grant details, and related posts.
+import Layout from '../../layouts/Layout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import { url, asset } from '../../consts';
+
+export async function getStaticPaths() {
+	const items = (await getCollection('work')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+	return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+
+const allWork = (await getCollection('work')).sort(
+	(a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime(),
+);
+const idx = allWork.findIndex((w) => w.id === item.id);
+const prevWork = idx > 0 ? allWork[idx - 1] : null;
+const nextWork = idx >= 0 && idx < allWork.length - 1 ? allWork[idx + 1] : null;
+
+const allPosts = await getCollection('posts');
+const related = allPosts.filter((p) => d.relatedPosts.includes(p.id));
+
+const initials = d.name
+	.split(/\s+/)
+	.map((part) => part[0])
+	.join('')
+	.slice(0, 2)
+	.toUpperCase();
+
+const hostOf = (href: string) => {
+	try {
+		return new URL(href).hostname.replace(/^www\./, '');
+	} catch {
+		return href;
+	}
+};
+---
+
+<Layout
+	title={`${d.name} — Work`}
+	description={d.desc}
+	image={asset(`/og/work/${item.id}.png`)}
+	imageAlt={`${d.name} — T3NK project`}
+	pageTheme="blog"
+>
+	<article class="project-page">
+		<div class="container project-inner">
+			<nav class="project-breadcrumb" aria-label="Breadcrumb">
+				<a href={url('work')}>Work</a>
+				<span aria-hidden="true">/</span>
+				<span>{d.category}</span>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">{d.name}</span>
+			</nav>
+
+			<header class="project-head">
+				<div class="project-id">
+					{d.icon ? (
+						<img src={asset(d.icon)} alt="" class="project-icon" width="48" height="48" decoding="async" />
+					) : (
+						<span class="project-monogram" aria-hidden="true">
+							{initials}
+						</span>
+					)}
+					<div class="project-badges">
+						<span class:list={['project-badge', { 'is-solid': d.role === 'Backed' }]}>{d.role}</span>
+						<span class="project-badge">{d.status}</span>
+						<span class="project-badge">{d.category}</span>
+					</div>
+				</div>
+
+				<h1 class="project-title">{d.title}</h1>
+				<p class="project-lede">{d.desc}</p>
+
+				<div class="project-actions">
+					{d.website && (
+						<a href={d.website} target="_blank" rel="noopener noreferrer" class="btn btn-solid project-btn">
+							Website <Icon name="arrow-up-right" size={14} />
+						</a>
+					)}
+					{d.repo && (
+						<a
+							href={d.repo}
+							target="_blank"
+							rel="noopener noreferrer"
+							class:list={['btn', d.website ? 'btn-outline' : 'btn-solid', 'project-btn']}
+						>
+							Source code <Icon name="arrow-up-right" size={14} />
+						</a>
+					)}
+					{d.grant && (
+						<a href={url(`posts/${d.grant.post}`)} class="btn btn-outline project-btn">
+							Grant: {d.grant.amount} →
+						</a>
+					)}
+				</div>
+			</header>
+
+			<div class="project-layout">
+				<aside class="project-sidebar" aria-label="Project details">
+					<h2 class="meta-heading">Details</h2>
+					<dl class="meta-ledger">
+						<div>
+							<dt>Role</dt>
+							<dd>{d.role}</dd>
+						</div>
+						<div>
+							<dt>Status</dt>
+							<dd>{d.status}</dd>
+						</div>
+						<div>
+							<dt>Category</dt>
+							<dd>{d.category}</dd>
+						</div>
+						<div>
+							<dt>Date</dt>
+							<dd><FormattedDate date={d.date} /></dd>
+						</div>
+						{d.platforms.length > 0 && (
+							<div>
+								<dt>Platforms</dt>
+								<dd>{d.platforms.join(', ')}</dd>
+							</div>
+						)}
+						{d.stack.length > 0 && (
+							<div>
+								<dt>Stack</dt>
+								<dd>{d.stack.join(', ')}</dd>
+							</div>
+						)}
+						{d.grant && (
+							<div>
+								<dt>Grant</dt>
+								<dd>
+									<a href={url(`posts/${d.grant.post}`)}>{d.grant.amount} ({d.grant.date})</a>
+								</dd>
+							</div>
+						)}
+						{d.repo && (
+							<div>
+								<dt>Repository</dt>
+								<dd>
+									<a href={d.repo} target="_blank" rel="noopener noreferrer">
+										{hostOf(d.repo)} ↗
+									</a>
+								</dd>
+							</div>
+						)}
+						{d.website && (
+							<div>
+								<dt>Website</dt>
+								<dd>
+									<a href={d.website} target="_blank" rel="noopener noreferrer">
+										{hostOf(d.website)} ↗
+									</a>
+								</dd>
+							</div>
+						)}
+					</dl>
+				</aside>
+
+				<div class="project-body-col">
+					<div class="prose-basic project-body">
+						<Content />
+					</div>
+
+					{related.length > 0 && (
+						<section class="project-related" aria-label="Related writing">
+							<h2 class="related-title">Related writing</h2>
+							<div class="related-list">
+								{related.map((post) => (
+									<a href={url(`posts/${post.id}`)} class="related-item">
+										<span class="related-series">{post.data.series}</span>
+										<span class="related-name">{post.data.title}</span>
+										<span class="related-desc">{post.data.desc}</span>
+									</a>
+								))}
+							</div>
+						</section>
+					)}
+
+					<nav class="project-neighbors" aria-label="More work">
+						{prevWork ? (
+							<a href={url(`work/${prevWork.id}`)} class="neighbor">
+								<span class="neighbor-k">← Previous</span>
+								<span class="neighbor-v">{prevWork.data.name}</span>
+							</a>
+						) : (
+							<span />
+						)}
+						{nextWork ? (
+							<a href={url(`work/${nextWork.id}`)} class="neighbor neighbor-next">
+								<span class="neighbor-k">Next →</span>
+								<span class="neighbor-v">{nextWork.data.name}</span>
+							</a>
+						) : (
+							<span />
+						)}
+					</nav>
+				</div>
+			</div>
+		</div>
+	</article>
+</Layout>
+
+<style>
+	.project-page {
+		padding: 7rem 0 6rem;
+		min-height: 100vh;
+		background: var(--white);
+		color: var(--black);
+	}
+
+	.project-inner {
+		max-width: 68rem;
+	}
+
+	.project-breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-500);
+		margin-bottom: 2rem;
+	}
+	.project-breadcrumb a:hover {
+		color: var(--black);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.project-head {
+		padding-bottom: 2.5rem;
+		border-bottom: 2px solid var(--black);
+		margin-bottom: 2.5rem;
+	}
+
+	.project-id {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.project-icon {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--gray-200);
+		object-fit: cover;
+	}
+
+	.project-monogram {
+		width: 3rem;
+		height: 3rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--black);
+		color: var(--white);
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.project-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.project-badge {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		padding: 0.3rem 0.65rem;
+		border: 1px solid var(--gray-300);
+		color: var(--gray-700);
+	}
+	.project-badge.is-solid {
+		background: var(--black);
+		border-color: var(--black);
+		color: var(--white);
+	}
+
+	.project-title {
+		font-size: clamp(2rem, 5vw, 3.25rem);
+		font-weight: 900;
+		letter-spacing: -0.03em;
+		line-height: 1.08;
+		margin: 0 0 1rem;
+		max-width: 48rem;
+	}
+
+	.project-lede {
+		font-size: 1.1875rem;
+		line-height: 1.6;
+		color: var(--gray-600);
+		max-width: 42rem;
+		margin: 0 0 2rem;
+	}
+
+	.project-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.project-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.75rem 1.25rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		border-width: 1px;
+	}
+
+	.project-layout {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.meta-heading {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--gray-500);
+		margin-bottom: 0.75rem;
+	}
+
+	.meta-ledger {
+		margin: 0;
+		border-top: 1px solid var(--gray-200);
+	}
+	.meta-ledger > div {
+		display: grid;
+		grid-template-columns: 6.5rem 1fr;
+		gap: 0.75rem;
+		padding: 0.8rem 0;
+		border-bottom: 1px solid var(--gray-200);
+		font-size: 0.875rem;
+	}
+	.meta-ledger dt {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-500);
+	}
+	.meta-ledger dd {
+		margin: 0;
+		color: var(--black);
+		word-break: break-word;
+	}
+	.meta-ledger dd a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.project-related {
+		margin-top: 3rem;
+		padding-top: 2rem;
+		border-top: 2px solid var(--black);
+	}
+	.related-title {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		margin-bottom: 1rem;
+	}
+	.related-list {
+		display: grid;
+		gap: 0.75rem;
+	}
+	.related-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1.15rem 1.25rem;
+		border: 1px solid var(--gray-200);
+		transition: border-color 0.15s ease;
+	}
+	.related-item:hover {
+		border-color: var(--black);
+	}
+	.related-series {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--gray-500);
+	}
+	.related-name {
+		font-size: 1.05rem;
+		font-weight: 800;
+	}
+	.related-desc {
+		font-size: 0.9rem;
+		color: var(--gray-600);
+	}
+
+	.project-neighbors {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--gray-200);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.neighbor {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1rem;
+		border: 1px solid var(--gray-200);
+		transition: border-color 0.15s ease;
+	}
+	.neighbor:hover {
+		border-color: var(--black);
+	}
+	.neighbor-next {
+		text-align: right;
+	}
+	.neighbor-k {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-500);
+	}
+	.neighbor-v {
+		font-weight: 800;
+		font-size: 1rem;
+	}
+
+	@media (min-width: 900px) {
+		.project-layout {
+			grid-template-columns: 18rem minmax(0, 1fr);
+			gap: 3.5rem;
+		}
+		.project-sidebar {
+			position: sticky;
+			top: 6rem;
+		}
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.project-page {
+			background: var(--neutral-950);
+			color: var(--white);
+		}
+		.project-breadcrumb,
+		.meta-heading,
+		.meta-ledger dt,
+		.related-series,
+		.neighbor-k {
+			color: var(--gray-400);
+		}
+		.project-breadcrumb a:hover {
+			color: var(--white);
+		}
+		.project-head,
+		.project-related {
+			border-color: var(--white);
+		}
+		.project-icon {
+			border-color: rgba(255, 255, 255, 0.16);
+		}
+		.project-monogram,
+		.project-badge.is-solid {
+			background: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+		}
+		.project-badge {
+			border-color: rgba(255, 255, 255, 0.24);
+			color: var(--gray-200);
+		}
+		.project-lede,
+		.related-desc {
+			color: var(--gray-300);
+		}
+		.meta-ledger,
+		.meta-ledger > div,
+		.related-item,
+		.project-neighbors,
+		.neighbor {
+			border-color: rgba(255, 255, 255, 0.14);
+		}
+		.meta-ledger dd {
+			color: var(--white);
+		}
+		.related-item:hover,
+		.neighbor:hover {
+			border-color: var(--white);
+		}
+	}
+</style>
