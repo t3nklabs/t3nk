@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import { url, CONTACT_EMAIL } from '../../consts';
 ---
 
@@ -34,16 +35,26 @@ import { url, CONTACT_EMAIL } from '../../consts';
 		<div class="hero-actions">
 			<a href={`mailto:${CONTACT_EMAIL}?subject=Engineering%20inquiry`} class="hero-path">
 				<span class="hero-path-top">
-					<span class="hero-path-num">01</span>
-					<span class="hero-path-arrow" aria-hidden="true">→</span>
+					<span class="hero-path-lead">
+						<Icon name="code-2" size={16} />
+						<span class="hero-path-num">01</span>
+					</span>
+					<span class="hero-path-arrow" aria-hidden="true">
+						<Icon name="arrow-right" size={16} />
+					</span>
 				</span>
 				<span class="hero-path-title">Hire us</span>
 				<span class="hero-path-desc">Slow system or custom build</span>
 			</a>
 			<a href={`mailto:${CONTACT_EMAIL}?subject=Early-stage%20funding`} class="hero-path">
 				<span class="hero-path-top">
-					<span class="hero-path-num">02</span>
-					<span class="hero-path-arrow" aria-hidden="true">→</span>
+					<span class="hero-path-lead">
+						<Icon name="dollar-sign" size={16} />
+						<span class="hero-path-num">02</span>
+					</span>
+					<span class="hero-path-arrow" aria-hidden="true">
+						<Icon name="arrow-right" size={16} />
+					</span>
 				</span>
 				<span class="hero-path-title">Early-stage funding</span>
 				<span class="hero-path-desc">Capital plus code in your repo</span>
@@ -198,20 +209,23 @@ import { url, CONTACT_EMAIL } from '../../consts';
 		flex-direction: column;
 		align-items: flex-start;
 		text-align: left;
-		padding: 1.15rem 1.35rem 1.25rem;
-		border: 1px solid var(--gray-200);
-		border-top: 2px solid var(--black);
-		background: var(--white);
-		color: var(--black);
+		padding: 1.2rem 1.35rem 1.3rem;
+		border: 1px solid var(--black);
+		background: var(--black);
+		color: var(--white);
 		text-decoration: none;
-		transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+		transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 	}
 
 	.hero-path:hover,
 	.hero-path:focus-visible {
-		background: var(--black);
-		border-color: var(--black);
-		color: var(--white);
+		background: var(--neutral-900);
+		border-color: var(--neutral-800);
+		transform: translateY(-2px);
+	}
+
+	.hero-path:focus-visible {
+		outline-offset: 3px;
 	}
 
 	.hero-path-top {
@@ -219,24 +233,29 @@ import { url, CONTACT_EMAIL } from '../../consts';
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 0.65rem;
+		margin-bottom: 0.85rem;
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
 		font-weight: 700;
 		letter-spacing: 0.14em;
-		color: var(--gray-500);
-		transition: color 0.18s ease;
+		color: var(--gray-400);
+	}
+
+	.hero-path-lead {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--white);
+	}
+
+	.hero-path-num {
+		color: var(--gray-400);
 	}
 
 	.hero-path-arrow {
-		font-size: 0.9rem;
-		color: var(--black);
+		display: inline-flex;
+		color: var(--gray-300);
 		transition: transform 0.18s ease, color 0.18s ease;
-	}
-
-	.hero-path:hover .hero-path-top,
-	.hero-path:focus-visible .hero-path-top {
-		color: var(--gray-400);
 	}
 
 	.hero-path:hover .hero-path-arrow,
@@ -247,21 +266,16 @@ import { url, CONTACT_EMAIL } from '../../consts';
 
 	.hero-path-title {
 		font-family: var(--font-mono);
-		font-size: 0.85rem;
+		font-size: 0.875rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
-		margin-bottom: 0.2rem;
+		color: var(--white);
+		margin-bottom: 0.25rem;
 	}
 
 	.hero-path-desc {
 		font-size: 0.875rem;
 		line-height: 1.45;
-		color: var(--gray-600);
-		transition: color 0.18s ease;
-	}
-
-	.hero-path:hover .hero-path-desc,
-	.hero-path:focus-visible .hero-path-desc {
 		color: var(--gray-300);
 	}
 
@@ -347,11 +361,11 @@ import { url, CONTACT_EMAIL } from '../../consts';
 
 	@media (prefers-reduced-motion: reduce) {
 		.hero-path,
-		.hero-path-top,
-		.hero-path-arrow,
-		.hero-path-desc {
+		.hero-path-arrow {
 			transition: none;
 		}
+		.hero-path:hover,
+		.hero-path:focus-visible,
 		.hero-path:hover .hero-path-arrow,
 		.hero-path:focus-visible .hero-path-arrow {
 			transform: none;
@@ -391,37 +405,14 @@ import { url, CONTACT_EMAIL } from '../../consts';
 			color: var(--white);
 		}
 		.hero-path {
-			background: var(--neutral-950);
+			background: var(--neutral-900);
 			border-color: rgba(255, 255, 255, 0.16);
-			border-top-color: var(--white);
 			color: var(--white);
 		}
 		.hero-path:hover,
 		.hero-path:focus-visible {
-			background: var(--white);
-			border-color: var(--white);
-			color: var(--black);
-		}
-		.hero-path-top {
-			color: var(--gray-400);
-		}
-		.hero-path-arrow {
-			color: var(--white);
-		}
-		.hero-path:hover .hero-path-top,
-		.hero-path:focus-visible .hero-path-top {
-			color: var(--gray-600);
-		}
-		.hero-path:hover .hero-path-arrow,
-		.hero-path:focus-visible .hero-path-arrow {
-			color: var(--black);
-		}
-		.hero-path-desc {
-			color: var(--gray-400);
-		}
-		.hero-path:hover .hero-path-desc,
-		.hero-path:focus-visible .hero-path-desc {
-			color: var(--gray-700);
+			background: var(--black);
+			border-color: rgba(255, 255, 255, 0.45);
 		}
 		.hero-rule {
 			border-top-color: rgba(255, 255, 255, 0.14);
