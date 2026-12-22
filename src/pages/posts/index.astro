@@ -13,15 +13,15 @@ const posts = (await getCollection('posts')).sort(
 
 <Layout
 	title="Posts"
-	description="Grants, engineering notes, and policy writing from T3NK."
+	description="Engineering notes, decision logs, and policy writing from T3NK."
 	image={asset('/og/posts.png')}
-	imageAlt="Posts — grants, engineering notes, and writing from T3NK."
+	imageAlt="Posts — engineering notes and writing from T3NK."
 	pageTheme="blog"
 >
 	<BlogIndex
 		title="Posts"
 		eyebrow="Writing"
-		sub="Grants, engineering notes, decision logs, and observations from the work, newest first. Shipped software lives in Work."
+		sub="Engineering notes, decision logs, and observations from the work, newest first. Shipped software and grants live in Work."
 		posts={posts}
 		activeSlug=""
 		showFeatured

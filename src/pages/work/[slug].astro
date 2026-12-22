@@ -94,7 +94,7 @@ const hostOf = (href: string) => {
 							Source code <Icon name="arrow-up-right" size={14} />
 						</a>
 					)}
-					{d.grant && (
+					{d.grant && d.grant.post && (
 						<a href={url(`posts/${d.grant.post}`)} class="btn btn-outline project-btn">
 							Grant: {d.grant.amount} →
 						</a>
@@ -138,7 +138,11 @@ const hostOf = (href: string) => {
 							<div>
 								<dt>Grant</dt>
 								<dd>
-									<a href={url(`posts/${d.grant.post}`)}>{d.grant.amount} ({d.grant.date})</a>
+									{d.grant.post ? (
+										<a href={url(`posts/${d.grant.post}`)}>{d.grant.amount} ({d.grant.date})</a>
+									) : (
+										<span>{d.grant.amount} ({d.grant.date})</span>
+									)}
 								</dd>
 							</div>
 						)}

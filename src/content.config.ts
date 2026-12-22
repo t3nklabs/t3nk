@@ -53,7 +53,7 @@ const work = defineCollection({
 			.object({
 				amount: z.string(),
 				date: z.string(),
-				post: z.string(),
+				post: z.string().optional(),
 			})
 			.optional(),
 		relatedPosts: z.array(z.string()).default([]),

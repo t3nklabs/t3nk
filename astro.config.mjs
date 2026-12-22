@@ -13,6 +13,10 @@ export default defineConfig({
 	redirects: {
 		'/team': '/about#team',
 		'/posts/tag/projects': '/work',
+		'/posts/tag/grants': '/work',
+		'/posts/gupt-grant': '/work/gupt',
+		'/posts/rabta-relay-grant': '/work/rabta-relay',
+		'/posts/yantr-grant': '/work/yantra',
 		'/posts/0xchat': '/work/0xchat',
 		'/posts/debian': '/work/debian',
 		'/posts/gupt': '/work/gupt',

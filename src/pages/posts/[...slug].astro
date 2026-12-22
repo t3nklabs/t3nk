@@ -58,7 +58,7 @@ const headings = (rendered?.headings ?? []).filter((h) => h.depth >= 2);
 const showToc = headings.length >= 2;
 
 const detailDescription =
-	'Projects, grants, and engineering notes from T3NK.';
+	'Engineering notes, decision logs, and writing from T3NK.';
 // Feeds get their own description (tag + live count) instead of repeating the /posts one.
 const feedCount = props.kind === 'feed' ? props.posts.length : 0;
 const feedDescription =
