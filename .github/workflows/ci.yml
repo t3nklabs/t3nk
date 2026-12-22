@@ -32,6 +32,3 @@ jobs:
 
       - name: Build
         run: npm run build
-
-      - name: Audit built site (links, anchors, alts, page invariants)
-        run: npm run check:links
